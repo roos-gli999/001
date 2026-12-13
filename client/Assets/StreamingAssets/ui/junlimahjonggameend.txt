@@ -1,0 +1,6 @@
+artfont/junlimahjonghuisesza.unity3d
+artfont/junlimahjongxjssza.unity3d
+atlas/gamecommongameend.unity3d
+atlas/junlimahjonggameend.unity3d
+font/tongyongziti.unity3d
+texture/common.unity3d

@@ -1,0 +1,1097 @@
+--------- beginning of main
+12-11 21:02:31.585 I/adbd    (  378): host-38: write thread spawning
+12-11 21:02:31.585 I/adbd    (  378): host-38: read thread spawning
+12-11 21:02:31.586 I/adbd    (  378): host-38: already offline
+12-11 21:02:31.586 I/adbd    (  378): authentication not required
+12-11 21:02:31.588 I/abb     ( 4101): StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 21:02:31.590 I/abb     ( 4101): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:31.584 W/Binder:510_C(  510): type=1400 audit(0.0:50): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:31.584 W/Binder:510_C(  510): type=1400 audit(0.0:51): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:31.602 I/abb     ( 4101): StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 21:02:31.584 W/Binder:510_C(  510): type=1400 audit(0.0:52): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:32.237 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 21:02:32.344 W/Binder:510_C(  510): type=1400 audit(0.0:53): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:32.958 W/system_server(  510): Long monitor contention with owner PackageInstaller (559) at void com.android.server.pm.PackageInstallerSession.handleInstall()(PackageInstallerSession.java:1714) waiters=0 in int com.android.server.pm.PackageInstallerSession.getInstallerUid() for 304ms
+--------- beginning of system
+12-11 21:02:32.970 W/RuleEvaluation(  510): Integrity rule files are not available.
+12-11 21:02:32.970 I/PackageManager(  510): Integrity check passed for file:///data/app/vmdl1142681971.tmp
+12-11 21:02:33.001 I/ActivityManager(  510): Force stopping com.xilaifeng.app appid=10169 user=-1: installPackageLI
+12-11 21:02:33.001 I/ActivityManager(  510): Killing 4297:com.xilaifeng.app/u0a169 (adj 0): stop com.xilaifeng.app due to installPackageLI
+12-11 21:02:33.002 I/PackageManager(  510): Update package com.xilaifeng.app code path from /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A== to /data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==; Retain data and using new
+12-11 21:02:33.002 I/PackageManager(  510): Update package com.xilaifeng.app resource path from /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A== to /data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==; Retain data and using new
+12-11 21:02:33.003 W/ActivityTaskManager(  510): Force removing ActivityRecord{645b51b u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t86 f}}: app died, no saved state
+12-11 21:02:33.004 D/CompatibilityChangeReporter(  510): Compat change id reported: 135549675; UID 10169; state: ENABLED
+12-11 21:02:33.011 E/Layer   (  331): [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 21:02:33.011 E/Layer   (  331): [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 21:02:33.012 W/EmuHWC2 (  310): No layers, exit, buffer 0x0
+12-11 21:02:33.030 D/ConnectivityService(  510): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=36, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ], android.os.BinderProxy@58ef77c)
+12-11 21:02:33.032 D/ConnectivityService(  510): releasing NetworkRequest [ TRACK_DEFAULT id=36, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] (release request)
+12-11 21:02:33.033 I/Zygote  (  293): Process 4297 exited due to signal 9 (Killed)
+--------- beginning of kernel
+12-11 21:02:33.008 I/binder  (    0): undelivered transaction 638203, process died.
+12-11 21:02:33.038 D/PackageManager(  510): Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-11 21:02:33.038 D/PackageManager(  510): Clear ephemeral installer activity
+12-11 21:02:33.039 D/installd(  418): Mismatched cache GID/mode at /data/data/com.xilaifeng.app/code_cache: found 10169/448 but expected 20169/1529
+12-11 21:02:33.039 D/installd(  418): Detected label change from u:object_r:app_data_file:s0 to u:object_r:app_data_file:s0:c169,c256,c512,c768 at /data/user_de/0/com.xilaifeng.app/cache; running recursive restorecon
+12-11 21:02:33.045 W/EmuHWC2 (  310): No layers, exit, buffer 0x0
+12-11 21:02:33.047 I/libprocessgroup(  510): Successfully killed process cgroup uid 10169 pid 4297 in 44ms
+12-11 21:02:33.049 V/KeyguardUpdateMonitor(  667): onSubscriptionInfoChanged()
+12-11 21:02:33.050 D/Telephony(  891): isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 21:02:33.050 D/Telephony(  891): isEmergencyPreferredAccount: Device does not require preference.
+12-11 21:02:33.053 I/PackageDexOptimizer(  510): Running dexopt (dexoptNeeded=1) on: /data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk pkg=com.xilaifeng.app isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/oat classLoaderContext=PCL[]{}
+12-11 21:02:33.055 V/KeyguardUpdateMonitor(  667): SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@979f2d6 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 21:02:33.057 V/installd(  418): DexInv: --- BEGIN '/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk' ---
+12-11 21:02:33.057 W/ActivityManager(  510): setHasOverlayUi called on unknown pid: 4297
+12-11 21:02:33.061 W/EmuHWC2 (  310): No layers, exit, buffer 0x0
+12-11 21:02:33.076 W/dex2oat32( 5033): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.077 W/dex2oat32( 5033): Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+12-11 21:02:33.077 W/dex2oat32( 5033): /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-11 21:02:33.077 I/dex2oat32( 5033): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-11 21:02:33.078 W/EmuHWC2 (  310): No layers, exit, buffer 0x0
+12-11 21:02:33.080 I/dex2oat32( 5033): setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-11 21:02:33.109 W/ActivityManager(  510): Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-11 21:02:33.110 W/RemoteAppPredictionService(  510): could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-11 21:02:33.115 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 21:02:33.115 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 21:02:33.116 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:33.151 W/ThreadPoolDumper( 1590): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-11 21:02:33.170 W/LocationOracle( 1590): No location history returned by ContextManager
+12-11 21:02:33.204 I/BgTaskExecutorImpl( 1590): Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-11 21:02:33.207 W/GCoreFlp( 1153): No location to return for getLastLocation()
+12-11 21:02:33.208 E/MDD     ( 1590): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-11 21:02:33.215 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10117; state: DISABLED
+12-11 21:02:33.216 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10117; state: ENABLED
+12-11 21:02:33.218 I/TngMinusOneSync( 1590): Syncing TNG:-1
+12-11 21:02:33.224 D/Zygote  (  293): Forked child process 5046
+12-11 21:02:33.228 I/ActivityManager(  510): Start proc 5046:com.google.process.gapps/u0a117 for content provider {com.google.android.gsf/com.google.android.gsf.settings.GoogleSettingsProvider}
+12-11 21:02:33.241 W/e.process.gapp( 5046): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.272 I/adbd    (  378): jdwp connection from 5046
+12-11 21:02:33.302 I/e.process.gapp( 5046): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.304 I/e.process.gapp( 5046): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.307 D/NetworkSecurityConfig( 5046): No Network Security Config specified, using platform default
+12-11 21:02:33.307 D/NetworkSecurityConfig( 5046): No Network Security Config specified, using platform default
+12-11 21:02:33.336 I/GoogleHttpClient( 5046): GMS http client unavailable, use old client
+12-11 21:02:33.399 I/dex2oat32( 5033): dex2oat took 323.490ms (166.048ms cpu) (threads: 4) arena alloc=4168B (4168B) java alloc=228KB (234240B) native alloc=944KB (967504B) free=1381KB (1414496B)
+12-11 21:02:33.402 V/installd(  418): DexInv: --- END '/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk' (success) ---
+12-11 21:02:33.420 E/installd(  418): Couldn't opendir /data/app/vmdl1142681971.tmp: No such file or directory
+12-11 21:02:33.421 E/installd(  418): Failed to delete /data/app/vmdl1142681971.tmp: No such file or directory
+12-11 21:02:33.422 I/ActivityManager(  510): Force stopping com.xilaifeng.app appid=10169 user=0: pkg removed
+12-11 21:02:33.422 I/abb     ( 4101): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:33.420 W/Binder:510_C(  510): type=1400 audit(0.0:54): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:33.420 W/Binder:510_C(  510): type=1400 audit(0.0:55): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:33.435 I/MediaProvider( 1366): Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 21:02:33.438 V/AvrcpMediaPlayerList(  645): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 21:02:33.439 I/GsaVoiceInteractionSrv( 1381): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 21:02:33.420 W/Binder:510_C(  510): type=1400 audit(0.0:56): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 21:02:33.440 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 21:02:33.441 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 21:02:33.441 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 21:02:33.442 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-11 21:02:33.451 D/Zygote  (  293): Forked child process 5071
+12-11 21:02:33.454 I/MediaProvider( 1366): Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 21:02:33.459 W/ndroid.keychai( 5071): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.470 W/s.nexuslaunche( 1044): Reducing the number of considered missed Gc histogram windows from 475 to 100
+12-11 21:02:33.471 I/adbd    (  378): jdwp connection from 5071
+12-11 21:02:33.482 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-11 21:02:33.482 I/ActivityManager(  510): Start proc 5071:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-11 21:02:33.482 I/GsaVoiceInteractionSrv( 1381): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 21:02:33.483 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 21:02:33.483 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 21:02:33.484 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 21:02:33.484 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 21:02:33.485 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 21:02:33.489 V/AvrcpMediaPlayerList(  645): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 21:02:33.489 D/AvrcpMediaPlayerList(  645): Name of package changed: com.xilaifeng.app
+12-11 21:02:33.497 W/gle.android.gm( 1735): Reducing the number of considered missed Gc histogram windows from 230 to 100
+12-11 21:02:33.506 I/InputReader(  510): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 21:02:33.519 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10165; state: DISABLED
+12-11 21:02:33.520 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10165; state: DISABLED
+12-11 21:02:33.507 I/InputReader(  510): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 21:02:33.525 D/Zygote  (  293): Forked child process 5096
+12-11 21:02:33.529 W/ssioncontrolle( 5096): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.540 I/adbd    (  378): jdwp connection from 5096
+12-11 21:02:33.542 I/ActivityManager(  510): Force stopping com.xilaifeng.app appid=10169 user=0: clear data
+12-11 21:02:33.543 I/Telecom (  510): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AH4
+12-11 21:02:33.546 I/ndroid.keychai( 5071): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.550 V/BackupManagerConstants(  510): getFullBackupIntervalMilliseconds(...) returns 86400000
+12-11 21:02:33.550 V/BackupManagerConstants(  510): getFullBackupRequiredNetworkType(...) returns 2
+12-11 21:02:33.551 V/BackupManagerConstants(  510): getFullBackupRequireCharging(...) returns true
+12-11 21:02:33.555 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 21:02:33.558 I/ActivityManager(  510): Start proc 5096:com.google.android.permissioncontroller/u0a165 for service {com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl}
+12-11 21:02:33.565 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 21:02:33.565 I/ActivityManager(  510): Force stopping com.xilaifeng.app appid=10169 user=-1: clearApplicationUserData
+12-11 21:02:33.565 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 21:02:33.565 W/BroadcastQueue(  510): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 21:02:33.567 I/InputReader(  510): Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 21:02:33.571 D/NetworkSecurityConfig( 5071): No Network Security Config specified, using platform default
+12-11 21:02:33.572 D/NetworkSecurityConfig( 5071): No Network Security Config specified, using platform default
+12-11 21:02:33.589 D/ApplicationLoaders( 5096): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 21:02:33.593 I/GsaVoiceInteractionSrv( 1381): O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 21:02:33.608 D/NetworkSecurityConfig( 5096): No Network Security Config specified, using platform default
+12-11 21:02:33.609 D/NetworkSecurityConfig( 5096): No Network Security Config specified, using platform default
+12-11 21:02:33.622 I/CarUiInstaller( 5096): CarUiInstaller started for com.google.android.permissioncontroller
+12-11 21:02:33.633 W/DynamiteModule( 4863): Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-11 21:02:33.642 I/DynamiteModule( 4863): Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:4
+12-11 21:02:33.642 I/DynamiteModule( 4863): Selected remote version of com.google.android.gms.googlecertificates, version >= 4
+12-11 21:02:33.646 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10117; state: DISABLED
+12-11 21:02:33.646 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10117; state: ENABLED
+12-11 21:02:33.652 D/Zygote  (  293): Forked child process 5128
+12-11 21:02:33.654 I/ActivityManager(  510): Start proc 5128:com.google.android.gms.ui/u0a117 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-11 21:02:33.663 W/.android.gms.u( 5128): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.679 D/CarrierSvcBindHelper(  891): No carrier app for: 0
+12-11 21:02:33.686 I/adbd    (  378): jdwp connection from 5128
+12-11 21:02:33.689 D/CarrierSvcBindHelper(  891): No carrier app for: 0
+12-11 21:02:33.698 I/Fitness ( 1153): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-11 21:02:33.700 D/CarrierConfigLoader(  891): mHandler: 9 phoneId: 0
+12-11 21:02:33.710 W/SQLiteLog( 1735): (28) double-quoted string literal: "com.xilaifeng.app"
+12-11 21:02:33.711 I/.android.gms.u( 5128): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.718 I/Auth    ( 1735): [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-11 21:02:33.718 I/Auth    ( 1735): [SupervisedAccountIntentOperation] This operation is disabled
+12-11 21:02:33.718 I/.android.gms.u( 5128): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.721 I/ChromeSync( 1735): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-11 21:02:33.732 I/.android.gms.u( 5128): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.733 D/nativeloader( 5128): classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 21:02:33.736 W/.apps.wellbein( 4863): Unsupported class loader
+12-11 21:02:33.738 W/.apps.wellbein( 4863): Unsupported class loader
+12-11 21:02:33.739 E/system_server(  510): Invalid class loader spec: =UnsupportedClassLoaderContext=
+12-11 21:02:33.739 E/PackageDexUsage(  510): Unsupported context?
+12-11 21:02:33.743 I/ChromeSync( 1735): [Persistence,AffiliationManager] One of affiliation or grouping data for android://fg71PdGWNkv4S_8Hm3DjIx-qsLErBVHrOJkhik0ImZblIhJPw_rlFEA7JlTYJOJXaaX9AleLzgekPsm4AziEvw==@com.xilaifeng.app/ was not found. Marking affiliation data as stale...
+12-11 21:02:33.752 I/keystore(  420): clear_uid 10169
+12-11 21:02:33.767 W/system_server(  510): Long monitor contention with owner android.bg (535) at boolean com.android.server.usage.AppStandbyController.isCarrierApp(java.lang.String)(AppStandbyController.java:1571) waiters=0 in boolean com.android.server.usage.AppStandbyController.isCarrierApp(java.lang.String) for 285ms
+12-11 21:02:33.773 D/CarrierSvcBindHelper(  891): No carrier app for: 0
+12-11 21:02:33.773 I/cmd     ( 5092): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:33.774 W/Looper  (  510): Slow dispatch took 231ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@d1f8e85 m=0
+12-11 21:02:33.774 V/AvrcpMediaPlayerList(  645): mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_DATA_CLEARED
+12-11 21:02:33.775 W/Looper  (  510): Slow delivery took 291ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=com.android.server.notification.NotificationManagerService$15@3ba64da m=0
+12-11 21:02:33.775 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10127; state: DISABLED
+12-11 21:02:33.775 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10127; state: ENABLED
+12-11 21:02:33.776 D/NetworkSecurityConfig( 5128): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:33.779 W/Looper  (  510): Slow dispatch took 102ms android.fg h=com.android.server.AppStateTracker$MyHandler c=null m=0
+12-11 21:02:33.776 D/NetworkSecurityConfig( 5128): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:33.779 I/PermissionControllerServiceImpl( 5096): Updating user sensitive for uid 10169
+12-11 21:02:33.791 I/CarrierServices( 2517): [2] RcsAutoStartReceiver.a: enableRcs changed from true to true
+12-11 21:02:33.797 I/GeofencerStateMachine( 1153): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.xilaifeng.app]
+12-11 21:02:33.806 D/Zygote  (  293): Forked child process 5165
+12-11 21:02:33.809 I/ActivityManager(  510): Start proc 5165:com.android.chrome/u0a127 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+12-11 21:02:33.830 I/.apps.wellbein( 4863): Background young concurrent copying GC freed 4761(505KB) AllocSpace objects, 0(0B) LOS objects, 44% free, 2843KB/5089KB, paused 22.134ms total 40.685ms
+12-11 21:02:33.830 W/.apps.wellbein( 4863): Reducing the number of considered missed Gc histogram windows from 164 to 100
+12-11 21:02:33.830 W/.android.chrom( 5165): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.835 W/ActivityManager(  510): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-11 21:02:33.837 W/ActivityManager(  510): Unbind failed: could not find connection for android.os.BinderProxy@748d3af
+12-11 21:02:33.840 E/GmsClient( 1735): unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-11 21:02:33.844 W/Looper  (  510): Drained
+12-11 21:02:33.860 I/m.android.phon(  891): Background concurrent copying GC freed 47678(3101KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2624KB/5249KB, paused 411us total 106.906ms
+12-11 21:02:33.862 I/adbd    (  378): jdwp connection from 5165
+12-11 21:02:33.865 I/system_server(  510): Background concurrent copying GC freed 239223(11MB) AllocSpace objects, 38(2272KB) LOS objects, 49% free, 18MB/37MB, paused 2.477ms total 435.489ms
+12-11 21:02:33.865 W/JavaBinder(  510): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 21:02:33.865 W/JavaBinder(  510): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 21:02:33.865 I/BpBinder(  510): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 21:02:33.886 I/.android.chrom( 5165): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.886 D/nativeloader( 5165): classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 21:02:33.889 I/.android.chrom( 5165): The ClassLoaderContext is a special shared library.
+12-11 21:02:33.890 D/nativeloader( 5165): classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 21:02:33.895 I/LoadedApk( 5165): No resource references to update in package com.android.chrome.autofill_assistant
+12-11 21:02:33.895 I/LoadedApk( 5165): No resource references to update in package com.android.chrome.chime
+12-11 21:02:33.895 I/LoadedApk( 5165): No resource references to update in package com.android.chrome.test_dummy
+12-11 21:02:33.895 D/NetworkSecurityConfig( 5165): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:33.896 D/NetworkSecurityConfig( 5165): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:33.918 W/DynamiteModule( 5128): Local module descriptor class for providerinstaller not found.
+12-11 21:02:33.921 W/ProviderHelper( 5128): Unknown dynamite feature providerinstaller
+12-11 21:02:33.936 I/DynamiteModule( 5128): Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-11 21:02:33.936 W/ProviderInstaller( 5128): Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 21:02:33.938 I/Icing   ( 1735): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-11 21:02:33.940 V/NativeCrypto( 5128): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 21:02:33.948 I/ProviderInstaller( 5128): Installed default security provider GmsCore_OpenSSL
+12-11 21:02:33.948 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10083; state: DISABLED
+12-11 21:02:33.949 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10083; state: ENABLED
+12-11 21:02:33.954 D/Zygote  (  293): Forked child process 5209
+12-11 21:02:33.959 D/EventSequenceValidator(  510): Transition from REPORT_FULLY_DRAWN to INTENT_STARTED
+12-11 21:02:33.959 I/ActivityTaskManager(  510): START u0 {flg=0x10000000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 2000
+12-11 21:02:33.962 I/ActivityManager(  510): Start proc 5209:com.google.android.documentsui/u0a83 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-11 21:02:33.964 W/oid.documentsu( 5209): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:33.974 I/adbd    (  378): jdwp connection from 5209
+12-11 21:02:33.977 I/perfetto(  402): ing_service_impl.cc:758 Configured tracing session 3, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 21:02:33.979 I/perfetto(  401): probes_producer.cc:230  Ftrace setup (target_buf=3)
+12-11 21:02:33.991 W/Icing   ( 1735): No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 21:02:33.994 D/PermissionCache(  331): checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (80 us)
+12-11 21:02:34.024 I/perfetto(  401): ftrace_procfs.cc:176    enabled ftrace
+12-11 21:02:34.001 W/perfetto(    0): enabled ftrace
+12-11 21:02:34.036 W/ImageReader_JNI(  510): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-11 21:02:34.067 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 21:02:34.067 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 21:02:34.069 D/EventSequenceValidator(  510): Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-11 21:02:34.080 I/oid.documentsu( 5209): The ClassLoaderContext is a special shared library.
+12-11 21:02:34.090 D/NetworkSecurityConfig( 5209): No Network Security Config specified, using platform default
+12-11 21:02:34.090 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 21:02:34.091 I/ActivityTaskManager(  510): Config changes=20000000 {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.20}
+12-11 21:02:34.095 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 21:02:34.099 I/WindowManager(  510): Override config changes=20000000 {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.20} for displayId=0
+12-11 21:02:34.100 V/ActivityTaskManager(  510): Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.20}
+12-11 21:02:34.100 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.20} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 21:02:34.101 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b411ebb u0 NavigationBar0}, surfaceController Surface(name=NavigationBar0)/@0xa7ee49b
+12-11 21:02:34.101 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f5dff4e u0 StatusBar}, surfaceController Surface(name=StatusBar)/@0xc90c038
+12-11 21:02:34.101 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2479687 u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0x7831811
+12-11 21:02:34.090 D/NetworkSecurityConfig( 5209): No Network Security Config specified, using platform default
+12-11 21:02:34.104 W/ActivityThread( 1283): performConfigurationChanged didn't callback to IME , configDiff=536870912, mConfiguration={1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.41}
+12-11 21:02:34.105 W/system_server(  510): Long monitor contention with owner Binder:510_6 (849) at void com.android.server.am.ActivityManagerService.publishContentProviders(android.app.IApplicationThread, java.util.List)(ActivityManagerService.java:7759) waiters=1 in boolean com.android.server.am.ActivityManagerService.refContentProvider(android.os.IBinder, int, int) for 125ms
+12-11 21:02:34.119 I/Safeboot( 5128): Checking safeboot...
+12-11 21:02:34.120 I/Safeboot( 5128): Not entering safeboot; wrong process.
+12-11 21:02:34.135 D/Zygote  (  293): Forked child process 5241
+12-11 21:02:34.137 W/ActivityManager(  510): Slow operation: 71ms so far, now at startProcess: returned from zygote!
+12-11 21:02:34.138 I/InputManager-JNI(  510): Viewport [0] to add: local:8141603649153536, isActive: true
+12-11 21:02:34.139 I/InputReader(  510): Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.139 I/InputReader(  510): Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1024x576, orientation 2, mode 1, display id 0
+12-11 21:02:34.139 I/InputReader(  510): Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.140 I/InputReader(  510): Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.140 I/InputReader(  510): Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 21:02:34.141 W/m.xilaifeng.ap( 5241): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:34.141 I/ndk_translation( 5241): Initialized NDK translation (armv7l), version 0.2.2
+12-11 21:02:34.144 W/ActivityManager(  510): Slow operation: 78ms so far, now at startProcess: done updating battery stats
+12-11 21:02:34.144 W/ActivityManager(  510): Slow operation: 78ms so far, now at startProcess: building log message
+12-11 21:02:34.144 I/ActivityManager(  510): Start proc 5241:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 21:02:34.144 W/ActivityManager(  510): Slow operation: 78ms so far, now at startProcess: starting to update pids map
+12-11 21:02:34.146 I/PBSessionCacheImpl( 1590): Deleted sessionId[6994690970867291] from persistence.
+12-11 21:02:34.152 W/BestClock(  510): java.time.DateTimeException: Missing NTP fix
+12-11 21:02:34.156 W/ActivityManager(  510): Slow operation: 89ms so far, now at startProcess: done updating pids map
+12-11 21:02:34.170 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2479687 u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0x7831811
+12-11 21:02:34.217 W/SearchServiceCore( 1590): Abort, client detached.
+12-11 21:02:34.251 I/WindowManager(  510): Screen frozen for +261ms due to Window{f5dff4e u0 StatusBar}
+12-11 21:02:34.266 D/DocumentsApplication( 5209): OverlayManager.setEnabled() result: true
+12-11 21:02:34.266 I/Icing   ( 1735): IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-11 21:02:34.288 W/ImageReader_JNI(  510): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-11 21:02:34.311 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.324 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10143; state: DISABLED
+12-11 21:02:34.324 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10143; state: DISABLED
+12-11 21:02:34.311 I/chatty  (  510): uid=1000(system) Binder:510_20 identical 2 lines
+12-11 21:02:34.311 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.327 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.327 I/chatty  (  510): uid=1000(system) Binder:510_A identical 2 lines
+12-11 21:02:34.327 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.340 I/Icing   ( 1735): Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 21:02:34.341 D/Zygote  (  293): Forked child process 5261
+12-11 21:02:34.343 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.343 I/chatty  (  510): uid=1000(system) Binder:510_E identical 2 lines
+12-11 21:02:34.343 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.344 W/EmuHWC2 (  310): validate: layer 16 CompositionType 1, fallback
+12-11 21:02:34.348 W/bdhq    ( 5128): Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-11 21:02:34.369 W/Icing   ( 1735): No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 21:02:34.373 W/NotificationHistory(  510): Attempted to add notif for locked/gone/disabled user 0
+12-11 21:02:34.385 I/Icing   ( 1735): Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 21:02:34.385 I/Icing   ( 1735): doRemovePackageData com.xilaifeng.app [CONTEXT service_id=21 ]
+12-11 21:02:34.400 W/droid.apps.doc( 5261): Unexpected CPU variant for X86 using defaults: x86
+12-11 21:02:34.402 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.403 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.403 I/chatty  (  510): uid=1000(system) Binder:510_A identical 2 lines
+12-11 21:02:34.403 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.403 W/EmuHWC2 (  310): validate: layer 16 CompositionType 1, fallback
+12-11 21:02:34.407 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.408 I/adbd    (  378): jdwp connection from 5241
+12-11 21:02:34.408 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.408 I/chatty  (  510): uid=1000(system) Binder:510_A identical 2 lines
+12-11 21:02:34.408 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.409 W/EmuHWC2 (  310): validate: layer 16 CompositionType 1, fallback
+12-11 21:02:34.409 W/ActivityManager(  510): Slow operation: 84ms so far, now at startProcess: returned from zygote!
+12-11 21:02:34.412 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.416 I/adbd    (  378): jdwp connection from 5261
+12-11 21:02:34.419 W/ActivityManager(  510): Slow operation: 94ms so far, now at startProcess: done updating battery stats
+12-11 21:02:34.419 W/ActivityManager(  510): Slow operation: 95ms so far, now at startProcess: building log message
+12-11 21:02:34.419 I/ActivityManager(  510): Start proc 5261:com.google.android.apps.docs/u0a143 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-11 21:02:34.419 W/ActivityManager(  510): Slow operation: 95ms so far, now at startProcess: starting to update pids map
+12-11 21:02:34.420 W/ActivityManager(  510): Slow operation: 96ms so far, now at startProcess: done updating pids map
+12-11 21:02:34.420 D/InterruptionStateProvider(  667): No bubble up: not allowed to bubble: -1|android|19|null|1000
+12-11 21:02:34.420 D/InterruptionStateProvider(  667): No heads up: unimportant notification: -1|android|19|null|1000
+12-11 21:02:34.421 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:34.421 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:34.424 I/Fitness ( 1153): FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+12-11 21:02:34.427 W/EmuHWC2 (  310): validate: layer 16 CompositionType 1, fallback
+12-11 21:02:34.427 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.427 I/chatty  (  510): uid=1000(system) Binder:510_A identical 2 lines
+12-11 21:02:34.427 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.429 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.443 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.444 I/chatty  (  510): uid=1000(system) Binder:510_A identical 2 lines
+12-11 21:02:34.444 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.444 W/EmuHWC2 (  310): validate: layer 16 CompositionType 1, fallback
+12-11 21:02:34.448 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.448 D/NuPlayerDriver(  427): NuPlayerDriver(0xf5cc12a0) created, clientPid(667)
+12-11 21:02:34.461 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.461 I/ActivityManager(  510): Killing 4728:com.google.android.projection.gearhead:shared/u0a122 (adj 945): empty for 4362s
+12-11 21:02:34.461 I/chatty  (  510): uid=1000(system) Binder:510_10 identical 2 lines
+12-11 21:02:34.461 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.463 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.468 D/ApplicationLoaders( 5261): Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 21:02:34.469 I/droid.apps.doc( 5261): The ClassLoaderContext is a special shared library.
+12-11 21:02:34.479 I/MediaProvider( 1366): Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.xilaifeng.app flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-11 21:02:34.480 D/NetworkSecurityConfig( 5241): No Network Security Config specified, using platform default
+12-11 21:02:34.480 D/NetworkSecurityConfig( 5241): No Network Security Config specified, using platform default
+12-11 21:02:34.482 I/droid.apps.doc( 5261): The ClassLoaderContext is a special shared library.
+12-11 21:02:34.488 D/nativeloader( 5261): classloader namespace configured for unbundled product apk. library_path=/product/app/Drive/lib/x86:/product/app/Drive/Drive.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 21:02:34.495 I/MediaProvider( 1366): End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.xilaifeng.app flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-11 21:02:34.518 I/Zygote  (  293): Process 4728 exited due to signal 9 (Killed)
+12-11 21:02:34.519 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.520 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.520 I/chatty  (  510): uid=1000(system) Binder:510_5 identical 2 lines
+12-11 21:02:34.520 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 21:02:34.521 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.523 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.527 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.531 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.544 D/NetworkSecurityConfig( 5261): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:34.544 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.547 D/NetworkSecurityConfig( 5261): Using Network Security Config from resource network_security_config debugBuild: false
+12-11 21:02:34.548 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.555 I/libprocessgroup(  510): Successfully killed process cgroup uid 10122 pid 4728 in 49ms
+12-11 21:02:34.561 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.563 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.567 D/GenericSource(  427): FileSource remote
+12-11 21:02:34.578 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.581 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.594 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.596 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.598 I/MediaFocusControl(  510): requestAudioFocus() from uid/pid 10157/667 clientId=android.media.AudioManager@1b7f288 callingPack=com.android.systemui req=3 flags=0x0 sdk=30
+12-11 21:02:34.612 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.614 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.628 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.631 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.644 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.647 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.652 W/droid.apps.doc( 5261): Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-11 21:02:34.652 W/droid.apps.doc( 5261): Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 21:02:34.652 W/droid.apps.doc( 5261): Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 21:02:34.661 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.741 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.743 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.745 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 21:02:34.748 W/EmuHWC2 (  310): validate: layer 22 CompositionType 1, fallback
+12-11 21:02:34.749 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 21:02:34.775 I/Mono    ( 5241): JNI_OnLoad called
+12-11 21:02:34.849 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 21:02:34.850 I/Gralloc4( 5241): mapper 4.x is not supported
+12-11 21:02:34.851 D/HostConnection( 5241): createUnique: call
+12-11 21:02:34.854 D/HostConnection( 5241): HostConnection::get() New Host Connection established 0xe9f634e0, tid 5241
+12-11 21:02:34.858 D/HostConnection( 5241): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 21:02:34.874 W/system_server(  510): Failed to determine oat file name for dex location /data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk: Dalvik cache directory does not exist
+12-11 21:02:34.875 D/EventSequenceValidator(  510): Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-11 21:02:34.875 I/cmd     ( 5204): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:34.876 D/ArtManagerInternalImpl(  510): /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 21:02:34.888 I/ActivityTaskManager(  510): Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +915ms
+12-11 21:02:34.956 I/GAv4    ( 5261): Google Analytics 202.3.00 is starting up. To enable debug logging on a device run:
+12-11 21:02:34.956 I/GAv4    ( 5261):   adb shell setprop log.tag.GAv4 DEBUG
+12-11 21:02:34.956 I/GAv4    ( 5261):   adb logcat -s GAv4
+12-11 21:02:34.981 W/GAv4    ( 5261): CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+12-11 21:02:35.008 I/TetheringManager( 5261): registerTetheringEventCallback:com.google.android.apps.docs
+12-11 21:02:35.013 W/FieldDefinition( 5261): [RxCachedThreadScheduler-6] Ignoring isIndexed constraint as field also has uniqueness constraint (on just this field, and therefore SQLite will have to create an index on that. For field: bok$a@2c39dd1
+12-11 21:02:35.056 I/Unity   ( 5241): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 21:02:35.101 I/GenericSource(  427): start
+12-11 21:02:35.108 D/CCodec  (  427): allocate(c2.android.vorbis.decoder)
+12-11 21:02:35.109 V/C2Store (  440): in init
+12-11 21:02:35.109 V/C2Store (  440): loading dll
+12-11 21:02:35.113 I/CCodec  (  427): Created component [c2.android.vorbis.decoder]
+12-11 21:02:35.115 D/CCodecConfig(  427): read media type: audio/vorbis
+12-11 21:02:35.116 V/MediaRouter(  667): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 21:02:35.116 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: algo.buffers.max-count.values
+12-11 21:02:35.117 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: output.subscribed-indices.values
+12-11 21:02:35.117 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-11 21:02:35.117 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-11 21:02:35.118 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-11 21:02:35.119 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-11 21:02:35.119 D/ReflectedParamUpdater(  427): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-11 21:02:35.120 I/CCodecConfig(  427): query failed after returning 7 values (BAD_INDEX)
+12-11 21:02:35.120 D/CCodecConfig(  427): c2 config diff is Dict {
+12-11 21:02:35.120 D/CCodecConfig(  427):   c2::u32 coded.bitrate.value = 64000
+12-11 21:02:35.120 D/CCodecConfig(  427):   c2::u32 input.buffers.max-size.value = 32768
+12-11 21:02:35.120 D/CCodecConfig(  427):   c2::u32 input.delay.value = 0
+12-11 21:02:35.120 D/CCodecConfig(  427):   string input.media-type.value = "audio/vorbis"
+12-11 21:02:35.120 D/CCodecConfig(  427):   string output.media-type.value = "audio/raw"
+12-11 21:02:35.120 D/CCodecConfig(  427):   c2::u32 raw.channel-count.value = 1
+12-11 21:02:35.120 D/CCodecConfig(  427):   c2::u32 raw.sample-rate.value = 48000
+12-11 21:02:35.120 D/CCodecConfig(  427): }
+12-11 21:02:35.121 D/CCodec  (  427): [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-11 21:02:35.121 D/CCodecConfig(  427): no c2 equivalents for durationUs
+12-11 21:02:35.121 D/CCodecConfig(  427): no c2 equivalents for csd-1
+12-11 21:02:35.121 D/CCodecConfig(  427): no c2 equivalents for channel-mask
+12-11 21:02:35.121 D/CCodecConfig(  427): no c2 equivalents for flags
+12-11 21:02:35.124 W/Codec2Client(  427): query -- param skipped: index = 1107298332.
+12-11 21:02:35.124 D/CCodec  (  427): setup formats input: AMessage(what = 0x00000000) = {
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t channel-count = 1
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t max-input-size = 32768
+12-11 21:02:35.124 D/CCodec  (  427):   string mime = "audio/vorbis"
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t sample-rate = 48000
+12-11 21:02:35.124 D/CCodec  (  427): } and output: AMessage(what = 0x00000000) = {
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t channel-count = 1
+12-11 21:02:35.124 D/CCodec  (  427):   string mime = "audio/raw"
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t sample-rate = 48000
+12-11 21:02:35.124 D/CCodec  (  427):   int32_t channel-mask = 1
+12-11 21:02:35.124 D/CCodec  (  427): }
+12-11 21:02:35.124 I/MediaCodec(  427): MediaCodec will operate in async mode
+12-11 21:02:35.125 W/Codec2Client(  427): query -- param skipped: index = 1342179345.
+12-11 21:02:35.125 W/Codec2Client(  427): query -- param skipped: index = 2415921170.
+12-11 21:02:35.125 E/FMQ     (  427): grantorIdx must be less than 3
+12-11 21:02:35.125 E/FMQ     (  427): grantorIdx must be less than 3
+12-11 21:02:35.125 D/CCodecBufferChannel(  427): [c2.android.vorbis.decoder#159] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-11 21:02:35.125 E/FMQ     (  440): grantorIdx must be less than 3
+12-11 21:02:35.126 E/FMQ     (  440): grantorIdx must be less than 3
+12-11 21:02:35.126 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b5c2a8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 8/24 (fetch/transfer)
+12-11 21:02:35.126 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b5c2a8 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 24, 67% unfetched
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b5db18 : 0(0 size) total buffers - 0(0 size) used buffers - 1/9 (recycle/alloc) - 8/18 (fetch/transfer)
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b5db18 cached: 0/0M, 0/0% in use; allocs: 9, 11% recycled; transfers: 18, 56% unfetched
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  667): bufferpool2 0xe9b49e78 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 10/36 (fetch/transfer)
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  667): Destruction - bufferpool2 0xe9b49e78 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 36, 72% unfetched
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  667): bufferpool2 0xe9b49c58 : 0(0 size) total buffers - 0(0 size) used buffers - 3/9 (recycle/alloc) - 12/38 (fetch/transfer)
+12-11 21:02:35.127 D/BufferPoolAccessor2.0(  667): Destruction - bufferpool2 0xe9b49c58 cached: 0/0M, 0/0% in use; allocs: 9, 33% recycled; transfers: 38, 68% unfetched
+12-11 21:02:35.128 D/BufferPoolAccessor2.0(  667): bufferpool2 0xe9b4ad58 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 7/18 (fetch/transfer)
+12-11 21:02:35.128 D/BufferPoolAccessor2.0(  667): Destruction - bufferpool2 0xe9b4ad58 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 18, 61% unfetched
+12-11 21:02:35.128 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b508b8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 7/26 (fetch/transfer)
+12-11 21:02:35.128 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b508b8 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 26, 73% unfetched
+12-11 21:02:35.129 I/CCodecBufferChannel(  427): [c2.android.vorbis.decoder#159] Created output block pool with allocatorID 16 => poolID 26 - OK
+12-11 21:02:35.129 D/CCodecBufferChannel(  427): [c2.android.vorbis.decoder#159] Configured output block pool ids 26 => OK
+12-11 21:02:35.129 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b5a818 : 0(0 size) total buffers - 0(0 size) used buffers - 0/9 (recycle/alloc) - 8/24 (fetch/transfer)
+12-11 21:02:35.129 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b5a818 cached: 0/0M, 0/0% in use; allocs: 9, 0% recycled; transfers: 24, 67% unfetched
+12-11 21:02:35.129 E/ion     (  427): ioctl c0044901 failed with code -1: Inappropriate ioctl for device
+12-11 21:02:35.130 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b5a4e8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 7/34 (fetch/transfer)
+12-11 21:02:35.130 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b5a4e8 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 34, 79% unfetched
+12-11 21:02:35.130 D/BufferPoolAccessor2.0(  510): bufferpool2 0xe9b5cf68 : 0(0 size) total buffers - 0(0 size) used buffers - 2/9 (recycle/alloc) - 12/34 (fetch/transfer)
+12-11 21:02:35.130 D/BufferPoolAccessor2.0(  510): Destruction - bufferpool2 0xe9b5cf68 cached: 0/0M, 0/0% in use; allocs: 9, 22% recycled; transfers: 34, 65% unfetched
+12-11 21:02:35.132 D/SimpleC2Component(  440): Using output block pool with poolID 26 => got 26 - 0
+12-11 21:02:35.133 E/FMQ     (  427): grantorIdx must be less than 3
+12-11 21:02:35.133 E/FMQ     (  440): grantorIdx must be less than 3
+12-11 21:02:35.136 W/droid.apps.doc( 5261): Long monitor contention with owner RxCachedThreadScheduler-6 (5331) at java.lang.Object snw.a()(PG:3) waiters=0 in java.lang.Object snw.a() for 135ms
+12-11 21:02:35.112 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.116 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.118 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.129 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.155 E/FMQ     (  440): grantorIdx must be less than 3
+12-11 21:02:35.155 E/FMQ     (  427): grantorIdx must be less than 3
+12-11 21:02:35.134 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.137 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.140 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.145 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.172 D/AudioFlinger(  421): Client defaulted notificationFrames to 12213 for frameCount 24426
+12-11 21:02:35.173 D/AF::TrackHandle(  421): OpPlayAudio: track:56 usage:5 not muted
+12-11 21:02:35.153 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:35.153 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.165 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.166 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.168 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.173 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.212 D/AudioTrack(  427): getTimestamp_l(16): device stall time corrected using current time 4781882142800
+12-11 21:02:35.214 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:35.178 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:35.178 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.181 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:35.183 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.185 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:35.188 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.195 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:35.197 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.201 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.206 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.211 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.214 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.216 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.217 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.219 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.225 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.229 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.232 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.234 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.238 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:35.241 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.243 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:35.244 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.247 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.249 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.252 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:35.253 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.256 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:35.258 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.273 I/ProvidersCache( 5209): Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 21:02:35.266 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.268 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.308 I/PeopleChimeraService( 1735): onService. callbacks = zup@be7be60, request = com.google.android.gms.common.internal.GetServiceRequest@bed7f19
+12-11 21:02:35.272 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.278 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.279 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.282 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.284 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.286 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:35.288 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.291 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.293 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.296 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.298 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.301 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:35.306 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.308 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.312 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.336 I/Unity   ( 5241): SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 21:02:35.338 I/Unity   ( 5241): SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 21:02:35.340 I/Unity   ( 5241): ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 21:02:35.340 I/Unity   ( 5241): Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 21:02:35.315 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:35.316 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.318 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:35.320 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.323 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:35.328 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.332 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.335 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.341 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.342 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.344 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.346 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.348 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:35.356 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.359 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.385 I/Icing   ( 1735): Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 21:02:35.362 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.366 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.366 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.368 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.371 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.375 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:35.376 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.378 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.380 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.405 I/Icing   ( 1735): Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 21:02:35.384 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:35.387 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.387 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:35.391 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.393 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:35.398 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.449 I/Icing   ( 1735): Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-11 21:02:35.452 I/Icing   ( 1735): Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 21:02:35.490 D/CompatibilityChangeReporter( 5261): Compat change id reported: 119147584; UID 10143; state: DISABLED
+12-11 21:02:35.558 I/Icing   ( 1735): Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 21:02:35.561 I/Icing   ( 1735): Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 21:02:35.646 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.649 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.651 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.657 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.660 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.661 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.663 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.665 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.668 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:35.670 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.675 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.680 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.684 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:35.687 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:35.687 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.690 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:35.693 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.697 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.701 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:35.701 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.706 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.709 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:35.713 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:35.714 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.719 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:35.719 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.727 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:35.731 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:35.734 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:35.737 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:35.737 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:35.742 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:35.746 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:35.993 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x87502000-0x87502fff], got write-back
+12-11 21:02:35.995 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874fb000-0x874fbfff], got write-back
+12-11 21:02:35.999 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:36.002 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:36.003 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.006 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:36.011 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.013 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:36.016 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.016 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:36.023 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.024 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:36.030 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:36.033 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:36.036 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:36.036 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.039 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:36.041 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.046 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:36.049 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x87502000-0x87502fff], got write-back
+12-11 21:02:36.052 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874fb000-0x874fbfff], got write-back
+12-11 21:02:36.055 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.061 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:36.064 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:36.067 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.067 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:36.074 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.074 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:36.077 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.082 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:36.085 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:36.089 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:36.093 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:36.315 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.318 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.322 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:36.328 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x87502000-0x87502fff], got write-back
+12-11 21:02:36.332 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874fb000-0x874fbfff], got write-back
+12-11 21:02:36.363 I/system_server(  510): Explicit concurrent copying GC freed 191839(9577KB) AllocSpace objects, 10(324KB) LOS objects, 49% free, 13MB/27MB, paused 682us total 57.916ms
+12-11 21:02:36.337 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:36.340 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:36.341 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.343 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:36.347 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x8750e000-0x8750efff], got write-back
+12-11 21:02:36.347 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.353 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874dc000-0x874dcfff], got write-back
+12-11 21:02:36.353 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.359 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:36.362 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:36.364 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87506000-0x87506fff], got write-back
+12-11 21:02:36.366 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.367 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:36.392 D/WifiNl80211Manager(  510): Scan result ready event
+12-11 21:02:36.392 D/WifiNative(  510): Scan result ready event
+12-11 21:02:36.370 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.374 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:36.375 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:36.381 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.384 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.390 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ef000-0x874effff], got write-back
+12-11 21:02:36.393 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874d8000-0x874d8fff], got write-back
+12-11 21:02:36.393 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.395 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x875a5000-0x875a5fff], got write-back
+12-11 21:02:36.398 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.400 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x828cb000-0x828cbfff], got write-back
+12-11 21:02:36.403 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x874ca000-0x874cafff], got write-back
+12-11 21:02:36.406 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x876cb000-0x876cbfff], got write-back
+12-11 21:02:36.409 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x829b3000-0x829b3fff], got write-back
+12-11 21:02:36.639 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.642 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874be000-0x874befff], got write-back
+12-11 21:02:36.645 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x8771a000-0x8771afff], got write-back
+12-11 21:02:36.647 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x87502000-0x87502fff], got write-back
+12-11 21:02:36.650 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874fb000-0x874fbfff], got write-back
+12-11 21:02:36.678 D/CCodecBufferChannel(  427): [c2.android.vorbis.decoder#159] buffers after EOS ignored (0 us)
+12-11 21:02:36.655 W/x86/PAT (    0): .vorbis.decoder:5358 map pfn RAM range req write-combining for [mem 0x87706000-0x87706fff], got write-back
+12-11 21:02:36.658 W/x86/PAT (    0): NPDecoder-CL:5353 map pfn RAM range req write-combining for [mem 0x874c2000-0x874c2fff], got write-back
+12-11 21:02:36.678 I/chatty  (  427): uid=1013(media) /system/bin/mediaserver identical 1 line
+12-11 21:02:36.680 D/CCodecBufferChannel(  427): [c2.android.vorbis.decoder#159] buffers after EOS ignored (0 us)
+12-11 21:02:36.683 D/AudioTrack(  427): stop(16): called with 82980 frames delivered
+12-11 21:02:36.756 E/libprocessgroup( 5241): set_timerslack_ns write failed: Operation not permitted
+12-11 21:02:36.804 I/chatty  ( 5241): uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 21:02:36.804 E/libprocessgroup( 5241): set_timerslack_ns write failed: Operation not permitted
+12-11 21:02:36.961 I/Unity   ( 5241): Company Name: xilaifeng
+12-11 21:02:36.962 I/Unity   ( 5241): Product Name: 喜相逢
+12-11 21:02:36.998 D/HostConnection( 5241): HostConnection::get() New Host Connection established 0xe9f51c70, tid 5320
+12-11 21:02:37.001 D/HostConnection( 5241): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 21:02:37.019 D/vulkan  ( 5241): searching for layers in '/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/lib/arm'
+12-11 21:02:37.020 D/vulkan  ( 5241): searching for layers in '/data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/lib/armeabi-v7a'
+12-11 21:02:37.053 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkGetPhysicalDeviceFragmentShadingRatesKHR
+12-11 21:02:37.055 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 21:02:37.057 D/goldfish_vulkan( 5241): on_vkEnumerateDeviceExtensionProperties: host has ext semaphore? win32 0 posix 0
+12-11 21:02:37.066 I/chatty  ( 5241): uid=10169(com.xilaifeng.app) UnityMain identical 8 lines
+12-11 21:02:37.066 D/goldfish_vulkan( 5241): on_vkEnumerateDeviceExtensionProperties: host has ext semaphore? win32 0 posix 0
+12-11 21:02:37.072 E/ndk_translation( 5241): Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 21:02:37.072 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 21:02:37.073 E/ndk_translation( 5241): Unknown function is used with vkGetDeviceProcAddr: vkCmdEndRenderPass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkCmdEndRenderPass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetDeviceProcAddr: vkCmdNextSubpass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkCmdNextSubpass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetDeviceProcAddr: vkCreateRenderPass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkCreateRenderPass2KHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetDeviceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 21:02:37.074 E/ndk_translation( 5241): Unknown function is used with vkGetInstanceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 21:02:37.197 I/MediaFocusControl(  510): abandonAudioFocus() from uid/pid 10157/667 clientId=android.media.AudioManager@1b7f288
+12-11 21:02:37.197 V/MediaPlayer(  667): resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-11 21:02:37.197 V/MediaPlayer(  667): cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-11 21:02:37.197 D/NuPlayerDriver(  427): reset(0xf5cc12a0) at state 6
+12-11 21:02:37.202 I/hw-BpHwBinder(  440): onLastStrongRef automatically unlinking death recipients
+12-11 21:02:37.202 I/hw-BpHwBinder(  427): onLastStrongRef automatically unlinking death recipients
+12-11 21:02:37.203 V/C2Store (  440): in ~ComponentModule
+12-11 21:02:37.203 V/C2Store (  440): unloading dll
+12-11 21:02:37.203 D/NuPlayerDriver(  427): notifyResetComplete(0xf5cc12a0)
+12-11 21:02:37.204 W/AMessage(  427): failed to post message as target looper for handler 0 is gone.
+12-11 21:02:37.209 I/SwappyDisplayManager( 5241): Starting looper thread
+12-11 21:02:37.211 V/SwappyVk( 5241): SwappyVk initialized for VkDevice 0xae7dfbb0 using VK_GOOGLE_display_timing on Android
+12-11 21:02:37.212 I/SwappyVk( 5241): Returning refresh duration of 16666666 nsec (approx 60.000002 Hz)
+12-11 21:02:37.217 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:37.227 V/MediaRouter( 5241): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 21:02:37.420 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:37.502 I/chatty  (  510): uid=1000(system) Binder:510_16 identical 1 line
+12-11 21:02:37.502 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:37.526 D/AudioFlinger(  421): Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 21:02:37.528 D/AF::TrackHandle(  421): OpPlayAudio: track:57 usage:1 not muted
+12-11 21:02:37.534 W/AudioTrack( 5241): Use of stream types is deprecated for operations other than volume control
+12-11 21:02:37.534 W/AudioTrack( 5241): See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 21:02:37.534 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 21:02:37.535 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 21:02:37.535 V/MediaRouter( 5241): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 21:02:37.535 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:37.916 W/DynamiteModule( 5261): Local module descriptor class for providerinstaller not found.
+12-11 21:02:37.917 W/ProviderHelper( 1153): Unknown dynamite feature providerinstaller
+12-11 21:02:37.920 W/ProviderInstaller( 5261): Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 21:02:37.923 I/droid.apps.doc( 5261): The ClassLoaderContext is a special shared library.
+12-11 21:02:37.928 I/droid.apps.doc( 5261): The ClassLoaderContext is a special shared library.
+12-11 21:02:37.929 D/nativeloader( 5261): classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 21:02:37.933 V/NativeCrypto( 5261): Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 21:02:37.942 I/ProviderInstaller( 5261): Installed default security provider GmsCore_OpenSSL
+12-11 21:02:38.054 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 21:02:38.054 I/Gralloc4( 5412): mapper 4.x is not supported
+12-11 21:02:38.058 D/HostConnection( 5412): createUnique: call
+12-11 21:02:38.058 D/HostConnection( 5412): HostConnection::get() New Host Connection established 0xeb8c0080, tid 5412
+12-11 21:02:38.062 D/HostConnection( 5412): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 21:02:38.124 I/MediaProvider( 1366): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-editor-one-frame-early.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 21:02:38.111 W/audit   (    0): audit_lost=1 audit_rate_limit=5 audit_backlog_limit=64
+12-11 21:02:38.112 E/audit   (    0): rate limit exceeded
+12-11 21:02:38.135 W/ModernMediaScanner( 1366): Failed to visit /sdcard/xxf-editor-one-frame-early.png: java.nio.file.AccessDeniedException: /sdcard/xxf-editor-one-frame-early.png
+12-11 21:02:38.136 I/MediaProvider( 1366): Scanned internal due to REASON_DEMAND, found 0 items in 4ms, 0 inserts 0 updates 0 deletes
+12-11 21:02:38.120 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:57): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 21:02:38.137 I/MediaProvider( 1366): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-editor-one-frame-early.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 21:02:38.128 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:58): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 21:02:38.128 I/chatty  ( 1366): uid=10163(com.google.android.providers.media.module) identical 2 lines
+12-11 21:02:38.128 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:61): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 21:02:38.184 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():180 call()
+12-11 21:02:38.184 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 21:02:38.983 I/perfetto(  401): probes_producer.cc:329  Producer stop (id=3)
+12-11 21:02:38.984 I/perfetto(  401): ftrace_procfs.cc:183    disabled ftrace
+12-11 21:02:38.986 I/perfetto(  402): ng_service_impl.cc:1948 Tracing session 3 ended, total sessions:0
+12-11 21:02:38.962 W/perfetto(    0): disabled ftrace
+12-11 21:02:38.987 I/iorapd  (  419): Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797022958987438800.perfetto_trace.pb
+12-11 21:02:39.153 W/earchbox:searc( 1590): Reducing the number of considered missed Gc histogram windows from 468 to 100
+12-11 21:02:39.430 I/MONO    ( 5241): Getting locale
+12-11 21:02:39.433 I/Mono    ( 5241): Locale en-US
+12-11 21:02:39.976 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():180 call()
+12-11 21:02:39.976 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 21:02:40.135 D/BufferPoolAccessor2.0(  667): evictor expired: 3, evicted: 0
+12-11 21:02:40.136 D/BufferPoolAccessor2.0(  510): evictor expired: 6, evicted: 0
+12-11 21:02:40.287 I/SwappyDisplayManager( 5241): Terminating looper thread
+12-11 21:02:40.324 I/SwappyDisplayManager( 5241): Starting looper thread
+12-11 21:02:40.324 V/SwappyVk( 5241): SwappyVk initialized for VkDevice 0xae7dfbb0 using VK_GOOGLE_display_timing on Android
+12-11 21:02:40.326 I/SwappyVk( 5241): Returning refresh duration of 16666666 nsec (approx 60.000002 Hz)
+12-11 21:02:40.511 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:40.727 D/HostConnection( 5241): HostConnection::get() New Host Connection established 0xe9f655b0, tid 5429
+12-11 21:02:41.135 E/SurfaceFlinger(  331): setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 21:02:41.135 E/SurfaceFlinger(  510): setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 21:02:41.266 I/ActivityTaskManager(  510): Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +7s307ms
+12-11 21:02:41.266 D/EventSequenceValidator(  510): Transition from ACTIVITY_FINISHED to REPORT_FULLY_DRAWN
+12-11 21:02:42.129 D/BufferPoolAccessor2.0(  440): bufferpool2 0xedcc1238 : 0(0 size) total buffers - 0(0 size) used buffers - 92/97 (recycle/alloc) - 5/96 (fetch/transfer)
+12-11 21:02:42.129 D/BufferPoolAccessor2.0(  440): evictor expired: 1, evicted: 1
+12-11 21:02:42.133 D/BufferPoolAccessor2.0(  427): bufferpool2 0xf2280578 : 0(0 size) total buffers - 0(0 size) used buffers - 93/104 (recycle/alloc) - 11/198 (fetch/transfer)
+12-11 21:02:42.133 D/BufferPoolAccessor2.0(  427): evictor expired: 1, evicted: 1
+12-11 21:02:42.211 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 32741630439389088 seems implausible relative to expectedPresent 4788895544006
+12-11 21:02:42.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 179151198634702752 seems implausible relative to expectedPresent 4788912210672
+12-11 21:02:42.276 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 321368247388927904 seems implausible relative to expectedPresent 4788962210670
+12-11 21:02:42.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 471015941752551328 seems implausible relative to expectedPresent 4788995544002
+12-11 21:02:42.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 619638629286082464 seems implausible relative to expectedPresent 4789028877334
+12-11 21:02:42.377 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 765223984667359136 seems implausible relative to expectedPresent 4789062210666
+12-11 21:02:42.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 915338099594426272 seems implausible relative to expectedPresent 4789095543998
+12-11 21:02:42.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1060826221211088800 seems implausible relative to expectedPresent 4789128877330
+12-11 21:02:42.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1200035792130733984 seems implausible relative to expectedPresent 4789162210662
+12-11 21:02:42.511 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1341030304213956512 seems implausible relative to expectedPresent 4789195543994
+12-11 21:02:42.659 D/CompatibilityChangeReporter( 5241): Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 21:02:42.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1474378623459063712 seems implausible relative to expectedPresent 4789345543988
+12-11 21:02:42.668 W/SensorService(  510): sensor 00000000 already enabled in connection 0xe9f0abf0 (ignoring)
+12-11 21:02:43.895 I/ActivityManager(  510): Killing 4769:com.google.android.configupdater/u0a121 (adj 999): empty for 3834s
+12-11 21:02:43.909 E/libprocessgroup(  510): AddTidToCgroup failed to write '5431'; fd=67: Invalid argument
+12-11 21:02:43.909 E/libprocessgroup(  510): Failed to add task into cgroup
+12-11 21:02:43.909 W/libprocessgroup(  510): ExecuteForTask failed for aggregate profile: Invalid argument
+12-11 21:02:43.911 I/Zygote  (  293): Process 4769 exited due to signal 9 (Killed)
+12-11 21:02:43.914 I/ActivityManager(  510): Killing 2479:com.google.android.gms.unstable/u0a117 (adj 999): empty for 1843s
+12-11 21:02:43.925 I/Zygote  (  293): Process 2479 exited due to signal 9 (Killed)
+12-11 21:02:43.941 I/libprocessgroup(  510): Successfully killed process cgroup uid 10121 pid 4769 in 44ms
+12-11 21:02:43.941 I/libprocessgroup(  510): Successfully killed process cgroup uid 10117 pid 2479 in 0ms
+12-11 21:02:44.335 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 21:02:45.122 D/CompatibilityChangeReporter( 5209): Compat change id reported: 150939131; UID 10083; state: ENABLED
+12-11 21:02:45.122 I/ProvidersCache( 5209): Updating roots due to change on user 0at content://com.google.android.apps.docs.storage/root
+12-11 21:02:45.135 I/ProvidersCache( 5209): Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 21:02:45.561 I/Unity   ( 5241): 21:02:45.221-1: Init lua state cost: 1.332407
+12-11 21:02:48.090 E/blor    ( 1153): Trace clearcut-ClearcutLoggerChimeraService-IClearcutLoggerService_0 timed out after 2806275 ms. Complete trace: # blpa@47b18dc1
+12-11 21:02:48.090 E/blor    ( 1153): blpe: 
+12-11 21:02:48.090 E/blor    ( 1153): 	at tk_trace.GlobalPostProcessing(Started After:0)
+12-11 21:02:48.090 E/blor    ( 1153): 	at tk_trace.40-LogOperation(Started After:0)
+12-11 21:02:48.090 E/blor    ( 1153): 	at tk_trace.clearcut-ClearcutLoggerChimeraService-IClearcutLoggerService_0(Started After:0)
+12-11 21:02:48.114 W/UriGrantsManagerService(  510): No permission grants found for com.google.android.apps.photos
+12-11 21:02:48.330 I/Unity   ( 5241): 21:02:48.328-1: Register lua type cost time: 2.712257
+12-11 21:02:50.160 I/Unity   ( 5241): jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/files.txt
+12-11 21:02:50.160 I/Unity   ( 5241): /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/files.txt
+12-11 21:02:51.575 I/Unity   ( 5241): [LoopDiagCS] AppView.OnGUI entered
+12-11 21:02:52.271 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 21:02:52.350 E/SwappyVk( 5241): Failed to wait for fence 2
+12-11 21:02:52.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2110747263234275232 seems implausible relative to expectedPresent 4799062210266
+12-11 21:02:52.633 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/android
+12-11 21:02:52.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6763341161528883104 seems implausible relative to expectedPresent 4799362210254
+12-11 21:02:52.820 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/android.manifest
+12-11 21:02:52.859 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7215516426553325472 seems implausible relative to expectedPresent 4799545543580
+12-11 21:02:52.918 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/baozifilesfiles.txt
+12-11 21:02:52.961 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8938956235432327072 seems implausible relative to expectedPresent 4799645543576
+12-11 21:02:52.989 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/ios
+12-11 21:02:53.121 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/ios.manifest
+12-11 21:02:53.195 D/AF::Track(  421): interceptBuffer: took 598us to intercept 0 tracks
+12-11 21:02:53.220 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/shisanshuifilesfiles.txt
+12-11 21:02:53.272 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/xiapaifilesfiles.txt
+12-11 21:02:53.306 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 21:02:53.306 I/Gralloc4( 5434): mapper 4.x is not supported
+12-11 21:02:53.312 D/HostConnection( 5434): createUnique: call
+12-11 21:02:53.313 D/HostConnection( 5434): HostConnection::get() New Host Connection established 0xeb800240, tid 5434
+12-11 21:02:53.317 D/HostConnection( 5434): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 21:02:53.335 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/animation/junlimahjong.unity3d
+12-11 21:02:53.413 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/chat2font.unity3d
+12-11 21:02:53.503 I/cmd     ( 5438): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 21:02:53.504 I/MediaProvider( 1366): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-editor-one-frame.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 21:02:53.490 W/audit   (    0): audit_lost=2 audit_rate_limit=5 audit_backlog_limit=64
+12-11 21:02:53.494 E/audit   (    0): rate limit exceeded
+12-11 21:02:53.517 W/ModernMediaScanner( 1366): Failed to visit /sdcard/xxf-editor-one-frame.png: java.nio.file.AccessDeniedException: /sdcard/xxf-editor-one-frame.png
+12-11 21:02:53.520 I/MediaProvider( 1366): Scanned internal due to REASON_DEMAND, found 0 items in 9ms, 0 inserts 0 updates 0 deletes
+12-11 21:02:53.520 I/MediaProvider( 1366): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-editor-one-frame.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 21:02:53.500 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:63): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 21:02:53.578 D/logd    (    0): logdr: UID=2000 GID=2000 PID=5442 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-11 21:02:53.508 I/chatty  ( 1366): uid=10163(com.google.android.providers.media.module) identical 3 lines
+12-11 21:02:53.508 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:67): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 21:02:53.676 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/chat3font.unity3d
+12-11 21:02:53.815 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:53.866 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/chat4font.unity3d
+12-11 21:02:53.905 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/chatfont.unity3d
+12-11 21:02:53.934 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/junlimahjonghuisesza.unity3d
+12-11 21:02:53.965 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/junlimahjongxjssza.unity3d
+12-11 21:02:53.993 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/score1font.unity3d
+12-11 21:02:54.022 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/score2font.unity3d
+12-11 21:02:54.051 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/shengsiduhongsejianbsz.unity3d
+12-11 21:02:54.083 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/artfont/shengsidulvsejianbsz.unity3d
+12-11 21:02:54.116 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/activity.unity3d
+12-11 21:02:54.149 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/applyformerger.unity3d
+12-11 21:02:54.180 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baozicreate.unity3d
+12-11 21:02:54.212 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baozigame.unity3d
+12-11 21:02:54.241 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baozigamekaipaidha.unity3d
+12-11 21:02:54.271 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baozigamezhuangjiaxdh.unity3d
+12-11 21:02:54.300 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baoziresult.unity3d
+12-11 21:02:54.331 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baozirubcard.unity3d
+12-11 21:02:54.365 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/baoziset.unity3d
+12-11 21:02:54.393 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubaddmembers.unity3d
+12-11 21:02:54.422 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubapply.unity3d
+12-11 21:02:54.451 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubchangetext.unity3d
+12-11 21:02:54.483 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubcreate.unity3d
+12-11 21:02:54.514 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubdailirecord.unity3d
+12-11 21:02:54.542 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubdailirecorddetails.unity3d
+12-11 21:02:54.570 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubinfo.unity3d
+12-11 21:02:54.599 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubjoin.unity3d
+12-11 21:02:54.626 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubmemberlist.unity3d
+12-11 21:02:54.657 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubmerger.unity3d
+12-11 21:02:54.686 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubresult.unity3d
+12-11 21:02:54.715 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubresultdetails.unity3d
+12-11 21:02:54.741 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubroom.unity3d
+12-11 21:02:54.771 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubsetting.unity3d
+12-11 21:02:54.792 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:54.800 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubshangfenrecord.unity3d
+12-11 21:02:54.832 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubstatistical.unity3d
+12-11 21:02:54.863 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubview.unity3d
+12-11 21:02:54.877 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:54.898 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/clubwhichgame.unity3d
+12-11 21:02:54.929 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/common.unity3d
+12-11 21:02:54.957 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/commonnew.unity3d
+12-11 21:02:54.985 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/commonnewjion.unity3d
+12-11 21:02:55.028 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/commonnewsetting.unity3d
+12-11 21:02:55.068 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/download.unity3d
+12-11 21:02:55.102 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacebaituo.unity3d
+12-11 21:02:55.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 130264802834839456 seems implausible relative to expectedPresent 4801812210156
+12-11 21:02:55.134 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacecahan.unity3d
+12-11 21:02:55.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 233726497661450144 seems implausible relative to expectedPresent 4801845543488
+12-11 21:02:55.165 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacechijing.unity3d
+12-11 21:02:55.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 369436499163543456 seems implausible relative to expectedPresent 4801878876820
+12-11 21:02:55.200 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacecry.unity3d
+12-11 21:02:55.225 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 524132201734141856 seems implausible relative to expectedPresent 4801895543486
+12-11 21:02:55.233 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacedai.unity3d
+12-11 21:02:55.259 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 681111108919293856 seems implausible relative to expectedPresent 4801945543484
+12-11 21:02:55.261 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacejinyan.unity3d
+12-11 21:02:55.289 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacekun.unity3d
+12-11 21:02:55.300 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 803408584685975456 seems implausible relative to expectedPresent 4801978876816
+12-11 21:02:55.318 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacese.unity3d
+12-11 21:02:55.333 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 918495725190707104 seems implausible relative to expectedPresent 4802012210148
+12-11 21:02:55.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1072718496027441056 seems implausible relative to expectedPresent 4802028876814
+12-11 21:02:55.349 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfaceshengqi.unity3d
+12-11 21:02:55.366 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:55.375 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1167136480082327456 seems implausible relative to expectedPresent 4802045543480
+12-11 21:02:55.379 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacetiaopi.unity3d
+12-11 21:02:55.407 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacetuxue.unity3d
+12-11 21:02:55.420 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1301602457192036256 seems implausible relative to expectedPresent 4802095543478
+12-11 21:02:55.435 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacexiao.unity3d
+12-11 21:02:55.448 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1452506133136996256 seems implausible relative to expectedPresent 4802128876810
+12-11 21:02:55.465 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfaceyun.unity3d
+12-11 21:02:55.478 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1546174645398730656 seems implausible relative to expectedPresent 4802162210142
+12-11 21:02:55.492 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1664360978469681056 seems implausible relative to expectedPresent 4802162210142
+12-11 21:02:55.496 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/dynamicfacezhuakuang.unity3d
+12-11 21:02:55.523 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/effectfire.unity3d
+12-11 21:02:55.536 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1790961581970225056 seems implausible relative to expectedPresent 4802212210140
+12-11 21:02:55.553 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/effectliuju.unity3d
+12-11 21:02:55.569 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1934015346188285856 seems implausible relative to expectedPresent 4802245543472
+12-11 21:02:55.582 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/effectmabg.unity3d
+12-11 21:02:55.597 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2085306857680074656 seems implausible relative to expectedPresent 4802278876804
+12-11 21:02:55.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2184897700346263456 seems implausible relative to expectedPresent 4802295543470
+12-11 21:02:55.612 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/faceeffectbomb.unity3d
+12-11 21:02:55.630 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(2)
+12-11 21:02:55.641 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/faceeffectcheers.unity3d
+12-11 21:02:55.642 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2324640044779108256 seems implausible relative to expectedPresent 4802312210136
+12-11 21:02:55.670 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/faceeffectegg.unity3d
+12-11 21:02:55.683 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2446482683509143456 seems implausible relative to expectedPresent 4802362210134
+12-11 21:02:55.699 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/faceeffectkiss.unity3d
+12-11 21:02:55.712 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2557614532796413856 seems implausible relative to expectedPresent 4802395543466
+12-11 21:02:55.725 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/faceeffectshoe.unity3d
+12-11 21:02:55.726 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2711634637011351456 seems implausible relative to expectedPresent 4802412210132
+12-11 21:02:55.754 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonbet.unity3d
+12-11 21:02:55.767 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2797099761737725856 seems implausible relative to expectedPresent 4802445543464
+12-11 21:02:55.780 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonchat.unity3d
+12-11 21:02:55.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2948823346939492256 seems implausible relative to expectedPresent 4802478876796
+12-11 21:02:55.809 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommoncreate.unity3d
+12-11 21:02:55.809 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3031722228706506656 seems implausible relative to expectedPresent 4802495543462
+12-11 21:02:55.837 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommoneffecthanpaidikdongha.unity3d
+12-11 21:02:55.852 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3179786501772081056 seems implausible relative to expectedPresent 4802528876794
+12-11 21:02:55.865 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommoneffecthuoyianxiaog.unity3d
+12-11 21:02:55.879 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3272904828723197856 seems implausible relative to expectedPresent 4802562210126
+12-11 21:02:55.892 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommongame.unity3d
+12-11 21:02:55.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3395974110112970656 seems implausible relative to expectedPresent 4802578876792
+12-11 21:02:55.922 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommongamedaojishizhuanqdh.unity3d
+12-11 21:02:55.935 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3513683701814065056 seems implausible relative to expectedPresent 4802612210124
+12-11 21:02:55.942 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:55.951 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommongameend.unity3d
+12-11 21:02:55.965 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3634358968433047456 seems implausible relative to expectedPresent 4802645543456
+12-11 21:02:55.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3753690339785111456 seems implausible relative to expectedPresent 4802662210122
+12-11 21:02:55.979 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommongps.unity3d
+12-11 21:02:56.007 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommoninvite.unity3d
+12-11 21:02:56.020 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3889302643666122656 seems implausible relative to expectedPresent 4802695543454
+12-11 21:02:56.034 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonjoin.unity3d
+12-11 21:02:56.048 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4041542913433597856 seems implausible relative to expectedPresent 4802728876786
+12-11 21:02:56.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4168450607095805856 seems implausible relative to expectedPresent 4802745543452
+12-11 21:02:56.065 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonplayerinfo.unity3d
+12-11 21:02:56.092 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4281050905701578656 seems implausible relative to expectedPresent 4802762210118
+12-11 21:02:56.095 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonresult.unity3d
+12-11 21:02:56.121 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonrubcard.unity3d
+12-11 21:02:56.135 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4373990562013181856 seems implausible relative to expectedPresent 4802812210116
+12-11 21:02:56.149 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonrubcard.unity3d.manifest
+12-11 21:02:56.159 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4511266736224663456 seems implausible relative to expectedPresent 4802828876782
+12-11 21:02:56.175 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4612709568788887456 seems implausible relative to expectedPresent 4802845543448
+12-11 21:02:56.180 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonrule.unity3d
+12-11 21:02:56.207 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/gamecommonset.unity3d
+12-11 21:02:56.221 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4751498430482020256 seems implausible relative to expectedPresent 4802895543446
+12-11 21:02:56.236 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/invite.unity3d
+12-11 21:02:56.250 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4904459395761764256 seems implausible relative to expectedPresent 4802928876778
+12-11 21:02:56.265 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongbuhuatiles.unity3d
+12-11 21:02:56.280 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4981602591855409056 seems implausible relative to expectedPresent 4802962210110
+12-11 21:02:56.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5143339893307799456 seems implausible relative to expectedPresent 4802978876776
+12-11 21:02:56.293 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongchat.unity3d
+12-11 21:02:56.323 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongdesk.unity3d
+12-11 21:02:56.336 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5228217896004810656 seems implausible relative to expectedPresent 4803012210108
+12-11 21:02:56.351 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjonggame.unity3d
+12-11 21:02:56.364 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5355362671861757856 seems implausible relative to expectedPresent 4803045543440
+12-11 21:02:56.375 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5529085079553636256 seems implausible relative to expectedPresent 4803045543440
+12-11 21:02:56.381 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjonggameend.unity3d
+12-11 21:02:56.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5595375752283748256 seems implausible relative to expectedPresent 4803095543438
+12-11 21:02:56.411 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjonggameqingchupaidh.unity3d
+12-11 21:02:56.437 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjonggps.unity3d
+12-11 21:02:56.451 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5768525211338340256 seems implausible relative to expectedPresent 4803128876770
+12-11 21:02:56.466 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongmain.unity3d
+12-11 21:02:56.480 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5844507477771876256 seems implausible relative to expectedPresent 4803162210102
+12-11 21:02:56.492 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongrecord.unity3d
+12-11 21:02:56.505 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6008445949963466656 seems implausible relative to expectedPresent 4803178876768
+12-11 21:02:56.519 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongroomrule.unity3d
+12-11 21:02:56.526 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6092084425098852256 seems implausible relative to expectedPresent 4803195543434
+12-11 21:02:56.540 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(3)
+12-11 21:02:56.548 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongroundend.unity3d
+12-11 21:02:56.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6243625044693809056 seems implausible relative to expectedPresent 4803245543432
+12-11 21:02:56.575 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/junlimahjongvotedissolve.unity3d
+12-11 21:02:56.590 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6322460457902077856 seems implausible relative to expectedPresent 4803262210098
+12-11 21:02:56.604 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/login.unity3d
+12-11 21:02:56.617 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6490028606955517856 seems implausible relative to expectedPresent 4803295543430
+12-11 21:02:56.635 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongcards.unity3d
+12-11 21:02:56.649 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6563577774415869856 seems implausible relative to expectedPresent 4803328876762
+12-11 21:02:56.661 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6727417462359652256 seems implausible relative to expectedPresent 4803345543428
+12-11 21:02:56.664 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectbu.unity3d
+12-11 21:02:56.692 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6820082240764311456 seems implausible relative to expectedPresent 4803362210094
+12-11 21:02:56.693 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectchi.unity3d
+12-11 21:02:56.722 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectfangpaodh.unity3d
+12-11 21:02:56.736 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6944349388532938656 seems implausible relative to expectedPresent 4803412210092
+12-11 21:02:56.751 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectgang.unity3d
+12-11 21:02:56.764 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7070616702571313056 seems implausible relative to expectedPresent 4803445543424
+12-11 21:02:56.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7217897144105367456 seems implausible relative to expectedPresent 4803462210090
+12-11 21:02:56.781 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffecthu.unity3d
+12-11 21:02:56.806 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectpeng.unity3d
+12-11 21:02:56.819 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7317592354476849056 seems implausible relative to expectedPresent 4803495543422
+12-11 21:02:56.834 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/mahjongeffectzimo.unity3d
+12-11 21:02:56.847 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7474606050897098656 seems implausible relative to expectedPresent 4803528876754
+12-11 21:02:56.859 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7550971312449320864 seems implausible relative to expectedPresent 4803545543420
+12-11 21:02:56.864 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/main.unity3d
+12-11 21:02:56.889 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/marquee.unity3d
+12-11 21:02:56.904 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7702911050470193056 seems implausible relative to expectedPresent 4803578876752
+12-11 21:02:56.917 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/playermsgs.unity3d
+12-11 21:02:56.931 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7804571637876324256 seems implausible relative to expectedPresent 4803612210084
+12-11 21:02:56.948 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/recharge.unity3d
+12-11 21:02:56.962 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7913373467405514656 seems implausible relative to expectedPresent 4803645543416
+12-11 21:02:56.963 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(9)
+12-11 21:02:56.975 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/rechargerecord.unity3d
+12-11 21:02:56.976 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8024723501031421856 seems implausible relative to expectedPresent 4803662210082
+12-11 21:02:57.008 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/record.unity3d
+12-11 21:02:57.021 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8166910540849149856 seems implausible relative to expectedPresent 4803695543414
+12-11 21:02:57.036 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/rule.unity3d
+12-11 21:02:57.049 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8293151226090289056 seems implausible relative to expectedPresent 4803728876746
+12-11 21:02:57.065 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/service.unity3d
+12-11 21:02:57.081 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8419026839111268256 seems implausible relative to expectedPresent 4803762210078
+12-11 21:02:57.092 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/share.unity3d
+12-11 21:02:57.092 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8523160039189706656 seems implausible relative to expectedPresent 4803778876744
+12-11 21:02:57.112 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(2)
+12-11 21:02:57.120 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsiduchat.unity3d
+12-11 21:02:57.133 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8674514257204017056 seems implausible relative to expectedPresent 4803812210076
+12-11 21:02:57.148 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsiducreate.unity3d
+12-11 21:02:57.164 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8789279648823703456 seems implausible relative to expectedPresent 4803845543408
+12-11 21:02:57.176 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8899397885829117856 seems implausible relative to expectedPresent 4803862210074
+12-11 21:02:57.180 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidudesktop.unity3d
+12-11 21:02:57.214 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidudissolve.unity3d
+12-11 21:02:57.228 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9031635204408932256 seems implausible relative to expectedPresent 4803912210072
+12-11 21:02:57.242 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidugame.unity3d
+12-11 21:02:57.257 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9177827730726909856 seems implausible relative to expectedPresent 4803928876738
+12-11 21:02:57.270 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidugametexiao.unity3d
+12-11 21:02:57.289 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:57.300 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsiduonlineplayers.unity3d
+12-11 21:02:57.327 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsiduplayerinfo.unity3d
+12-11 21:02:57.356 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidurecord.unity3d
+12-11 21:02:57.386 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shengsidusetting.unity3d
+12-11 21:02:57.414 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuicreate.unity3d
+12-11 21:02:57.442 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigame.unity3d
+12-11 21:02:57.471 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigamepaizhuokaishidonghua-01.unity3d
+12-11 21:02:57.501 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigamepaizuokaisdh-1.unity3d
+12-11 21:02:57.532 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigamequanleida01.unity3d
+12-11 21:02:57.561 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigamequanleida02.unity3d
+12-11 21:02:57.589 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuigamequanleida03.unity3d
+12-11 21:02:57.645 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuiother.unity3d
+12-11 21:02:57.673 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuiplayerinfo.unity3d
+12-11 21:02:57.702 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuiplayers.unity3d
+12-11 21:02:57.732 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/shisanshuismallcalculate.unity3d
+12-11 21:02:57.763 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/tiles
+12-11 21:02:57.791 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/tiles.manifest
+12-11 21:02:57.819 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/tiles.unity3d
+12-11 21:02:57.849 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/update.unity3d
+12-11 21:02:57.867 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:57.877 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaicreate.unity3d
+12-11 21:02:57.906 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaigame.unity3d
+12-11 21:02:57.933 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaiinvite.unity3d
+12-11 21:02:57.956 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:57.963 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaijoin.unity3d
+12-11 21:02:57.991 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaiplayerinfo.unity3d
+12-11 21:02:58.018 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapairesult.unity3d
+12-11 21:02:58.048 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapairule.unity3d
+12-11 21:02:58.064 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:58.075 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/atlas/xiapaiset.unity3d
+12-11 21:02:58.103 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/auto_btn.png
+12-11 21:02:58.134 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp2_1.png
+12-11 21:02:58.166 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp2_2.png
+12-11 21:02:58.195 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp2_ring.png
+12-11 21:02:58.222 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp2_start.png
+12-11 21:02:58.241 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(1)
+12-11 21:02:58.251 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp_1.png
+12-11 21:02:58.281 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp_2.png
+12-11 21:02:58.309 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp_3.png
+12-11 21:02:58.340 I/Unity   ( 5241): 正在解包文件:>jar:file:///data/app/~~jOrbs6FTic3PYcpgwa06hQ==/com.xilaifeng.app-duUlItJKHlWGV4xn8pqtkQ==/base.apk!/assets/custom/bp_ring.png

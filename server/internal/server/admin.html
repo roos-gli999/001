@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>牌桌参数管理后台</title>
+<style>
+  :root { color-scheme: dark; --bg:#141821; --card:#1d232e; --line:#2c3442; --text:#e8edf5; --muted:#8f9bad; --accent:#3ea6ff; --ok:#38c172; --err:#e35555; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 "Microsoft YaHei", system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:14px 20px; background:rgba(20,24,33,.96); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:16px; font-weight:600; }
+  .auth { display:flex; gap:8px; margin-left:auto; align-items:center; }
+  input[type=text], input[type=password], input[type=number] { background:#121722; border:1px solid var(--line); border-radius:6px; color:var(--text); padding:6px 8px; font:inherit; }
+  input[type=number] { width:110px; text-align:right; }
+  input[type=text][data-path="code"] { width:110px; color:var(--muted); }
+  button { background:var(--accent); border:0; border-radius:6px; color:#08111c; font:inherit; font-weight:600; padding:7px 14px; cursor:pointer; }
+  button.ghost { background:#28313f; color:var(--text); }
+  #status { width:100%; min-height:20px; color:var(--muted); }
+  #status.ok { color:var(--ok); } #status.err { color:var(--err); }
+  main { display:grid; gap:16px; padding:18px 20px 60px; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); }
+  fieldset { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px 16px; margin:0; }
+  fieldset fieldset { background:#181e28; margin-top:10px; }
+  legend { padding:0 6px; font-weight:600; color:var(--accent); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed #232b38; }
+  .row:last-child { border-bottom:0; }
+  .row span.label { color:var(--muted); }
+  .hint { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>牌桌参数管理后台</h1>
+  <div class="auth">
+    <input id="token" type="password" placeholder="管理密钥" autocomplete="current-password">
+    <button id="load" class="ghost">读取配置</button>
+    <button id="save">保存并生效</button>
+  </div>
+  <div id="status">填入管理密钥后点击「读取配置」。</div>
+</header>
+<main id="form"></main>
+<script>
+const API = "/api/admin/rules";
+const LABELS = {
+  xiapai: "吓牌", baozi: "豹子", paodekuai: "跑得快", mahjong: "麻将", shisanshui: "十三水",
+  code: "标识", name: "名称", maxPlayer: "最大人数", startNum: "开局人数", cardNum: "每人牌数",
+  difen: "底分", baNum: "总局数", minBet: "最小叫注", maxBet: "最大叫注", joinScore: "进场分数",
+  leopardMult: "豹子倍率", nineMult: "9 点倍率", normalMult: "其他点数倍率", buyRate: "每买一份加倍数", bankerCanBuy: "庄家可买牌",
+  bombMult: "炸弹倍数", springMult: "春天（关门）倍数", gunMult: "打枪倍数", maxTai: "封顶台数",
+  waters: "牌型水数", specials: "特殊牌型水数", fans: "番数（台）",
+  head3: "头墩三条", mid5k: "中墩五同花", tail5k: "尾墩五同花", midSF: "中墩同花顺", tailSF: "尾墩同花顺",
+  midBomb: "中墩炸弹", tailBomb: "尾墩炸弹", midHL: "中墩葫芦",
+  supremeDragon: "至尊青龙", dragon: "一条龙", royal: "十二皇族", threeStraightFlush: "三同花顺", threeBombs: "三套炸弹",
+  allBig: "全大", allSmall: "全小", sameColor: "凑一色", fourTriples: "四套三条", fivePairsTriple: "五对三条",
+  sixPairs: "六对半", threeFlush: "三同花", threeStraight: "三顺子",
+  duidui_hu: "对对胡", ping_hu: "平胡", dong_ke: "东风刻", zfb_ke: "箭刻",
+  qing_yise: "清一色", hun_yise: "混一色", wu_cai: "无财神", gang_kai: "杠上开花"
+};
+const GAMES = ["xiapai", "baozi", "paodekuai", "mahjong", "shisanshui"];
+const form = document.getElementById("form");
+const status = document.getElementById("status");
+const tokenInput = document.getElementById("token");
+let model = null;
+
+function label(key) { return LABELS[key] || key; }
+function isNumberMap(value) { return value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(v => typeof v === "number"); }
+
+function field(labelText, value, path, readonly) {
+  const row = document.createElement("div");
+  row.className = "row";
+  const name = document.createElement("span");
+  name.className = "label";
+  name.textContent = labelText;
+  row.appendChild(name);
+  if (typeof value === "boolean") {
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = value;
+    box.dataset.path = path;
+    box.dataset.type = "bool";
+    row.appendChild(box);
+  } else if (typeof value === "number") {
+    const input = document.createElement("input");
+    input.type = "number";
+    input.value = value;
+    input.dataset.path = path;
+    input.dataset.type = "number";
+    input.min = "0";
+    row.appendChild(input);
+  } else {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = value == null ? "" : value;
+    input.dataset.path = path;
+    input.dataset.type = "text";
+    if (readonly) input.readOnly = true;
+    row.appendChild(input);
+  }
+  return row;
+}
+
+function renderFields(target, object, path, skip) {
+  Object.keys(object).forEach(key => {
+    if (skip && skip.includes(key)) return;
+    const value = object[key];
+    const childPath = path ? path + "." + key : key;
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      target.appendChild(renderGroup(value, childPath));
+    } else {
+      target.appendChild(field(label(key), value, childPath, key === "code" || key === "name"));
+    }
+  });
+}
+
+function renderGroup(object, path) {
+  const box = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  const key = path.split(".").pop();
+  legend.textContent = label(key);
+  box.appendChild(legend);
+  if (isNumberMap(object)) {
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = "数值单位：水数 / 台数，填 0 表示该牌型不计分。";
+    box.appendChild(hint);
+  }
+  renderFields(box, object, path);
+  return box;
+}
+
+function render() {
+  form.innerHTML = "";
+  const games = model.games || {};
+  GAMES.forEach(code => {
+    if (games[code]) form.appendChild(renderGroup(games[code], "games." + code));
+  });
+}
+
+function setPath(object, path, value) {
+  const keys = path.split(".");
+  let cursor = object;
+  for (let i = 0; i < keys.length - 1; i++) cursor = cursor[keys[i]];
+  cursor[keys[keys.length - 1]] = value;
+}
+
+function collect() {
+  const next = JSON.parse(JSON.stringify(model));
+  document.querySelectorAll("[data-path]").forEach(input => {
+    const type = input.dataset.type;
+    let value = input.value;
+    if (type === "number") value = Number(input.value || 0);
+    if (type === "bool") value = input.checked;
+    setPath(next, input.dataset.path, value);
+  });
+  return next;
+}
+
+function say(text, kind) {
+  status.textContent = text;
+  status.className = kind || "";
+}
+
+async function request(method, body) {
+  const token = tokenInput.value.trim();
+  const response = await fetch(API, {
+    method,
+    headers: { "Content-Type": "application/json", "X-Admin-Token": token },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.code !== 0) throw new Error(data.error || ("请求失败 " + response.status));
+  return data;
+}
+
+document.getElementById("load").onclick = async () => {
+  try {
+    say("读取中…");
+    const data = await request("GET");
+    model = data.rules;
+    render();
+    say("已读取当前配置，修改后点「保存并生效」。", "ok");
+    localStorage.setItem("xxf-admin-token", tokenInput.value.trim());
+  } catch (error) {
+    say("读取失败：" + error.message, "err");
+  }
+};
+
+document.getElementById("save").onclick = async () => {
+  if (!model) { say("请先读取配置。", "err"); return; }
+  try {
+    say("保存中…");
+    const data = await request("PUT", collect());
+    model = data.rules;
+    render();
+    say("已保存，下一局开始即按新参数结算。", "ok");
+  } catch (error) {
+    say("保存失败：" + error.message, "err");
+  }
+};
+
+tokenInput.value = localStorage.getItem("xxf-admin-token") || "";
+</script>
+</body>
+</html>

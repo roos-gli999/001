@@ -1,0 +1,10 @@
+ManifestFileVersion: 0
+CRC: 604746301
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: atlas/gamecommonrubcard.unity3d
+      Dependencies: {}
+    Info_1:
+      Name: atlas/tiles
+      Dependencies: {}

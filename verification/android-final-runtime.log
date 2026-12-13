@@ -1,0 +1,23 @@
+﻿--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-11 22:29:59.254 I/Unity   ( 6217): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 22:29:59.490 I/Unity   ( 6217): SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 22:29:59.491 I/Unity   ( 6217): SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 22:29:59.498 I/Unity   ( 6217): ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 22:29:59.500 I/Unity   ( 6217): Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 22:30:01.282 I/Unity   ( 6217): Company Name: xilaifeng
+12-11 22:30:01.283 I/Unity   ( 6217): Product Name: 喜相逢
+12-11 22:30:01.332 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkGetPhysicalDeviceFragmentShadingRatesKHR
+12-11 22:30:01.351 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 22:30:01.351 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdEndRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdEndRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdNextSubpass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdNextSubpass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCreateRenderPass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCreateRenderPass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 22:30:11.291 I/Unity   ( 6217): 22:30:10.809-1: Init lua state cost: 1.870825
+12-11 22:30:15.553 I/Unity   ( 6217): 22:30:15.551-1: Register lua type cost time: 4.190602

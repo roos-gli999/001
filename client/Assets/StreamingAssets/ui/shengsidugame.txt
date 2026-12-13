@@ -1,0 +1,16 @@
+artfont/shengsiduhongsejianbsz.unity3d
+artfont/shengsidulvsejianbsz.unity3d
+atlas/common.unity3d
+atlas/dynamicfacebaituo.unity3d
+atlas/faceeffectbomb.unity3d
+atlas/faceeffectcheers.unity3d
+atlas/faceeffectegg.unity3d
+atlas/faceeffectkiss.unity3d
+atlas/faceeffectshoe.unity3d
+atlas/gamecommongame.unity3d
+atlas/junlimahjonggame.unity3d
+atlas/shengsiduchat.unity3d
+atlas/shengsidugame.unity3d
+atlas/shengsidugametexiao.unity3d
+atlas/tiles.unity3d
+font/tongyongziti.unity3d

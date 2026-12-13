@@ -1,0 +1,48 @@
+﻿--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-11 15:56:08.505 I/Unity   ( 4798): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 15:56:08.685 I/Unity   ( 4798): SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 15:56:08.690 I/Unity   ( 4798): SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 15:56:08.693 I/Unity   ( 4798): ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 15:56:08.693 I/Unity   ( 4798): Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 15:56:10.308 I/Unity   ( 4798): Company Name: xilaifeng
+12-11 15:56:10.308 I/Unity   ( 4798): Product Name: 喜相逢
+12-11 15:56:10.438 D/Unity   ( 4798):  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU
+12-11 15:56:10.438 D/Unity   ( 4798): _YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-11 15:56:16.327 I/Unity   ( 4798): [CanvasSetup] UI Canvas ready: active=True, size=(1024.00, 576.00)
+12-11 15:56:18.376 I/Unity   ( 4798): 15:56:18.60-1: Init lua state cost: 1.420691
+12-11 15:56:21.291 I/Unity   ( 4798): 15:56:21.288-1: Register lua type cost time: 2.860134
+12-11 15:56:24.961 I/Unity   ( 4798): 15:56:24.960-2: LuaState start
+12-11 15:56:25.054 I/Unity   ( 4798): 15:56:25.51-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 15:56:25.058 I/Unity   ( 4798): 15:56:25.55-2: os: Linux, arch: arm
+12-11 15:56:25.320 W/Unity   ( 4798): [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 15:56:25.323 W/Unity   ( 4798): [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 15:56:25.323 I/Unity   ( 4798): [LuaTableCompat] DOBlendableMoveBy registered
+12-11 15:56:25.329 I/Unity   ( 4798): 15:56:25.326-2: [LuaTableCompat] loaded
+12-11 15:56:25.334 I/Unity   ( 4798): [LuaTableCompat] Init complete
+12-11 15:56:25.373 I/Unity   ( 4798): 15:56:25.373-2: logic start
+12-11 15:56:25.665 W/Unity   ( 4798): lua-> LuaFramework InitOK--->>>
+12-11 15:56:34.264 I/Unity   ( 4798): BUNDLE_DIAG 已写入: /storage/emulated/0/Android/data/com.xilaifeng.app/files/bundle_diag.txt ok=287 fail=0/287
+12-11 15:56:34.265 I/Unity   ( 4798): PreloadAllBundles 预加载完成: 287 个bundle
+12-11 15:56:36.143 I/Unity   ( 4798): [PanelMgr] 面板实例化: LoginPanel, active=True, canvas=True
+12-11 15:56:36.150 I/Unity   ( 4798): 15:56:36.149-2: Lua function LoginPanel.Awake not exists
+12-11 15:56:36.527 I/Unity   ( 4798): [Editor] luaEditor-> [版本号] 登录页显示 版本号V:1.4.52
+12-11 15:56:36.569 I/Unity   ( 4798): [Editor] luaEditor-> [LoginUI] ShowViewByArgs active=true root=true
+12-11 15:56:36.576 W/Unity   ( 4798): lua-> Start lua--->>LoginPanel
+12-11 15:56:36.587 W/Unity   ( 4798): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 15:56:36.587 W/Unity   ( 4798): lua-> [LoopDiag] CheckNotice starting coroutine
+12-11 15:56:36.587 I/Unity   ( 4798): [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 15:56:36.642 W/Unity   ( 4798): lua-> [LoopDiag] CheckNotice coroutine yielded
+12-11 15:56:36.647 W/Unity   ( 4798): lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 15:56:36.737 I/Unity   ( 4798): [PanelMgr] 面板实例化: MarqueePanel, active=True, canvas=True
+12-11 15:56:36.746 I/Unity   ( 4798): 15:56:36.744-2: Lua function MarqueePanel.Awake not exists
+12-11 15:56:36.757 I/Unity   ( 4798): [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 15:56:36.809 W/Unity   ( 4798): lua-> [LoopDiag] LateUpdate 1
+12-11 15:56:36.809 W/Unity   ( 4798): lua-> [LoopDiag] after LateUpdateBeat
+12-11 15:56:36.810 W/Unity   ( 4798): lua-> [LoopDiag] after CoUpdateBeat
+12-11 15:56:36.811 W/Unity   ( 4798): lua-> [LoopDiag] after SetFrameCount
+12-11 15:56:36.843 W/Unity   ( 4798): lua-> Start lua--->>LoginPanel
+12-11 15:56:36.849 W/Unity   ( 4798): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 15:56:36.850 W/Unity   ( 4798): lua-> [LoopDiag] CheckNotice already running
+12-11 15:56:36.850 W/Unity   ( 4798): lua-> [LoopDiag] LoginPanel.Start notice returned

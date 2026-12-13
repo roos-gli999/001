@@ -1,0 +1,474 @@
+--------- beginning of main
+12-11 15:11:13.957  1286  1371 D AlarmScheduler: No events found starting within 1 week.
+12-11 15:11:13.971    79    79 I         : free_cache(90562899) avail 1010851840
+--------- beginning of system
+12-11 15:11:17.582   245   264 I ActivityManager: Waited long enough for: ServiceRecord{40d98f3 u0 com.android.calendar/.alerts.InitAlarmsService}
+12-11 15:11:18.043  1186  1368 W MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Classic.oggsince ringtone setting didn't finish
+12-11 15:11:19.532  1186  1368 W MediaProvider: Missing volume for /system; assuming invalid
+12-11 15:11:19.540  1186  1368 W MediaProvider: Missing volume for /system/media; assuming invalid
+12-11 15:11:19.546  1186  1368 W MediaProvider: Missing volume for /system/media/audio; assuming invalid
+12-11 15:11:19.876  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms; assuming invalid
+12-11 15:11:20.618   245   264 I ActivityManager: Waited long enough for: ServiceRecord{614ef74 u0 com.android.providers.media/.MediaScannerService}
+12-11 15:11:22.105  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_01.ogg; assuming invalid
+12-11 15:11:25.705  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_02.ogg; assuming invalid
+12-11 15:11:27.181  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_03.ogg; assuming invalid
+12-11 15:11:27.734  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Buzzer.ogg; assuming invalid
+12-11 15:11:28.451    84   137 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:11:28.791  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Classic.ogg; assuming invalid
+12-11 15:11:29.247   807   807 I AlarmClock: Detected change to system default alarm ringtone; clearing caches
+12-11 15:11:32.746  1286  1322 D InitAlarmsService: Clearing and rescheduling alarms.
+12-11 15:11:48.705   245   281 I ActivityManager: Start proc 1404:com.android.defcontainer/u0a5 for service com.android.defcontainer/.DefaultContainerService
+12-11 15:11:48.726  1404  1404 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:11:49.125   245   281 W PackageParser: Unknown element under <manifest>: queries at /data/app/vmdl255027089.tmp/base.apk Binary XML file line #44
+12-11 15:11:49.452   245   281 I PackageManager.DexOptimizer: Running dexopt (dex2oat) on: /data/app/vmdl255027089.tmp/base.apk pkg=com.xilaifeng.app isa=arm vmSafeMode=false debuggable=false target-filter=interpret-only oatDir = /data/app/vmdl255027089.tmp/oat sharedLibraries=null
+12-11 15:11:49.802  1419  1419 W dex2oat : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:11:49.829  1419  1419 I dex2oat : /system/bin/dex2oat --compiler-filter=interpret-only
+12-11 15:11:51.961  1419  1419 I dex2oat : dex2oat took 2.180s (threads: 1) arena alloc=872B (872B) java alloc=452KB (463352B) native alloc=787KB (806776B) free=1260KB (1290376B)
+12-11 15:11:52.448   245   255 I art     : Background sticky concurrent mark sweep GC freed 39623(2MB) AllocSpace objects, 19(484KB) LOS objects, 28% free, 9MB/12MB, paused 3.052ms total 108.491ms
+12-11 15:11:52.608   245   281 V BackupManagerService: restoreAtInstall pkg=com.xilaifeng.app token=1 restoreSet=0
+12-11 15:11:52.609   245   281 W BackupManagerService: Requested unavailable transport: android/com.android.internal.backup.LocalTransport
+12-11 15:11:52.609   245   281 W BackupManagerService: No transport
+12-11 15:11:52.609   245   281 V BackupManagerService: Finishing install immediately
+12-11 15:11:52.615   245   245 I GnssLocationProvider: WakeLock acquired by sendMessage(3, 0, com.android.server.location.GnssLocationProvider$GpsRequest@bc11f7a)
+12-11 15:11:52.619   245   263 I GnssLocationProvider: WakeLock released by handleMessage(3, 0, com.android.server.location.GnssLocationProvider$GpsRequest@bc11f7a)
+12-11 15:11:52.629   245   245 I GnssLocationProvider: WakeLock acquired by sendMessage(3, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b2dc32b)
+12-11 15:11:52.630   245   263 I GnssLocationProvider: WakeLock released by handleMessage(3, 0, com.android.server.location.GnssLocationProvider$GpsRequest@b2dc32b)
+12-11 15:11:52.668   245   281 I art     : Starting a blocking GC Explicit
+12-11 15:11:53.755   245   281 I art     : Explicit concurrent mark sweep GC freed 6661(471KB) AllocSpace objects, 8(200KB) LOS objects, 30% free, 8MB/12MB, paused 2.463ms total 1.081s
+12-11 15:11:53.757    79    79 E         : Couldn't opendir /data/app/vmdl255027089.tmp: No such file or directory
+12-11 15:11:53.903   245   438 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-11 15:11:54.351   667   667 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 15:11:54.365   245   263 W VoiceInteractionManagerService: no available voice recognition services found for user 0
+12-11 15:11:54.365   245   263 W LocationProviderProxy-network: Odd, no component found for service com.android.location.service.v3.NetworkLocationProvider
+12-11 15:11:54.366   245   263 W GeocoderProxy: Odd, no component found for service com.android.location.service.GeocodeProvider
+12-11 15:11:54.367   245   263 W GeofenceProxy: Odd, no component found for service com.android.location.service.GeofenceProvider
+12-11 15:11:54.367   245   263 W ActivityRecognitionProxy: Odd, no component found for service com.android.location.service.ActivityRecognitionProvider
+12-11 15:11:54.368   667   667 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 15:11:54.571   245   569 I ActivityManager: Start proc 1432:com.svox.pico/u0a46 for broadcast com.svox.pico/.VoiceDataInstallerReceiver
+12-11 15:11:54.592  1432  1432 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:11:55.958  1186  1368 W MediaScanner: forcing rescan of /system/media/audio/notifications/OnTheHunt.oggsince ringtone setting didn't finish
+12-11 15:11:56.006  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications; assuming invalid
+12-11 15:11:56.043  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Rooster_02.ogg; assuming invalid
+12-11 15:11:56.054  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Argon.ogg; assuming invalid
+12-11 15:11:56.065  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Barium.ogg; assuming invalid
+12-11 15:11:56.077  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Carbon.ogg; assuming invalid
+12-11 15:11:56.087  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Cesium.ogg; assuming invalid
+12-11 15:11:56.098  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Fermium.ogg; assuming invalid
+12-11 15:11:56.109  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Hassium.ogg; assuming invalid
+12-11 15:11:56.119  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Helium.ogg; assuming invalid
+12-11 15:11:56.133  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Krypton.ogg; assuming invalid
+12-11 15:11:56.174  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Neon.ogg; assuming invalid
+12-11 15:11:56.184  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Neptunium.ogg; assuming invalid
+12-11 15:11:56.194  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Nobelium.ogg; assuming invalid
+12-11 15:11:56.204  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Osmium.ogg; assuming invalid
+12-11 15:11:56.216  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Oxygen.ogg; assuming invalid
+12-11 15:11:56.226  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Platinum.ogg; assuming invalid
+12-11 15:11:56.237  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Plutonium.ogg; assuming invalid
+12-11 15:11:56.247  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Promethium.ogg; assuming invalid
+12-11 15:11:56.258  1186  1368 W MediaProvider: Missing volume for /system/media/audio/alarms/Scandium.ogg; assuming invalid
+12-11 15:11:56.284  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Adara.ogg; assuming invalid
+12-11 15:11:56.309    84    84 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:11:56.330  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Aldebaran.ogg; assuming invalid
+12-11 15:11:56.339  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Altair.ogg; assuming invalid
+12-11 15:11:56.349  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Alya.ogg; assuming invalid
+12-11 15:11:56.357  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Antares.ogg; assuming invalid
+12-11 15:11:56.370  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Antimony.ogg; assuming invalid
+12-11 15:11:56.384  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Arcturus.ogg; assuming invalid
+12-11 15:11:56.395  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Argon.ogg; assuming invalid
+12-11 15:11:56.407  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Beat_Box_Android.ogg; assuming invalid
+12-11 15:11:56.417  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Bellatrix.ogg; assuming invalid
+12-11 15:11:56.429  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Beryllium.ogg; assuming invalid
+12-11 15:11:56.436  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Betelgeuse.ogg; assuming invalid
+12-11 15:11:56.456  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/CaffeineSnake.ogg; assuming invalid
+12-11 15:11:56.468  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Canopus.ogg; assuming invalid
+12-11 15:11:56.479  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Capella.ogg; assuming invalid
+12-11 15:11:56.486  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Castor.ogg; assuming invalid
+12-11 15:11:56.497  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/CetiAlpha.ogg; assuming invalid
+12-11 15:11:56.507  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Cobalt.ogg; assuming invalid
+12-11 15:11:56.521  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Cricket.ogg; assuming invalid
+12-11 15:11:56.529  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/DearDeer.ogg; assuming invalid
+12-11 15:11:56.537  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Deneb.ogg; assuming invalid
+12-11 15:11:56.545  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Doink.ogg; assuming invalid
+12-11 15:11:56.553  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/DontPanic.ogg; assuming invalid
+12-11 15:11:56.561  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Drip.ogg; assuming invalid
+12-11 15:11:56.568  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Electra.ogg; assuming invalid
+12-11 15:11:56.579  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_MissedCall.ogg; assuming invalid
+12-11 15:11:56.589  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_MMS.ogg; assuming invalid
+12-11 15:11:56.601  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_SMS.ogg; assuming invalid
+12-11 15:11:56.612  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Fluorine.ogg; assuming invalid
+12-11 15:11:56.618  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Fomalhaut.ogg; assuming invalid
+12-11 15:11:56.629  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Gallium.ogg; assuming invalid
+12-11 15:11:56.641  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Heaven.ogg; assuming invalid
+12-11 15:11:56.651  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Helium.ogg; assuming invalid
+12-11 15:11:56.659  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Highwire.ogg; assuming invalid
+12-11 15:11:56.672  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Hojus.ogg; assuming invalid
+12-11 15:11:56.683  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Iridium.ogg; assuming invalid
+12-11 15:11:56.694  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Krypton.ogg; assuming invalid
+12-11 15:11:56.701  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/KzurbSonar.ogg; assuming invalid
+12-11 15:11:56.712  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Lalande.ogg; assuming invalid
+12-11 15:11:56.724  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Merope.ogg; assuming invalid
+12-11 15:11:56.735  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Mira.ogg; assuming invalid
+12-11 15:11:56.751  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/OnTheHunt.ogg; assuming invalid
+12-11 15:11:58.564  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones; assuming invalid
+12-11 15:11:58.582  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Palladium.ogg; assuming invalid
+12-11 15:11:58.593  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Plastic_Pipe.ogg; assuming invalid
+12-11 15:11:58.604  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Polaris.ogg; assuming invalid
+12-11 15:11:58.641    84   598 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:11:58.668  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Pollux.ogg; assuming invalid
+12-11 15:11:58.680  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Procyon.ogg; assuming invalid
+12-11 15:11:58.701  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Proxima.ogg; assuming invalid
+12-11 15:11:58.741  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Radon.ogg; assuming invalid
+12-11 15:11:58.801  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Rubidium.ogg; assuming invalid
+12-11 15:11:58.813  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Selenium.ogg; assuming invalid
+12-11 15:11:58.824  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Shaula.ogg; assuming invalid
+12-11 15:11:58.834  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Sirrah.ogg; assuming invalid
+12-11 15:11:58.842  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/SpaceSeed.ogg; assuming invalid
+12-11 15:11:58.853  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Spica.ogg; assuming invalid
+12-11 15:11:58.864  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Strontium.ogg; assuming invalid
+12-11 15:11:58.876  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Syrma.ogg; assuming invalid
+12-11 15:11:58.887  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/TaDa.ogg; assuming invalid
+12-11 15:11:58.897  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Talitha.ogg; assuming invalid
+12-11 15:11:58.908  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Tejat.ogg; assuming invalid
+12-11 15:11:58.918  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Thallium.ogg; assuming invalid
+12-11 15:11:58.929  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Tinkerbell.ogg; assuming invalid
+12-11 15:11:58.941  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Upsilon.ogg; assuming invalid
+12-11 15:11:58.948  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Vega.ogg; assuming invalid
+12-11 15:11:58.955  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Voila.ogg; assuming invalid
+12-11 15:11:58.966  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Xenon.ogg; assuming invalid
+12-11 15:11:58.977  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/Zirconium.ogg; assuming invalid
+12-11 15:11:58.984  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/arcturus.ogg; assuming invalid
+12-11 15:11:58.995  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/moonbeam.ogg; assuming invalid
+12-11 15:11:59.007  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/pixiedust.ogg; assuming invalid
+12-11 15:11:59.017  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/pizzicato.ogg; assuming invalid
+12-11 15:11:59.025  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/regulus.ogg; assuming invalid
+12-11 15:11:59.032  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/sirius.ogg; assuming invalid
+12-11 15:11:59.043  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/tweeters.ogg; assuming invalid
+12-11 15:11:59.050  1186  1368 W MediaProvider: Missing volume for /system/media/audio/notifications/vega.ogg; assuming invalid
+12-11 15:11:59.076  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/ANDROMEDA.ogg; assuming invalid
+12-11 15:11:59.114    84   580 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:12:07.355  1186  1368 W MediaScanner: Error opening directory '/oem/media/', skipping: No such file or directory.
+12-11 15:12:07.364  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui; assuming invalid
+12-11 15:12:07.383  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Andromeda.ogg; assuming invalid
+12-11 15:12:07.396  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Aquila.ogg; assuming invalid
+12-11 15:12:07.409  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/ArgoNavis.ogg; assuming invalid
+12-11 15:12:07.421  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Atria.ogg; assuming invalid
+12-11 15:12:07.432  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/BOOTES.ogg; assuming invalid
+12-11 15:12:07.445  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Backroad.ogg; assuming invalid
+12-11 15:12:07.454  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/BeatPlucker.ogg; assuming invalid
+12-11 15:12:07.467  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/BentleyDubs.ogg; assuming invalid
+12-11 15:12:07.484  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Big_Easy.ogg; assuming invalid
+12-11 15:12:07.512  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/BirdLoop.ogg; assuming invalid
+12-11 15:12:07.530  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Bollywood.ogg; assuming invalid
+12-11 15:12:07.540  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/BussaMove.ogg; assuming invalid
+12-11 15:12:07.549  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CANISMAJOR.ogg; assuming invalid
+12-11 15:12:07.558  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CASSIOPEIA.ogg; assuming invalid
+12-11 15:12:07.568  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cairo.ogg; assuming invalid
+12-11 15:12:07.577  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Calypso_Steel.ogg; assuming invalid
+12-11 15:12:07.595  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CanisMajor.ogg; assuming invalid
+12-11 15:12:07.605  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CaribbeanIce.ogg; assuming invalid
+12-11 15:12:07.617  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Carina.ogg; assuming invalid
+12-11 15:12:07.629  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Centaurus.ogg; assuming invalid
+12-11 15:12:07.638  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Champagne_Edition.ogg; assuming invalid
+12-11 15:12:07.647  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Club_Cubano.ogg; assuming invalid
+12-11 15:12:07.657  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrayonRock.ogg; assuming invalid
+12-11 15:12:07.666  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrazyDream.ogg; assuming invalid
+12-11 15:12:07.676  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/CurveBall.ogg; assuming invalid
+12-11 15:12:07.688  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cygnus.ogg; assuming invalid
+12-11 15:12:07.698  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/DancinFool.ogg; assuming invalid
+12-11 15:12:07.708  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ding.ogg; assuming invalid
+12-11 15:12:07.718  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/DonMessWivIt.ogg; assuming invalid
+12-11 15:12:07.730  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Draco.ogg; assuming invalid
+12-11 15:12:07.739  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/DreamTheme.ogg; assuming invalid
+12-11 15:12:07.748  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eastern_Sky.ogg; assuming invalid
+12-11 15:12:07.759  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Enter_the_Nexus.ogg; assuming invalid
+12-11 15:12:07.767  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eridani.ogg; assuming invalid
+12-11 15:12:07.778  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/EtherShake.ogg; assuming invalid
+12-11 15:12:07.788  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/FreeFlight.ogg; assuming invalid
+12-11 15:12:07.797  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/FriendlyGhost.ogg; assuming invalid
+12-11 15:12:07.807  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Funk_Yall.ogg; assuming invalid
+12-11 15:12:07.816  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/GameOverGuitar.ogg; assuming invalid
+12-11 15:12:07.827  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Gimme_Mo_Town.ogg; assuming invalid
+12-11 15:12:07.839  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Girtab.ogg; assuming invalid
+12-11 15:12:07.849  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Glacial_Groove.ogg; assuming invalid
+12-11 15:12:07.859  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Growl.ogg; assuming invalid
+12-11 15:12:07.868  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/HalfwayHome.ogg; assuming invalid
+12-11 15:12:07.880  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Hydra.ogg; assuming invalid
+12-11 15:12:07.890  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/InsertCoin.ogg; assuming invalid
+12-11 15:12:07.901  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Kuma.ogg; assuming invalid
+12-11 15:12:07.911  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoopyLounge.ogg; assuming invalid
+12-11 15:12:07.922  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoveFlute.ogg; assuming invalid
+12-11 15:12:07.931  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Lyra.ogg; assuming invalid
+12-11 15:12:07.942  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Machina.ogg; assuming invalid
+12-11 15:12:07.952  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/MidEvilJaunt.ogg; assuming invalid
+12-11 15:12:07.961  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/MildlyAlarming.ogg; assuming invalid
+12-11 15:12:07.970  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nairobi.ogg; assuming invalid
+12-11 15:12:07.980  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nassau.ogg; assuming invalid
+12-11 15:12:07.990  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/NewPlayer.ogg; assuming invalid
+12-11 15:12:07.999  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/No_Limits.ogg; assuming invalid
+12-11 15:12:08.008  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises1.ogg; assuming invalid
+12-11 15:12:08.017  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises2.ogg; assuming invalid
+12-11 15:12:08.027  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises3.ogg; assuming invalid
+12-11 15:12:08.036  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/OrganDub.ogg; assuming invalid
+12-11 15:12:08.049  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Orion.ogg; assuming invalid
+12-11 15:12:08.065  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/PERSEUS.ogg; assuming invalid
+12-11 15:12:08.094  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Paradise_Island.ogg; assuming invalid
+12-11 15:12:08.126  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pegasus.ogg; assuming invalid
+12-11 15:12:08.169  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Perseus.ogg; assuming invalid
+12-11 15:12:08.180  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Playa.ogg; assuming invalid
+12-11 15:12:08.191    84   580 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:12:08.205  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pyxis.ogg; assuming invalid
+12-11 15:12:08.218  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rasalas.ogg; assuming invalid
+12-11 15:12:08.228  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Revelation.ogg; assuming invalid
+12-11 15:12:08.241  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rigel.ogg; assuming invalid
+12-11 15:12:08.253  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Classic_02.ogg; assuming invalid
+12-11 15:12:08.268  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Digital_02.ogg; assuming invalid
+12-11 15:12:08.281  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_02.ogg; assuming invalid
+12-11 15:12:08.294  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_04.ogg; assuming invalid
+12-11 15:12:08.303  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Road_Trip.ogg; assuming invalid
+12-11 15:12:08.313  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/RomancingTheTone.ogg; assuming invalid
+12-11 15:12:08.323  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Safari.ogg; assuming invalid
+12-11 15:12:08.332  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Savannah.ogg; assuming invalid
+12-11 15:12:08.344  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Scarabaeus.ogg; assuming invalid
+12-11 15:12:08.357  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Sceptrum.ogg; assuming invalid
+12-11 15:12:08.366  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Seville.ogg; assuming invalid
+12-11 15:12:08.376  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Shes_All_That.ogg; assuming invalid
+12-11 15:12:08.385  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/SilkyWay.ogg; assuming invalid
+12-11 15:12:08.395  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/SitarVsSitar.ogg; assuming invalid
+12-11 15:12:08.408  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Solarium.ogg; assuming invalid
+12-11 15:12:08.417  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/SpringyJalopy.ogg; assuming invalid
+12-11 15:12:08.427  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Steppin_Out.ogg; assuming invalid
+12-11 15:12:08.437  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Terminated.ogg; assuming invalid
+12-11 15:12:08.453  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Testudo.ogg; assuming invalid
+12-11 15:12:08.465  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Themos.ogg; assuming invalid
+12-11 15:12:08.475  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Third_Eye.ogg; assuming invalid
+12-11 15:12:08.487  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Thunderfoot.ogg; assuming invalid
+12-11 15:12:08.506  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/TwirlAway.ogg; assuming invalid
+12-11 15:12:08.537  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/URSAMINOR.ogg; assuming invalid
+12-11 15:12:08.549  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/UrsaMinor.ogg; assuming invalid
+12-11 15:12:08.559  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/VeryAlarmed.ogg; assuming invalid
+12-11 15:12:08.568  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Vespa.ogg; assuming invalid
+12-11 15:12:08.578  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/World.ogg; assuming invalid
+12-11 15:12:08.590  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/Zeta.ogg; assuming invalid
+12-11 15:12:08.599  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ringtones/hydra.ogg; assuming invalid
+12-11 15:12:08.636  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Dock.ogg; assuming invalid
+12-11 15:12:08.646    84   580 E MetadataRetrieverClient: failed to extract an album art
+12-11 15:12:08.667  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Effect_Tick.ogg; assuming invalid
+12-11 15:12:08.682  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressDelete.ogg; assuming invalid
+12-11 15:12:08.701  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressInvalid.ogg; assuming invalid
+12-11 15:12:08.713  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressReturn.ogg; assuming invalid
+12-11 15:12:08.726  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressSpacebar.ogg; assuming invalid
+12-11 15:12:08.738  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressStandard.ogg; assuming invalid
+12-11 15:12:08.750  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Lock.ogg; assuming invalid
+12-11 15:12:08.763  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/LowBattery.ogg; assuming invalid
+12-11 15:12:08.775  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Trusted.ogg; assuming invalid
+12-11 15:12:08.787  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Undock.ogg; assuming invalid
+12-11 15:12:08.799  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/Unlock.ogg; assuming invalid
+12-11 15:12:08.809  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/VideoRecord.ogg; assuming invalid
+12-11 15:12:08.817  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/VideoStop.ogg; assuming invalid
+12-11 15:12:08.830  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/WirelessChargingStarted.ogg; assuming invalid
+12-11 15:12:08.841  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/camera_click.ogg; assuming invalid
+12-11 15:12:08.854  1186  1368 W MediaProvider: Missing volume for /system/media/audio/ui/camera_focus.ogg; assuming invalid
+12-11 15:12:08.997  1186  1368 V MediaScanner: pruneDeadThumbnailFiles... android.content.ContentProviderClient$CursorWrapperInner@a7191e3
+12-11 15:12:08.999  1186  1368 V MediaScanner: /pruneDeadThumbnailFiles... android.content.ContentProviderClient$CursorWrapperInner@a7191e3
+12-11 15:12:09.027   245   257 I ActivityManager: Killing 1082:com.android.sdksetup/u0a16 (adj 906): empty #17
+12-11 15:12:13.424  1453  1453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 15:12:13.455  1453  1453 D AndroidRuntime: CheckJNI is ON
+12-11 15:12:13.899  1453  1453 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:12:13.953  1453  1453 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-11 15:12:14.147  1453  1453 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-11 15:12:14.147  1453  1453 E android.os.Debug: failed to load memtrack module: -2
+12-11 15:12:14.156  1453  1453 I Radio-JNI: register_android_hardware_Radio DONE
+12-11 15:12:14.285  1453  1453 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-11 15:12:14.333  1453  1453 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=390.0, y[0]=820.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=259584, downTime=259584, deviceId=0, source=0x1002 }
+12-11 15:12:14.370  1453  1453 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=390.0, y[0]=820.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=259584, downTime=259584, deviceId=0, source=0x1002 }
+12-11 15:12:14.388  1453  1453 D AndroidRuntime: Shutting down VM
+12-11 15:12:14.581   245   509 D LightsService: Excessive delay setting light: 63ms
+12-11 15:12:14.624    84   598 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:14.639   245  1468 I OMXClient: MuxOMX ctor
+12-11 15:12:14.646    81    81 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:15.413    84    84 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:15.417   245  1473 I OMXClient: MuxOMX ctor
+12-11 15:12:15.422    81    81 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:15.823    84   137 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:15.826   245  1476 I OMXClient: MuxOMX ctor
+12-11 15:12:15.831    81   117 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:16.238    84  1448 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:16.242   245  1479 I OMXClient: MuxOMX ctor
+12-11 15:12:16.246    81   661 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:16.673    84    84 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:16.676   245  1482 I OMXClient: MuxOMX ctor
+12-11 15:12:16.680    81    81 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:17.098    84   137 I MediaPlayerService: MediaPlayerService::getOMX
+12-11 15:12:17.100   245  1485 I OMXClient: MuxOMX ctor
+12-11 15:12:17.102    81    81 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in mediacodec process
+12-11 15:12:17.565   245   502 W AudioTrack: AUDIO_OUTPUT_FLAG_FAST denied by client; transfer 4, track 48000 Hz, output 44100 Hz
+12-11 15:12:17.674    76   139 D AudioFlinger: mixer(0xb21839c0) throttle end: throttle time(7)
+12-11 15:12:18.863  1469  1469 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 15:12:18.890  1469  1469 D AndroidRuntime: CheckJNI is ON
+12-11 15:12:19.212  1469  1469 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:12:19.266  1469  1469 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-11 15:12:19.471  1469  1469 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-11 15:12:19.471  1469  1469 E android.os.Debug: failed to load memtrack module: -2
+12-11 15:12:19.482  1469  1469 I Radio-JNI: register_android_hardware_Radio DONE
+12-11 15:12:19.621  1469  1469 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-11 15:12:19.671   245   458 I ActivityManager: START u0 {flg=0x10000000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 2000 on display 0
+12-11 15:12:19.760  1469  1469 D AndroidRuntime: Shutting down VM
+12-11 15:12:19.851   245   773 W ActivityManager: Slow operation: 64ms so far, now at startProcess: returned from zygote!
+12-11 15:12:19.851   245   773 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating battery stats
+12-11 15:12:19.851   245   773 W ActivityManager: Slow operation: 65ms so far, now at startProcess: building log message
+12-11 15:12:19.852   245   773 I ActivityManager: Start proc 1497:com.xilaifeng.app/u0a60 for activity com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity
+12-11 15:12:19.852   245   773 W ActivityManager: Slow operation: 65ms so far, now at startProcess: starting to update pids map
+12-11 15:12:19.852   245   773 W ActivityManager: Slow operation: 65ms so far, now at startProcess: done updating pids map
+12-11 15:12:19.852   245   773 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done starting proc!
+12-11 15:12:20.028  1497  1497 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:12:20.040    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0xb33 imply creation of host color buffer
+12-11 15:12:20.049    69    69 E EGL_emulation: tid 69: eglCreateSyncKHR(1451): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 15:12:20.109   245   275 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw205dp w317dp h181dp 420dpi smll land finger -keyb/v/h -nav/h s.7}
+12-11 15:12:20.364   245   264 W art     : Long monitor contention with owner android.display (275) at void com.android.server.am.ActivityManagerService.updateConfiguration(android.content.res.Configuration)(ActivityManagerService.java:18630) waiters=0 in void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean) for 184ms
+12-11 15:12:20.374   245   258 W art     : Long monitor contention with owner android.display (275) at void com.android.server.am.ActivityManagerService.updateConfiguration(android.content.res.Configuration)(ActivityManagerService.java:18630) waiters=1 in android.content.pm.UserInfo com.android.server.am.UserController.getCurrentUser() for 177ms
+12-11 15:12:20.541   245   947 I WindowManager: Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:3017 com.android.server.wm.WindowManagerService.relayoutWindow:2897 com.android.server.wm.Session.relayout:215 android.view.IWindowSession$Stub.onTransact:286 com.android.server.wm.Session.onTransact:136 
+12-11 15:12:20.662   245   263 W art     : Long monitor contention with owner Binder:245_4 (569) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread)(ActivityManagerService.java:6601) waiters=0 in void com.android.server.am.ActivityManagerService$3.handleMessage(android.os.Message) for 267ms
+12-11 15:12:20.665   245   275 W art     : Long monitor contention with owner Binder:245_4 (569) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread)(ActivityManagerService.java:6601) waiters=1 in void com.android.server.am.ActivityManagerService$LocalService.notifyAppTransitionCancelled() for 238ms
+12-11 15:12:20.673   245   265 W art     : Long monitor contention with owner Binder:245_4 (569) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread)(ActivityManagerService.java:6601) waiters=3 in void com.android.server.am.ActivityManagerService.dispatchProcessesChanged() for 142ms
+12-11 15:12:20.765   245   438 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-11 15:12:20.765   245   438 I InputReader: Device reconfigured: id=0, name='qwerty2', size 540x960, orientation 1, mode 1, display id 0
+12-11 15:12:20.772   245   438 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-11 15:12:20.864    69   404 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x933 imply creation of host color buffer
+12-11 15:12:20.879   245   275 D         : HostConnection::get() New Host Connection established 0x9bd6ce90, tid 275
+12-11 15:12:21.324   948   948 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+12-11 15:12:21.489    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:21.597    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:21.688    69   404 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:21.746    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:21.918    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:21.945    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:22.029  1497  1497 I Mono    : JNI_OnLoad called
+12-11 15:12:22.124  1497  1497 I art     : Rejecting re-init on previously-failed class java.lang.Class<com.unity3d.player.d>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/window/OnBackInvokedCallback;
+12-11 15:12:22.124  1497  1497 I art     :   at com.unity3d.player.C com.unity3d.player.D.a(java.lang.Object, int, java.lang.Runnable) (SourceFile:-1)
+12-11 15:12:22.124  1497  1497 I art     :   at void com.unity3d.player.UnityPlayer.<init>(android.content.Context, com.unity3d.player.IUnityPlayerLifecycleEvents) (SourceFile:-1)
+12-11 15:12:22.124  1497  1497 I art     :   at void com.unity3d.player.UnityPlayerActivity.onCreate(android.os.Bundle) (UnityPlayerActivity.java:40)
+12-11 15:12:22.124  1497  1497 I art     :   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6664)
+12-11 15:12:22.124  1497  1497 I art     :   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1118)
+12-11 15:12:22.125  1497  1497 I art     :   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2599)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2707)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.ActivityThread.-wrap12(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1460)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-11 15:12:22.125  1497  1497 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-11 15:12:22.125  1497  1497 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:865)
+12-11 15:12:22.125  1497  1497 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:755)
+12-11 15:12:22.125  1497  1497 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.window.OnBackInvokedCallback" on path: DexPathList[[zip file "/data/app/com.xilaifeng.app-1/base.apk"],nativeLibraryDirectories=[/data/app/com.xilaifeng.app-1/lib/arm, /data/app/com.xilaifeng.app-1/base.apk!/lib/armeabi-v7a, /system/lib, /vendor/lib]]
+12-11 15:12:22.125  1497  1497 I art     :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:56)
+12-11 15:12:22.125  1497  1497 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:380)
+12-11 15:12:22.125  1497  1497 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-11 15:12:22.125  1497  1497 I art     :   at com.unity3d.player.C com.unity3d.player.D.a(java.lang.Object, int, java.lang.Runnable) (SourceFile:-1)
+12-11 15:12:22.125  1497  1497 I art     :   at void com.unity3d.player.UnityPlayer.<init>(android.content.Context, com.unity3d.player.IUnityPlayerLifecycleEvents) (SourceFile:-1)
+12-11 15:12:22.125  1497  1497 I art     :   at void com.unity3d.player.UnityPlayerActivity.onCreate(android.os.Bundle) (UnityPlayerActivity.java:40)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.Activity.performCreate(android.os.Bundle) (Activity.java:6664)
+12-11 15:12:22.125  1497  1497 I art     :   at void android.app.Instrumentation.callActivityOnCreate(android.app.Activity, android.os.Bundle) (Instrumentation.java:1118)
+12-11 15:12:22.125  1497  1497 I art     :   at android.app.Activity android.app.ActivityThread.performLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent) (ActivityThread.java:2599)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.app.ActivityThread.handleLaunchActivity(android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:2707)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.app.ActivityThread.-wrap12(android.app.ActivityThread, android.app.ActivityThread$ActivityClientRecord, android.content.Intent, java.lang.String) (ActivityThread.java:-1)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1460)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-11 15:12:22.126  1497  1497 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-11 15:12:22.126  1497  1497 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-11 15:12:22.126  1497  1497 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:865)
+12-11 15:12:22.126  1497  1497 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:755)
+12-11 15:12:22.126  1497  1497 I art     : 
+12-11 15:12:22.432   245   275 W WindowManager: App freeze timeout expired.
+12-11 15:12:22.432   245   275 W WindowManager: Force clearing freeze: AppWindowToken{434330b token=Token{29417ce ActivityRecord{a9d24c9 u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t4}}}
+12-11 15:12:22.443   245   275 I WindowManager: Screen frozen for +2s442ms due to AppWindowToken{434330b token=Token{29417ce ActivityRecord{a9d24c9 u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t4}}}
+12-11 15:12:22.574    69   404 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x933 imply creation of host color buffer
+12-11 15:12:22.634    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x933 imply creation of host color buffer
+12-11 15:12:22.664  1497  1497 W gralloc_ranchu: Gralloc pipe failed
+12-11 15:12:22.665  1497  1497 D         : HostConnection::get() New Host Connection established 0xb1df90b8, tid 1497
+12-11 15:12:22.778   245   516 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-11 15:12:23.159   245   275 I ActivityManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +3s373ms
+12-11 15:12:23.210  1497  1514 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 15:12:23.343  1240  1253 W art     : Long monitor contention with owner main (1240) at void android.os.Parcel.nativeWriteInterfaceToken(long, java.lang.String)(Parcel.java:-2) waiters=0 in void android.hardware.display.DisplayManagerGlobal.handleDisplayEvent(int, int) for 2.585s
+12-11 15:12:23.398  1096  1096 W IInputConnectionWrapper: reportFullscreenMode on inexistent InputConnection
+12-11 15:12:23.429   245   275 I WindowManager: Destroying surface Surface(name=Starting com.xilaifeng.app) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-11 15:12:23.438   245   275 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-11 15:12:23.441   245   275 D         : HostConnection::get() New Host Connection established 0x9bd6ce90, tid 275
+12-11 15:12:23.442   245   275 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-11 15:12:23.488   245   257 D VoldConnector: SND -> {29 volume mkdirs /storage/emulated/0/Android/data/com.xilaifeng.app/files/}
+12-11 15:12:23.514   245   443 D VoldConnector: RCV <- {200 29 Command succeeded}
+12-11 15:12:23.643   245   774 D VoldConnector: SND -> {30 volume mkdirs /storage/emulated/0/Android/obb/com.xilaifeng.app/}
+12-11 15:12:23.650   245   443 D VoldConnector: RCV <- {200 30 Command succeeded}
+12-11 15:12:23.713  1497  1514 I Unity   : SystemInfo CPU = ARMv7 VFPv3 NEON, Cores = 0, Memory = 1692mb
+12-11 15:12:23.714  1497  1514 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 15:12:23.756  1497  1514 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 15:12:23.758  1497  1514 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 15:12:24.542   245   275 I art     : Starting a blocking GC Explicit
+12-11 15:12:24.725    69   837 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-11 15:12:25.038   245   275 I art     : Explicit concurrent mark sweep GC freed 31783(1783KB) AllocSpace objects, 5(100KB) LOS objects, 30% free, 9MB/13MB, paused 7.262ms total 489.200ms
+12-11 15:12:25.292   245  1520 D         : HostConnection::get() New Host Connection established 0x9bd6d360, tid 1520
+12-11 15:12:25.297   245  1520 I OpenGLRenderer: Initialized EGL, version 1.4
+12-11 15:12:25.298   245  1520 D OpenGLRenderer: Swap behavior 1
+12-11 15:12:25.311    69   148 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:25.313    69   148 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:25.314    69   148 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:25.619  1497  1514 I Unity   : Company Name: xilaifeng
+12-11 15:12:25.620  1497  1514 I Unity   : Product Name: 喜相逢
+12-11 15:12:25.667  1497  1514 D         : HostConnection::get() New Host Connection established 0x93cbad18, tid 1514
+12-11 15:12:25.672  1497  1514 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 15:12:25.672  1497  1514 E EGL_emulation: tid 1514: eglGetConfigAttrib(709): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 15:12:25.672  1497  1514 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 15:12:25.673  1497  1514 E EGL_emulation: tid 1514: eglGetConfigAttrib(709): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 15:12:25.673  1497  1514 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 15:12:25.673  1497  1514 E EGL_emulation: tid 1514: eglGetConfigAttrib(709): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 15:12:25.720    69    97 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:12:25.848  1497  1514 D Unity   :  GL_EXT_debug_marker GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth32 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_sync GL_OES_element_index_uint GL_OES_framebuffer_object GL_OES_packed_depth_stencil GL_OES_rgb8_rgba8 GL_OES_standard_derivatives GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_3D GL_EXT_blend_minmax GL_EXT_color_buffer_half_float GL_EXT_draw_buffers GL_EXT_instanced_arrays GL_EXT_occlusion_query_boolean GL_EXT_read_format_bgra GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_rg GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_instanced_arrays GL_CHROMIUM_texture_filtering_hint GL_NV_fence GL_NV_framebuffer_blit GL_NV_read_depth ANDROID_EMU_CHECKSUM_HELPER_v1 GL_OES_vertex_array_object ANDROID_EMU_gles_max_version_2
+12-11 15:12:25.849  1497  1514 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-11 15:12:25.860  1497  1514 E eglCodecCommon: glUtilsParamSize: unknow param 0x000084ff
+12-11 15:12:26.055   948   959 I art     : Background partial concurrent mark sweep GC freed 2398(146KB) AllocSpace objects, 4(4MB) LOS objects, 25% free, 11MB/15MB, paused 1.238ms total 260.680ms
+12-11 15:12:26.114  1497  1514 E eglCodecCommon: glUtilsPixelBitSize: unknown pixel type - assuming pixel data 0
+12-11 15:12:26.114  1497  1514 E eglCodecCommon: glUtilsPixelBitSize: unknown pixel format...
+12-11 15:12:26.114  1497  1514 E eglCodecCommon: unknown pixel size: width: 1024 height: 1 format: 6403 type: 36193 pack: 0 align: 1
+12-11 15:12:26.304  1497  1514 E eglCodecCommon: glUtilsPixelBitSize: unknown pixel format...
+12-11 15:12:26.304  1497  1514 E eglCodecCommon: unknown pixel size: width: 256 height: 64 format: 6403 type: 5121 pack: 0 align: 1
+12-11 15:12:26.444  1497  1543 D AudioTrack: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 15:12:26.658    76   139 D AudioFlinger: mixer(0xb21839c0) throttle end: throttle time(11)
+12-11 15:13:42.151    69   404 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-11 15:13:42.514    69   837 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x333 imply creation of host color buffer
+12-11 15:13:42.992  1552  1552 W gralloc_ranchu: Gralloc pipe failed
+12-11 15:13:42.994  1552  1552 D         : HostConnection::get() New Host Connection established 0xa9f32038, tid 1552
+12-11 15:13:43.462    69    69 E EGL_emulation: tid 69: eglCreateSyncKHR(1451): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 15:13:55.855  1497  1514 I MONO    : Getting locale
+12-11 15:13:55.856  1497  1514 I Mono    : Locale en-US
+12-11 15:15:08.246   245   263 I GnssLocationProvider: WakeLock acquired by handleInjectNtpTime()
+12-11 15:15:15.607  1561  1561 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-11 15:15:16.443  1561  1561 D AndroidRuntime: CheckJNI is ON
+12-11 15:15:18.160   245  1568 D SntpClient: request time failed: java.net.SocketTimeoutException: Receive timed out
+12-11 15:15:18.161   245  1568 E GnssLocationProvider: requestTime failed
+12-11 15:15:18.162   245  1568 I GnssLocationProvider: WakeLock acquired by sendMessage(10, 0, null)
+12-11 15:15:18.162   245  1568 I GnssLocationProvider: WakeLock released by handleInjectNtpTime()
+12-11 15:15:18.164   245   263 I GnssLocationProvider: WakeLock released by handleMessage(10, 0, null)
+12-11 15:15:29.838  1561  1561 W art     : Unknown instruction set features for ARM CPU variant (generic) using conservative defaults
+12-11 15:15:31.088  1561  1561 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-11 15:15:39.172  1561  1561 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-11 15:15:39.173  1561  1561 E android.os.Debug: failed to load memtrack module: -2
+12-11 15:15:39.611  1561  1561 I Radio-JNI: register_android_hardware_Radio DONE
+12-11 15:15:44.650   245   658 W art     : Long monitor contention with owner android.ui (265) at android.os.Message android.os.MessageQueue.next()(MessageQueue.java:325) waiters=0 in boolean android.os.MessageQueue.isPolling() for 181ms
+12-11 15:15:44.651   245   273 W art     : Long monitor contention with owner watchdog (658) at void com.android.server.Watchdog.run()(Watchdog.java:356) waiters=0 in void com.android.server.Watchdog$HandlerChecker.run() for 185ms
+12-11 15:15:46.646  1561  1561 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-11 15:15:58.534  1186  1186 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /data/local/tmp/xxf-arm-client.png
+12-11 15:15:58.545  1561  1561 D AndroidRuntime: Shutting down VM
+12-11 15:15:58.757    69   148 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:15:58.761   667   667 W art     : Long monitor contention with owner Binder:667_2 (680) at int android.util.MemoryIntArray.nativeSize(int)(MemoryIntArray.java:-2) waiters=0 in java.lang.String android.provider.Settings$NameValueCache.getStringForUser(android.content.ContentResolver, java.lang.String, int) for 15.476s
+12-11 15:16:02.731  1552  1552 D gralloc_ranchu: gralloc_unregister_buffer: exiting HostConnection (is buffer-handling thread)
+12-11 15:16:06.870  1497  1514 V MediaRouter: Adding route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=null types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 15:16:06.894  1497  1514 V MediaRouter: Updating audio routes: AudioRoutesInfo{ type=SPEAKER }
+12-11 15:16:07.083  1497  1514 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=null types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 15:16:14.252   667   667 W art     : Long monitor contention with owner Binder:667_1 (679) at java.lang.String android.provider.Settings$NameValueCache.getStringForUser(android.content.ContentResolver, java.lang.String, int)(Settings.java:1578) waiters=0 in java.lang.String android.provider.Settings$NameValueCache.getStringForUser(android.content.ContentResolver, java.lang.String, int) for 15.483s
+12-11 15:16:14.514  1497  1542 D         : HostConnection::get() New Host Connection established 0x9160d868, tid 1542
+12-11 15:16:14.737    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:16:15.286    69    95 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x900 imply creation of host color buffer
+12-11 15:16:15.728   245   458 I ActivityManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +3m55s880ms
+12-11 15:16:15.899    69   148 D gralloc_ranchu: gralloc_alloc: format 1 and usage 0x933 imply creation of host color buffer
+12-11 15:16:27.156   245   275 W art     : Long monitor contention with owner Binder:245_2 (258) at int com.android.server.wm.WindowManagerService.relayoutWindow(com.android.server.wm.Session, android.view.IWindow, int, android.view.WindowManager$LayoutParams, int, int, int, int, android.graphics.Rect, android.graphics.Rect, android.graphics.Rect, android.graphics.Rect, android.graphics.Rect, android.graphics.Rect, android.graphics.Rect, android.content.res.Configuration, android.view.Surface)(WindowManagerService.java:2759) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 698ms
+12-11 15:16:28.498   245   458 W SensorService: sensor 00000000 already enabled in connection 0xb1d08720 (ignoring)

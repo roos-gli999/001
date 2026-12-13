@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718baf2a213301f2ab9a41b4a27ca2c0, type: 3}
+  m_Name: touxtisdonh-01_Data
+  m_EditorClassIdentifier:
+  dataName: touxtisdonh-01
+  dragonBonesJSON: {fileID: 4900000, guid: d1a6f79e3480edf4a8911fe90df1d7dc, type: 3}
+  textureAtlas:
+  - textureAtlasJSON: {fileID: 4900000, guid: a3762680967b1ac4180177c0e54012d5, type: 3}
+    texture: {fileID: 2800000, guid: 4861c57a63f71b841aaa145a2ae28cc6, type: 3}
+    material: {fileID: 2100000, guid: 2422fd77c5d59b74790747824e89f1c1, type: 2}
+    uiMaterial: {fileID: 2100000, guid: 480f969a9d450254dbe036a7d5a3e29e, type: 2}

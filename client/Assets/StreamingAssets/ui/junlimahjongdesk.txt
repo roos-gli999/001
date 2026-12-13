@@ -1,0 +1,3 @@
+animation/junlimahjong.unity3d
+atlas/junlimahjongdesk.unity3d
+material/junlimahjong.unity3d

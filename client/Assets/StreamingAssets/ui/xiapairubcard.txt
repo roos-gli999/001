@@ -1,0 +1,2 @@
+atlas/common.unity3d
+atlas/gamecommonrubcard.unity3d

@@ -1,0 +1,1081 @@
+﻿--------- beginning of main
+12-11 22:29:58.057 I/adbd    ( 5545): host-33: read thread spawning
+12-11 22:29:58.057 I/adbd    ( 5545): host-33: write thread spawning
+12-11 22:29:58.057 I/adbd    ( 5545): host-33: already offline
+12-11 22:29:58.057 I/adbd    ( 5545): authentication not required
+--------- beginning of system
+12-11 22:29:58.229 I/ActivityManager(  510): Force stopping com.xilaifeng.app appid=10169 user=0: from pid 6204
+12-11 22:29:58.230 I/ActivityManager(  510): Killing 5701:com.google.android.apps.messaging/u0a136 (adj 995): empty for 3241s
+12-11 22:29:58.242 D/CarrierSvcBindHelper(  891): No carrier app for: 0
+12-11 22:29:58.246 I/Zygote  (  293): Process 5701 exited due to signal 9 (Killed)
+12-11 22:29:58.247 D/ConnectivityService(  510): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10136 AdministratorUids: [] RequestorUid: 10136 RequestorPackageName: com.google.android.apps.messaging] ], android.os.BinderProxy@6f6bf3f)
+12-11 22:29:58.247 D/ConnectivityService(  510): ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10136 AdministratorUids: [] RequestorUid: 10136 RequestorPackageName: com.google.android.apps.messaging] ], android.os.BinderProxy@f0ed00c)
+12-11 22:29:58.247 D/ConnectivityService(  510): releasing NetworkRequest [ TRACK_DEFAULT id=40, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10136 AdministratorUids: [] RequestorUid: 10136 RequestorPackageName: com.google.android.apps.messaging] ] (release request)
+12-11 22:29:58.261 V/KeyguardUpdateMonitor(  667): onSubscriptionInfoChanged()
+12-11 22:29:58.263 D/Telephony(  891): isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 22:29:58.263 D/Telephony(  891): isEmergencyPreferredAccount: Device does not require preference.
+12-11 22:29:58.265 V/KeyguardUpdateMonitor(  667): SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@4ee92f6 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 22:29:58.276 I/libprocessgroup(  510): Successfully killed process cgroup uid 10136 pid 5701 in 42ms
+12-11 22:29:58.291 I/ActivityTaskManager(  510): START u0 {flg=0x10000000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 22:29:58.292 D/EventSequenceValidator(  510): Transition from REPORT_FULLY_DRAWN to INTENT_STARTED
+12-11 22:29:58.295 I/perfetto(  402): ing_service_impl.cc:758 Configured tracing session 4, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 22:29:58.295 I/perfetto(  401): probes_producer.cc:230  Ftrace setup (target_buf=4)
+12-11 22:29:58.307 I/cmd     ( 6209): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:29:58.315 D/CompatibilityChangeReporter(  510): Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 22:29:58.317 D/CompatibilityChangeReporter(  510): Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 22:29:58.318 D/EventSequenceValidator(  510): Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-11 22:29:58.326 I/perfetto(  401): ftrace_procfs.cc:176    enabled ftrace
+--------- beginning of kernel
+12-11 22:29:58.303 W/perfetto(    0): enabled ftrace
+12-11 22:29:58.344 D/Zygote  (  293): Forked child process 6217
+12-11 22:29:58.355 W/m.xilaifeng.ap( 6217): Unexpected CPU variant for X86 using defaults: x86
+12-11 22:29:58.356 I/ndk_translation( 6217): Initialized NDK translation (armv7l), version 0.2.2
+12-11 22:29:58.358 W/ImageReader_JNI(  510): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-11 22:29:58.367 W/ActivityManager(  510): Slow operation: 53ms so far, now at startProcess: returned from zygote!
+12-11 22:29:58.368 W/ActivityManager(  510): Slow operation: 54ms so far, now at startProcess: done updating battery stats
+12-11 22:29:58.368 W/ActivityManager(  510): Slow operation: 54ms so far, now at startProcess: building log message
+12-11 22:29:58.368 I/ActivityManager(  510): Start proc 6217:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 22:29:58.368 W/ActivityManager(  510): Slow operation: 54ms so far, now at startProcess: starting to update pids map
+12-11 22:29:58.384 W/ActivityManager(  510): Slow operation: 70ms so far, now at startProcess: done updating pids map
+12-11 22:29:58.390 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.53} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 22:29:58.391 I/ActivityTaskManager(  510): Config changes=20000000 {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.79}
+12-11 22:29:58.394 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.53} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 22:29:58.396 I/WindowManager(  510): Override config changes=20000000 {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.79} for displayId=0
+12-11 22:29:58.399 V/ActivityTaskManager(  510): Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.79}
+12-11 22:29:58.399 W/ActivityTaskManager(  510): Current config: {1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.79} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 22:29:58.401 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b411ebb u0 NavigationBar0}, surfaceController Surface(name=NavigationBar0)/@0xa7ee49b
+12-11 22:29:58.401 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f5dff4e u0 StatusBar}, surfaceController Surface(name=StatusBar)/@0xc90c038
+12-11 22:29:58.403 W/ActivityThread( 1283): performConfigurationChanged didn't callback to IME , configDiff=536870912, mConfiguration={1.0 310mcc260mnc [en_US] ldltr sw219dp w390dp h147dp 420dpi smll land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1024, 576) mAppBounds=Rect(0, 0 - 1024, 450) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_180} s.94}
+12-11 22:29:58.417 I/InputManager-JNI(  510): Viewport [0] to add: local:8141603649153536, isActive: true
+12-11 22:29:58.420 I/InputReader(  510): Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Device reconfigured: id=4, name='virtio_input_multi_touch_1', size 1024x576, orientation 2, mode 1, display id 0
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.420 I/InputReader(  510): Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 22:29:58.422 W/BestClock(  510): java.time.DateTimeException: Missing NTP fix
+12-11 22:29:58.441 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8bb9daf u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0x295f4c1
+12-11 22:29:58.476 V/WindowManager(  510): Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{8bb9daf u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0x295f4c1
+12-11 22:29:58.554 I/WindowManager(  510): Screen frozen for +223ms due to Window{b411ebb u0 NavigationBar0}
+12-11 22:29:58.558 W/ImageReader_JNI(  510): Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+12-11 22:29:58.595 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.595 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.595 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.611 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.612 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.612 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.612 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.614 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.627 I/adbd    ( 5545): jdwp connection from 6217
+12-11 22:29:58.627 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.629 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.629 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.629 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.630 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.643 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.644 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.644 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.645 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.645 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.664 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.664 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.668 I/chatty  (  510): uid=1000(system) Binder:510_12 identical 2 lines
+12-11 22:29:58.668 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.668 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.677 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.682 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.683 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.683 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.683 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.690 D/NetworkSecurityConfig( 6217): No Network Security Config specified, using platform default
+12-11 22:29:58.690 D/NetworkSecurityConfig( 6217): No Network Security Config specified, using platform default
+12-11 22:29:58.694 W/EmuHWC2 (  310): validate: layer 37 CompositionType 1, fallback
+12-11 22:29:58.695 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.695 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.696 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.699 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.711 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.711 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.711 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.712 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.716 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.727 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.727 I/chatty  (  510): uid=1000(system) Binder:510_12 identical 2 lines
+12-11 22:29:58.727 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.727 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.728 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.744 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.744 I/chatty  (  510): uid=1000(system) Binder:510_1C identical 2 lines
+12-11 22:29:58.744 E/Region  (  510): Region::unflatten() failed, invalid region
+12-11 22:29:58.744 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.748 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.759 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.761 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.777 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.779 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.794 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.796 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.811 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.813 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.827 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.829 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.844 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.845 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.860 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.862 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.877 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.879 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.894 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.897 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.911 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.913 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.928 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.931 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.944 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.947 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.960 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.963 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:58.966 I/Mono    ( 6217): JNI_OnLoad called
+12-11 22:29:58.976 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.979 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:58.993 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:58.996 W/EmuHWC2 (  310): No layers, exit, buffer 0xef341690
+12-11 22:29:59.011 W/EmuHWC2 (  310): validate: layer 43 CompositionType 1, fallback
+12-11 22:29:59.012 W/EmuHWC2 (  310): No layers, exit, buffer 0xef340c90
+12-11 22:29:59.018 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 22:29:59.018 I/Gralloc4( 6217): mapper 4.x is not supported
+12-11 22:29:59.018 D/HostConnection( 6217): createUnique: call
+12-11 22:29:59.023 D/HostConnection( 6217): HostConnection::get() New Host Connection established 0xe9f65000, tid 6217
+12-11 22:29:59.033 D/HostConnection( 6217): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 22:29:59.057 W/system_server(  510): Failed to determine oat file name for dex location /data/app/~~spsqxL98mUeyQxJ7M-91lw==/com.xilaifeng.app-oP2LFuj8vr2rFNy9BWWdIQ==/base.apk: Dalvik cache directory does not exist
+12-11 22:29:59.057 D/ArtManagerInternalImpl(  510): /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 22:29:59.059 D/EventSequenceValidator(  510): Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-11 22:29:59.061 I/ActivityTaskManager(  510): Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +765ms
+12-11 22:29:59.141 I/ActivityManager(  510): Killing 5797:com.google.android.partnersetup/u0a116 (adj 995): empty for 2768s
+12-11 22:29:59.162 I/PBSessionCacheImpl( 1590): Deleted sessionId[6994690970867311] from persistence.
+12-11 22:29:59.224 I/Zygote  (  293): Process 5797 exited due to signal 9 (Killed)
+12-11 22:29:59.235 I/libprocessgroup(  510): Successfully killed process cgroup uid 10116 pid 5797 in 92ms
+12-11 22:29:59.249 W/SearchServiceCore( 1590): Abort, client detached.
+12-11 22:29:59.254 I/Unity   ( 6217): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 22:29:59.490 I/Unity   ( 6217): SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 22:29:59.491 I/Unity   ( 6217): SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 22:29:59.498 I/Unity   ( 6217): ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 22:29:59.500 I/Unity   ( 6217): Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 22:30:00.052 D/KeyguardClockSwitch(  667): Updating clock: 1030
+12-11 22:30:00.642 I/system_server(  510): Explicit concurrent copying GC freed 83651(3632KB) AllocSpace objects, 8(220KB) LOS objects, 49% free, 14MB/29MB, paused 674us total 65.818ms
+12-11 22:30:00.643 W/JavaBinder(  510): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 22:30:00.643 I/BpBinder(  510): onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 22:30:01.053 E/libprocessgroup( 6217): set_timerslack_ns write failed: Operation not permitted
+12-11 22:30:01.112 I/chatty  ( 6217): uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 22:30:01.112 E/libprocessgroup( 6217): set_timerslack_ns write failed: Operation not permitted
+12-11 22:30:01.282 I/Unity   ( 6217): Company Name: xilaifeng
+12-11 22:30:01.283 I/Unity   ( 6217): Product Name: 喜相逢
+12-11 22:30:01.301 D/HostConnection( 6217): HostConnection::get() New Host Connection established 0xe9f51c70, tid 6244
+12-11 22:30:01.304 D/HostConnection( 6217): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 22:30:01.310 D/vulkan  ( 6217): searching for layers in '/data/app/~~spsqxL98mUeyQxJ7M-91lw==/com.xilaifeng.app-oP2LFuj8vr2rFNy9BWWdIQ==/lib/arm'
+12-11 22:30:01.310 D/vulkan  ( 6217): searching for layers in '/data/app/~~spsqxL98mUeyQxJ7M-91lw==/com.xilaifeng.app-oP2LFuj8vr2rFNy9BWWdIQ==/base.apk!/lib/armeabi-v7a'
+12-11 22:30:01.327 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:01.332 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkGetPhysicalDeviceFragmentShadingRatesKHR
+12-11 22:30:01.334 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 22:30:01.335 D/goldfish_vulkan( 6217): on_vkEnumerateDeviceExtensionProperties: host has ext semaphore? win32 0 posix 0
+12-11 22:30:01.344 I/chatty  ( 6217): uid=10169(com.xilaifeng.app) UnityMain identical 8 lines
+12-11 22:30:01.344 D/goldfish_vulkan( 6217): on_vkEnumerateDeviceExtensionProperties: host has ext semaphore? win32 0 posix 0
+12-11 22:30:01.351 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 22:30:01.351 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdBeginRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdEndRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdEndRenderPass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdNextSubpass2KHR
+12-11 22:30:01.352 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdNextSubpass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCreateRenderPass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCreateRenderPass2KHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetDeviceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 22:30:01.353 E/ndk_translation( 6217): Unknown function is used with vkGetInstanceProcAddr: vkCmdSetFragmentShadingRateKHR
+12-11 22:30:01.499 I/SwappyDisplayManager( 6217): Starting looper thread
+12-11 22:30:01.501 V/SwappyVk( 6217): SwappyVk initialized for VkDevice 0xae65fdd0 using VK_GOOGLE_display_timing on Android
+12-11 22:30:01.503 I/SwappyVk( 6217): Returning refresh duration of 16666666 nsec (approx 60.000002 Hz)
+12-11 22:30:01.522 V/MediaRouter( 6217): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 22:30:01.835 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:01.836 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:01.837 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:01.837 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:01.861 D/AudioFlinger(  421): Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 22:30:01.863 D/AF::TrackHandle(  421): OpPlayAudio: track:58 usage:1 not muted
+12-11 22:30:01.871 W/AudioTrack( 6217): Use of stream types is deprecated for operations other than volume control
+12-11 22:30:01.871 W/AudioTrack( 6217): See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 22:30:01.872 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 22:30:01.872 W/APM::AudioPolicyEngine(  421): getDevicesForStrategy() unknown strategy: -1
+12-11 22:30:01.874 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:01.875 V/MediaRouter( 6217): Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 22:30:01.968 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(37)
+12-11 22:30:03.303 I/perfetto(  401): probes_producer.cc:329  Producer stop (id=4)
+12-11 22:30:03.304 I/perfetto(  402): ng_service_impl.cc:1948 Tracing session 4 ended, total sessions:0
+12-11 22:30:03.305 I/iorapd  (  419): Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797028203305557500.perfetto_trace.pb
+12-11 22:30:03.306 I/perfetto(  401): ftrace_procfs.cc:183    disabled ftrace
+12-11 22:30:03.283 W/perfetto(    0): disabled ftrace
+12-11 22:30:04.136 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():180 call()
+12-11 22:30:04.136 I/PeriodicStatsRunner( 1283): PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 22:30:04.219 I/MONO    ( 6217): Getting locale
+12-11 22:30:04.222 I/Mono    ( 6217): Locale en-US
+12-11 22:30:04.224 W/earchbox:searc( 1590): Reducing the number of considered missed Gc histogram windows from 337 to 100
+12-11 22:30:04.841 I/system_server(  510): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:05.248 I/SwappyDisplayManager( 6217): Terminating looper thread
+12-11 22:30:05.281 I/SwappyDisplayManager( 6217): Starting looper thread
+12-11 22:30:05.282 V/SwappyVk( 6217): SwappyVk initialized for VkDevice 0xae65fdd0 using VK_GOOGLE_display_timing on Android
+12-11 22:30:05.283 I/SwappyVk( 6217): Returning refresh duration of 16666666 nsec (approx 60.000002 Hz)
+12-11 22:30:05.696 D/HostConnection( 6217): HostConnection::get() New Host Connection established 0xe9f53b10, tid 6292
+12-11 22:30:05.896 E/SurfaceFlinger(  331): setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 22:30:05.896 E/SurfaceFlinger(  510): setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 22:30:06.017 I/ActivityTaskManager(  510): Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +7s725ms
+12-11 22:30:06.018 D/EventSequenceValidator(  510): Transition from ACTIVITY_FINISHED to REPORT_FULLY_DRAWN
+12-11 22:30:06.360 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 88842639288629152 seems implausible relative to expectedPresent 10033045334240
+12-11 22:30:06.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 234990686925289376 seems implausible relative to expectedPresent 10033095334238
+12-11 22:30:06.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 376615665847826336 seems implausible relative to expectedPresent 10033128667570
+12-11 22:30:06.461 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 520193364536391584 seems implausible relative to expectedPresent 10033145334236
+12-11 22:30:06.511 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 666039759439984544 seems implausible relative to expectedPresent 10033195334234
+12-11 22:30:06.544 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 806245135707076512 seems implausible relative to expectedPresent 10033228667566
+12-11 22:30:06.562 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 954713767058667424 seems implausible relative to expectedPresent 10033245334232
+12-11 22:30:06.611 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1096747721357064096 seems implausible relative to expectedPresent 10033295334230
+12-11 22:30:06.645 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1244125684418541472 seems implausible relative to expectedPresent 10033328667562
+12-11 22:30:06.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1385700541072734112 seems implausible relative to expectedPresent 10033362000894
+12-11 22:30:06.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1528849705104373664 seems implausible relative to expectedPresent 10033395334226
+12-11 22:30:06.744 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1674207500233406368 seems implausible relative to expectedPresent 10033428667558
+12-11 22:30:06.776 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1818745514954651552 seems implausible relative to expectedPresent 10033462000890
+12-11 22:30:06.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1959394286465513376 seems implausible relative to expectedPresent 10033495334222
+12-11 22:30:06.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2096940249047693216 seems implausible relative to expectedPresent 10033528667554
+12-11 22:30:06.861 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2238480776028288928 seems implausible relative to expectedPresent 10033545334220
+12-11 22:30:06.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2380947319432738720 seems implausible relative to expectedPresent 10033595334218
+12-11 22:30:06.926 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2519273879436064672 seems implausible relative to expectedPresent 10033612000884
+12-11 22:30:06.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2661459845511968672 seems implausible relative to expectedPresent 10033662000882
+12-11 22:30:07.009 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2807589923005462432 seems implausible relative to expectedPresent 10033695334214
+12-11 22:30:07.042 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2954874951564588960 seems implausible relative to expectedPresent 10033728667546
+12-11 22:30:07.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3095580030096701344 seems implausible relative to expectedPresent 10033762000878
+12-11 22:30:07.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3239233642332223392 seems implausible relative to expectedPresent 10033795334210
+12-11 22:30:07.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3382510877993662368 seems implausible relative to expectedPresent 10033828667542
+12-11 22:30:07.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3531958920802531232 seems implausible relative to expectedPresent 10033862000874
+12-11 22:30:07.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3673255304662153120 seems implausible relative to expectedPresent 10033895334206
+12-11 22:30:07.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3816820436276410272 seems implausible relative to expectedPresent 10033928667538
+12-11 22:30:07.276 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3962297893489276832 seems implausible relative to expectedPresent 10033962000870
+12-11 22:30:07.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4106411088700307360 seems implausible relative to expectedPresent 10033995334202
+12-11 22:30:07.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4248783473536726944 seems implausible relative to expectedPresent 10034028667534
+12-11 22:30:07.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4392232215832229792 seems implausible relative to expectedPresent 10034062000866
+12-11 22:30:07.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4530475492124719008 seems implausible relative to expectedPresent 10034095334198
+12-11 22:30:07.444 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4672307320967198624 seems implausible relative to expectedPresent 10034128667530
+12-11 22:30:07.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4822907415738775456 seems implausible relative to expectedPresent 10034162000862
+12-11 22:30:07.494 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4959238843174025120 seems implausible relative to expectedPresent 10034178667528
+12-11 22:30:07.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5102931213194426272 seems implausible relative to expectedPresent 10034395334186
+12-11 22:30:07.713 D/CompatibilityChangeReporter( 6217): Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 22:30:07.723 W/SensorService(  510): sensor 00000000 already enabled in connection 0xe9f06d70 (ignoring)
+12-11 22:30:08.579 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-11 22:30:09.267 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:11.291 I/Unity   ( 6217): 22:30:10.809-1: Init lua state cost: 1.870825
+12-11 22:30:15.553 I/Unity   ( 6217): 22:30:15.551-1: Register lua type cost time: 4.190602
+12-11 22:30:17.199 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:18.638 D/logd    (    0): logdr: UID=0 GID=0 PID=6302 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-11 22:30:18.774 I/hwservicemanager(  178): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 22:30:18.775 I/Gralloc4( 6305): mapper 4.x is not supported
+12-11 22:30:18.778 D/HostConnection( 6305): createUnique: call
+12-11 22:30:18.779 D/HostConnection( 6305): HostConnection::get() New Host Connection established 0xed380470, tid 6305
+12-11 22:30:18.784 D/HostConnection( 6305): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 22:30:18.844 I/cmd     ( 6309): oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 22:30:18.847 I/MediaProvider( 1366): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-final-emulator.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 22:30:18.844 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:79): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 22:30:18.827 W/audit   (    0): audit_lost=3 audit_rate_limit=5 audit_backlog_limit=64
+12-11 22:30:18.837 E/audit   (    0): rate limit exceeded
+12-11 22:30:18.844 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:80): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 22:30:18.862 W/ModernMediaScanner( 1366): Failed to visit /sdcard/xxf-final-emulator.png: java.nio.file.AccessDeniedException: /sdcard/xxf-final-emulator.png
+12-11 22:30:18.864 I/MediaProvider( 1366): Scanned internal due to REASON_DEMAND, found 0 items in 15ms, 0 inserts 0 updates 0 deletes
+12-11 22:30:18.866 I/MediaProvider( 1366): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-final-emulator.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 22:30:18.844 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:81): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 22:30:18.844 I/chatty  ( 1366): uid=10163(com.google.android.providers.media.module) identical 1 line
+12-11 22:30:18.844 W/com.google.android.providers.media.module( 1366): type=1400 audit(0.0:83): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 22:30:19.007 I/adbd    ( 5545): host-33: read failed: I/O error
+12-11 22:30:19.007 I/adbd    ( 5545): host-33: connection terminated: read failed
+12-11 22:30:19.007 I/adbd    ( 5545): host-33: offline
+12-11 22:30:19.007 I/adbd    ( 5545): destroying transport host-33
+12-11 22:30:19.007 I/adbd    ( 5545): BlockingConnectionAdapter(host-33): stopping
+12-11 22:30:19.008 I/adbd    ( 5545): BlockingConnectionAdapter(host-33): stopped
+12-11 22:30:19.008 I/adbd    ( 5545): BlockingConnectionAdapter(host-33): destructing
+12-11 22:30:19.008 I/adbd    ( 5545): BlockingConnectionAdapter(host-33): already stopped
+12-11 22:30:21.067 E/SwappyVk( 6217): Failed to wait for fence 2
+12-11 22:30:21.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5965640463350560672 seems implausible relative to expectedPresent 10047862000314
+12-11 22:30:21.528 I/Unity   ( 6217): 22:30:21.526-2: LuaState start
+12-11 22:30:21.690 I/Unity   ( 6217): 22:30:21.688-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 22:30:21.693 I/Unity   ( 6217): 22:30:21.692-2: os: Linux, arch: arm
+12-11 22:30:22.047 W/Unity   ( 6217): [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 22:30:22.055 W/Unity   ( 6217): [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 22:30:22.061 I/Unity   ( 6217): [LuaTableCompat] DOBlendableMoveBy registered
+12-11 22:30:22.067 I/Unity   ( 6217): 22:30:22.63-2: [LuaTableCompat] loaded
+12-11 22:30:22.070 I/Unity   ( 6217): [LuaTableCompat] Init complete
+12-11 22:30:22.146 I/Unity   ( 6217): 22:30:22.139-2: logic start
+12-11 22:30:22.650 W/Unity   ( 6217): lua-> LuaFramework InitOK--->>>
+12-11 22:30:22.850 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/sound/commonbgm.unity3d
+12-11 22:30:25.095 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/ui/login.unity3d
+12-11 22:30:25.112 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/atlas/login.unity3d
+12-11 22:30:25.135 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:25.149 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/font/tongyongziti.unity3d
+12-11 22:30:25.365 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/texture/common.unity3d
+12-11 22:30:27.255 I/Unity   ( 6217): 22:30:27.254-2: Lua function LoginPanel.Awake not exists
+12-11 22:30:27.842 I/Unity   ( 6217): [Editor] luaEditor-> [版本号] 登录页显示 版本号V:1.4.52
+12-11 22:30:27.913 I/Unity   ( 6217): [Editor] luaEditor-> [LoginUI] ShowViewByArgs active=true root=true
+12-11 22:30:27.929 W/Unity   ( 6217): lua-> Start lua--->>LoginPanel
+12-11 22:30:27.942 W/Unity   ( 6217): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 22:30:27.943 W/Unity   ( 6217): lua-> [LoopDiag] CheckNotice starting coroutine
+12-11 22:30:27.944 I/Unity   ( 6217): [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 22:30:28.022 W/Unity   ( 6217): lua-> [LoopDiag] CheckNotice coroutine yielded
+12-11 22:30:28.027 W/Unity   ( 6217): lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 22:30:28.032 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/ui/marquee.unity3d
+12-11 22:30:28.038 I/Unity   ( 6217): LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/atlas/marquee.unity3d
+12-11 22:30:28.259 I/Unity   ( 6217): 22:30:28.248-2: Lua function MarqueePanel.Awake not exists
+12-11 22:30:28.302 I/Unity   ( 6217): [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 22:30:28.411 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 0 events previously dropped
+12-11 22:30:28.436 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 1
+12-11 22:30:28.436 W/Unity   ( 6217): lua-> [LoopDiag] after LateUpdateBeat
+12-11 22:30:28.439 W/Unity   ( 6217): lua-> [LoopDiag] after CoUpdateBeat
+12-11 22:30:28.444 W/Unity   ( 6217): lua-> [LoopDiag] after SetFrameCount
+12-11 22:30:28.505 W/Unity   ( 6217): lua-> Start lua--->>LoginPanel
+12-11 22:30:28.519 W/Unity   ( 6217): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 22:30:28.519 W/Unity   ( 6217): lua-> [LoopDiag] CheckNotice already running
+12-11 22:30:28.519 W/Unity   ( 6217): lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 22:30:29.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8344991528597649312 seems implausible relative to expectedPresent 10056611999964
+12-11 22:30:30.024 W/Unity   ( 6217): lua-> [LoopDiag] Update 1
+12-11 22:30:30.076 W/Unity   ( 6217): lua-> [LoopDiag] FrameTimer before func
+12-11 22:30:30.082 W/Unity   ( 6217): lua-> [LoopDiag] WWW poll 1 isDone=true
+12-11 22:30:30.082 W/Unity   ( 6217): lua-> [LoopDiag] WWW completed, resuming
+12-11 22:30:30.170 I/Unity   ( 6217): [Editor] luaEditor-> [Notice] 返回 error= text={"code":0,"forceUpdate":{"enabled":false,"notice":""},"maintenance":{"enabled":false,"notice":""}}
+12-11 22:30:30.180 I/Unity   ( 6217): [Editor] luaEditor-> [LoginUI] ProceedToLogin begin
+12-11 22:30:30.180 I/Unity   ( 6217): [Editor] luaEditor-> [LoginUI] GetRefreshToken begin
+12-11 22:30:30.190 I/Unity   ( 6217): [Editor] luaEditor-> [LoginUI] GetRefreshToken end token=false
+12-11 22:30:30.190 I/Unity   ( 6217): [Editor] luaEditor-> [LoginUI] ProceedToLogin end
+12-11 22:30:30.190 W/Unity   ( 6217): lua-> [LoopDiag] FrameTimer after func
+12-11 22:30:30.259 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8555807305377314720 seems implausible relative to expectedPresent 10056945333284
+12-11 22:30:30.629 I/TetheringManager( 6217): registerTetheringEventCallback:com.xilaifeng.app
+12-11 22:30:30.631 D/ConnectivityService(  510): requestNetwork for uid/pid:10169/6217 NetworkRequest [ TRACK_DEFAULT id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ]
+12-11 22:30:30.631 D/ConnectivityService(  510): NetReassign [44 : null → 101]
+12-11 22:30:30.632 D/PhoneSwitcherNetworkRequstListener(  891): got request NetworkRequest [ TRACK_DEFAULT id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 22:30:30.632 D/WifiNetworkFactory(  510): got request NetworkRequest [ TRACK_DEFAULT id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 22:30:30.632 D/UntrustedWifiNetworkFactory(  510): got request NetworkRequest [ TRACK_DEFAULT id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 22:30:30.639 D/Telephony(  891): isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 22:30:30.639 D/Telephony(  891): isEmergencyPreferredAccount: Device does not require preference.
+12-11 22:30:30.639 V/KeyguardUpdateMonitor(  667): onSubscriptionInfoChanged()
+12-11 22:30:30.642 V/KeyguardUpdateMonitor(  667): SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@b6570fc mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 22:30:32.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5922037871998880 seems implausible relative to expectedPresent 10058845333208
+12-11 22:30:32.178 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 81618744814925728 seems implausible relative to expectedPresent 10058861999874
+12-11 22:30:32.194 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 153864780542965664 seems implausible relative to expectedPresent 10058878666540
+12-11 22:30:32.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 227085610638440352 seems implausible relative to expectedPresent 10058895333206
+12-11 22:30:32.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 292444284055254944 seems implausible relative to expectedPresent 10058911999872
+12-11 22:30:32.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 363155259816998816 seems implausible relative to expectedPresent 10058928666538
+12-11 22:30:32.259 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 427847023596992416 seems implausible relative to expectedPresent 10058945333204
+12-11 22:30:32.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 505370753793062816 seems implausible relative to expectedPresent 10058961999870
+12-11 22:30:32.294 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 576284872917972896 seems implausible relative to expectedPresent 10058978666536
+12-11 22:30:32.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 640352315956852640 seems implausible relative to expectedPresent 10058995333202
+12-11 22:30:32.328 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 780969592472532896 seems implausible relative to expectedPresent 10059011999868
+12-11 22:30:32.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 857327793098520480 seems implausible relative to expectedPresent 10059028666534
+12-11 22:30:32.361 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 926263577272448928 seems implausible relative to expectedPresent 10059045333200
+12-11 22:30:32.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1002917452037027744 seems implausible relative to expectedPresent 10059045333200
+12-11 22:30:32.393 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1079399467980224416 seems implausible relative to expectedPresent 10059078666532
+12-11 22:30:32.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1156549213898995616 seems implausible relative to expectedPresent 10059095333198
+12-11 22:30:32.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1233918926567831456 seems implausible relative to expectedPresent 10059111999864
+12-11 22:30:32.442 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1301581463391893408 seems implausible relative to expectedPresent 10059128666530
+12-11 22:30:32.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1372823159672469408 seems implausible relative to expectedPresent 10059145333196
+12-11 22:30:32.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1446666016996521888 seems implausible relative to expectedPresent 10059161999862
+12-11 22:30:32.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1509996185949370272 seems implausible relative to expectedPresent 10059178666528
+12-11 22:30:32.509 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1580975515562735520 seems implausible relative to expectedPresent 10059195333194
+12-11 22:30:32.526 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1649149746200508320 seems implausible relative to expectedPresent 10059211999860
+12-11 22:30:32.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1717708934757021600 seems implausible relative to expectedPresent 10059228666526
+12-11 22:30:32.559 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1795061570635888544 seems implausible relative to expectedPresent 10059245333192
+12-11 22:30:32.577 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1859378156137674656 seems implausible relative to expectedPresent 10059261999858
+12-11 22:30:32.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1928024605544740768 seems implausible relative to expectedPresent 10059278666524
+12-11 22:30:32.609 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1999836192445888416 seems implausible relative to expectedPresent 10059295333190
+12-11 22:30:32.626 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2075708121169590176 seems implausible relative to expectedPresent 10059311999856
+12-11 22:30:32.642 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2145841964995901344 seems implausible relative to expectedPresent 10059311999856
+12-11 22:30:32.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2220009036516226976 seems implausible relative to expectedPresent 10059345333188
+12-11 22:30:32.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2292678736408278944 seems implausible relative to expectedPresent 10059361999854
+12-11 22:30:32.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2365494697116628896 seems implausible relative to expectedPresent 10059378666520
+12-11 22:30:32.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2435287868431988640 seems implausible relative to expectedPresent 10059395333186
+12-11 22:30:32.728 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2513056630807263136 seems implausible relative to expectedPresent 10059411999852
+12-11 22:30:32.742 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2583242671371122592 seems implausible relative to expectedPresent 10059428666518
+12-11 22:30:32.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2654884568409372576 seems implausible relative to expectedPresent 10059445333184
+12-11 22:30:32.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2722358259816396704 seems implausible relative to expectedPresent 10059461999850
+12-11 22:30:32.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2801103629035304864 seems implausible relative to expectedPresent 10059478666516
+12-11 22:30:32.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2868762712705660832 seems implausible relative to expectedPresent 10059495333182
+12-11 22:30:32.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2935253986178299808 seems implausible relative to expectedPresent 10059511999848
+12-11 22:30:32.845 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3008590144735606688 seems implausible relative to expectedPresent 10059528666514
+12-11 22:30:32.861 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3078624843536856992 seems implausible relative to expectedPresent 10059545333180
+12-11 22:30:32.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3153573994242045856 seems implausible relative to expectedPresent 10059561999846
+12-11 22:30:32.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3225089782450550688 seems implausible relative to expectedPresent 10059578666512
+12-11 22:30:32.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3304298058949654432 seems implausible relative to expectedPresent 10059595333178
+12-11 22:30:32.938 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3374938979499833248 seems implausible relative to expectedPresent 10059611999844
+12-11 22:30:32.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3448194444211582880 seems implausible relative to expectedPresent 10059628666510
+12-11 22:30:32.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3525938132567783328 seems implausible relative to expectedPresent 10059645333176
+12-11 22:30:32.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3597410730585159584 seems implausible relative to expectedPresent 10059661999842
+12-11 22:30:32.983 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 120
+12-11 22:30:32.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3670019682459776928 seems implausible relative to expectedPresent 10059678666508
+12-11 22:30:32.999 W/Unity   ( 6217): lua-> [LoopDiag] Update 120
+12-11 22:30:33.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3735191477554575264 seems implausible relative to expectedPresent 10059695333174
+12-11 22:30:33.027 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3807984357108676512 seems implausible relative to expectedPresent 10059711999840
+12-11 22:30:33.044 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3884808394182555552 seems implausible relative to expectedPresent 10059728666506
+12-11 22:30:33.061 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3954885218023045024 seems implausible relative to expectedPresent 10059745333172
+12-11 22:30:33.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4022481586580944800 seems implausible relative to expectedPresent 10059761999838
+12-11 22:30:33.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4093186815676446624 seems implausible relative to expectedPresent 10059778666504
+12-11 22:30:33.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4160615465761437600 seems implausible relative to expectedPresent 10059795333170
+12-11 22:30:33.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4234275890054625184 seems implausible relative to expectedPresent 10059811999836
+12-11 22:30:33.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4302612444686383008 seems implausible relative to expectedPresent 10059828666502
+12-11 22:30:33.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4370636029346248608 seems implausible relative to expectedPresent 10059845333168
+12-11 22:30:33.176 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4440872832128579488 seems implausible relative to expectedPresent 10059861999834
+12-11 22:30:33.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4521096997242206112 seems implausible relative to expectedPresent 10059878666500
+12-11 22:30:33.211 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4592601566996133792 seems implausible relative to expectedPresent 10059895333166
+12-11 22:30:33.228 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4663876308755085216 seems implausible relative to expectedPresent 10059911999832
+12-11 22:30:33.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4730732693102589856 seems implausible relative to expectedPresent 10059928666498
+12-11 22:30:33.259 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4805159631619159968 seems implausible relative to expectedPresent 10059945333164
+12-11 22:30:33.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4877574146029320096 seems implausible relative to expectedPresent 10059961999830
+12-11 22:30:33.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4951931686464321440 seems implausible relative to expectedPresent 10059978666496
+12-11 22:30:33.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5026947890198935456 seems implausible relative to expectedPresent 10059995333162
+12-11 22:30:33.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5093022513189156768 seems implausible relative to expectedPresent 10060011999828
+12-11 22:30:33.330 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:33.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5166153256345597856 seems implausible relative to expectedPresent 10060028666494
+12-11 22:30:33.360 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5239519466789074848 seems implausible relative to expectedPresent 10060045333160
+12-11 22:30:33.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5314487700033959840 seems implausible relative to expectedPresent 10060061999826
+12-11 22:30:33.394 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5376468291478157216 seems implausible relative to expectedPresent 10060078666492
+12-11 22:30:33.411 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5445115376540383136 seems implausible relative to expectedPresent 10060095333158
+12-11 22:30:33.426 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5520760986257389472 seems implausible relative to expectedPresent 10060111999824
+12-11 22:30:33.444 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5588308250454194080 seems implausible relative to expectedPresent 10060128666490
+12-11 22:30:33.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5658934340482299808 seems implausible relative to expectedPresent 10060145333156
+12-11 22:30:33.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5738909358838052768 seems implausible relative to expectedPresent 10060161999822
+12-11 22:30:33.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5801868545695741856 seems implausible relative to expectedPresent 10060178666488
+12-11 22:30:33.509 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5872382382458599328 seems implausible relative to expectedPresent 10060195333154
+12-11 22:30:33.526 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5944671775881492384 seems implausible relative to expectedPresent 10060211999820
+12-11 22:30:33.545 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6018035611208054688 seems implausible relative to expectedPresent 10060228666486
+12-11 22:30:33.560 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6085780727368316832 seems implausible relative to expectedPresent 10060245333152
+12-11 22:30:33.578 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6160090237184047008 seems implausible relative to expectedPresent 10060261999818
+12-11 22:30:33.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6232756466742523808 seems implausible relative to expectedPresent 10060278666484
+12-11 22:30:33.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6302558962431883168 seems implausible relative to expectedPresent 10060295333150
+12-11 22:30:33.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6372187804003530656 seems implausible relative to expectedPresent 10060311999816
+12-11 22:30:33.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6449580030890932128 seems implausible relative to expectedPresent 10060328666482
+12-11 22:30:33.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6521966920071444384 seems implausible relative to expectedPresent 10060345333148
+12-11 22:30:33.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6594440236878854048 seems implausible relative to expectedPresent 10060361999814
+12-11 22:30:33.694 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6666427956093843360 seems implausible relative to expectedPresent 10060378666480
+12-11 22:30:33.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6738610881572435872 seems implausible relative to expectedPresent 10060395333146
+12-11 22:30:33.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6808730251358959520 seems implausible relative to expectedPresent 10060411999812
+12-11 22:30:33.742 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6884580103950759840 seems implausible relative to expectedPresent 10060428666478
+12-11 22:30:33.759 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6960958606887155616 seems implausible relative to expectedPresent 10060445333144
+12-11 22:30:33.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7029731620390500256 seems implausible relative to expectedPresent 10060461999810
+12-11 22:30:33.794 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7101900608700217248 seems implausible relative to expectedPresent 10060478666476
+12-11 22:30:33.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7171616612338169760 seems implausible relative to expectedPresent 10060495333142
+12-11 22:30:33.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7240941752477349792 seems implausible relative to expectedPresent 10060511999808
+12-11 22:30:33.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7315838569006036896 seems implausible relative to expectedPresent 10060528666474
+12-11 22:30:33.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7384547647626213280 seems implausible relative to expectedPresent 10060545333140
+12-11 22:30:33.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7460809357516928928 seems implausible relative to expectedPresent 10060561999806
+12-11 22:30:33.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7524941942324787104 seems implausible relative to expectedPresent 10060578666472
+12-11 22:30:33.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7598637160148039584 seems implausible relative to expectedPresent 10060595333138
+12-11 22:30:33.926 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7667602068495202208 seems implausible relative to expectedPresent 10060611999804
+12-11 22:30:33.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7736746639619323808 seems implausible relative to expectedPresent 10060628666470
+12-11 22:30:33.962 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7807674674438272928 seems implausible relative to expectedPresent 10060645333136
+12-11 22:30:33.978 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7883357392672716704 seems implausible relative to expectedPresent 10060661999802
+12-11 22:30:33.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7957457883610019744 seems implausible relative to expectedPresent 10060678666468
+12-11 22:30:33.993 D/AF::Track(  421): interceptBuffer: took 626us to intercept 0 tracks
+12-11 22:30:34.009 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8028018406667384736 seems implausible relative to expectedPresent 10060695333134
+12-11 22:30:34.027 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8099676847919658912 seems implausible relative to expectedPresent 10060711999800
+12-11 22:30:34.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8170791477592782752 seems implausible relative to expectedPresent 10060728666466
+12-11 22:30:34.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8238394142572738464 seems implausible relative to expectedPresent 10060745333132
+12-11 22:30:34.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8310209852642490272 seems implausible relative to expectedPresent 10060761999798
+12-11 22:30:34.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8383015294975932320 seems implausible relative to expectedPresent 10060778666464
+12-11 22:30:34.111 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8455726557266507680 seems implausible relative to expectedPresent 10060795333130
+12-11 22:30:34.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8523588277493888928 seems implausible relative to expectedPresent 10060811999796
+12-11 22:30:34.142 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8598157461032335264 seems implausible relative to expectedPresent 10060811999796
+12-11 22:30:34.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8672401867733792672 seems implausible relative to expectedPresent 10060845333128
+12-11 22:30:34.176 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8741163426559358880 seems implausible relative to expectedPresent 10060861999794
+12-11 22:30:34.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8813643396271110048 seems implausible relative to expectedPresent 10060878666460
+12-11 22:30:34.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8889835201274116000 seems implausible relative to expectedPresent 10060895333126
+12-11 22:30:34.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8964051759407626144 seems implausible relative to expectedPresent 10060911999792
+12-11 22:30:34.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9029619640681428896 seems implausible relative to expectedPresent 10060928666458
+12-11 22:30:34.261 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9096654498099951520 seems implausible relative to expectedPresent 10060945333124
+12-11 22:30:34.266 W/GmsLocationProvider( 1590): Error removing location updates: 16
+12-11 22:30:34.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9171940357061277600 seems implausible relative to expectedPresent 10060961999790
+12-11 22:30:34.983 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 240
+12-11 22:30:35.003 W/Unity   ( 6217): lua-> [LoopDiag] Update 240
+12-11 22:30:36.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 27963255984289696 seems implausible relative to expectedPresent 10063128666370
+12-11 22:30:36.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 95361600780040096 seems implausible relative to expectedPresent 10063145333036
+12-11 22:30:36.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 169752324132370336 seems implausible relative to expectedPresent 10063161999702
+12-11 22:30:36.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 244891368226617248 seems implausible relative to expectedPresent 10063178666368
+12-11 22:30:36.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 316302406477739936 seems implausible relative to expectedPresent 10063195333034
+12-11 22:30:36.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 389880702406293408 seems implausible relative to expectedPresent 10063211999700
+12-11 22:30:36.545 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 464040897683978144 seems implausible relative to expectedPresent 10063228666366
+12-11 22:30:36.560 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 534232139453233056 seems implausible relative to expectedPresent 10063245333032
+12-11 22:30:36.578 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 613889858510059424 seems implausible relative to expectedPresent 10063261999698
+12-11 22:30:36.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 676813044951873440 seems implausible relative to expectedPresent 10063278666364
+12-11 22:30:36.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 756274565607651232 seems implausible relative to expectedPresent 10063295333030
+12-11 22:30:36.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 824298781627709344 seems implausible relative to expectedPresent 10063311999696
+12-11 22:30:36.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 899847844774868896 seems implausible relative to expectedPresent 10063328666362
+12-11 22:30:36.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 967149509856786336 seems implausible relative to expectedPresent 10063345333028
+12-11 22:30:36.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1039644056687540128 seems implausible relative to expectedPresent 10063361999694
+12-11 22:30:36.692 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1112747844629231520 seems implausible relative to expectedPresent 10063378666360
+12-11 22:30:36.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1186383860623275936 seems implausible relative to expectedPresent 10063395333026
+12-11 22:30:36.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1254861002419533728 seems implausible relative to expectedPresent 10063411999692
+12-11 22:30:36.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1327231553544452000 seems implausible relative to expectedPresent 10063428666358
+12-11 22:30:36.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1397194874284210080 seems implausible relative to expectedPresent 10063445333024
+12-11 22:30:36.778 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1466510509660764064 seems implausible relative to expectedPresent 10063461999690
+12-11 22:30:36.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1537847008754464672 seems implausible relative to expectedPresent 10063478666356
+12-11 22:30:36.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1613550957012252576 seems implausible relative to expectedPresent 10063495333022
+12-11 22:30:36.828 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1684296279627462560 seems implausible relative to expectedPresent 10063511999688
+12-11 22:30:36.844 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1753729506913613728 seems implausible relative to expectedPresent 10063528666354
+12-11 22:30:36.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1822947401719412640 seems implausible relative to expectedPresent 10063545333020
+12-11 22:30:36.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1890612107501959072 seems implausible relative to expectedPresent 10063561999686
+12-11 22:30:36.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1964146045008279456 seems implausible relative to expectedPresent 10063578666352
+12-11 22:30:36.911 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2031660280906577824 seems implausible relative to expectedPresent 10063595333018
+12-11 22:30:36.944 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2103188176627890080 seems implausible relative to expectedPresent 10063628666350
+12-11 22:30:36.957 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(2)
+12-11 22:30:36.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2252073686095165344 seems implausible relative to expectedPresent 10063645333016
+12-11 22:30:36.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2336776913688000416 seems implausible relative to expectedPresent 10063661999682
+12-11 22:30:36.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2388585240163841952 seems implausible relative to expectedPresent 10063678666348
+12-11 22:30:36.998 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 360
+12-11 22:30:37.011 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2458928442170996640 seems implausible relative to expectedPresent 10063695333014
+12-11 22:30:37.012 W/Unity   ( 6217): lua-> [LoopDiag] Update 360
+12-11 22:30:37.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2532886069611132832 seems implausible relative to expectedPresent 10063711999680
+12-11 22:30:37.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2604961556482815904 seems implausible relative to expectedPresent 10063728666346
+12-11 22:30:37.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2680365741793146784 seems implausible relative to expectedPresent 10063745333012
+12-11 22:30:37.076 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2750077029557008288 seems implausible relative to expectedPresent 10063761999678
+12-11 22:30:37.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2823678252020987808 seems implausible relative to expectedPresent 10063778666344
+12-11 22:30:37.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2895005701618595744 seems implausible relative to expectedPresent 10063795333010
+12-11 22:30:37.128 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2969238335814694816 seems implausible relative to expectedPresent 10063811999676
+12-11 22:30:37.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3044452172469434272 seems implausible relative to expectedPresent 10063828666342
+12-11 22:30:37.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3113610633517791136 seems implausible relative to expectedPresent 10063845333008
+12-11 22:30:37.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3189748321932867488 seems implausible relative to expectedPresent 10063861999674
+12-11 22:30:37.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3263855534493988768 seems implausible relative to expectedPresent 10063878666340
+12-11 22:30:37.211 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3331669305706477472 seems implausible relative to expectedPresent 10063895333006
+12-11 22:30:37.226 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3405616870038239136 seems implausible relative to expectedPresent 10063911999672
+12-11 22:30:37.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3478940238182938528 seems implausible relative to expectedPresent 10063928666338
+12-11 22:30:37.260 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3548250195612727200 seems implausible relative to expectedPresent 10063945333004
+12-11 22:30:37.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3617884092360882080 seems implausible relative to expectedPresent 10063961999670
+12-11 22:30:37.294 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3690401368158566304 seems implausible relative to expectedPresent 10063978666336
+12-11 22:30:37.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3757309979308390304 seems implausible relative to expectedPresent 10063995333002
+12-11 22:30:37.326 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3833054132755036064 seems implausible relative to expectedPresent 10064011999668
+12-11 22:30:37.345 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3897592063691388832 seems implausible relative to expectedPresent 10064028666334
+12-11 22:30:37.360 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3968105062935623584 seems implausible relative to expectedPresent 10064045333000
+12-11 22:30:37.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4040007234992011168 seems implausible relative to expectedPresent 10064061999666
+12-11 22:30:37.394 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4106674765332543392 seems implausible relative to expectedPresent 10064078666332
+12-11 22:30:37.409 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4180805020393207712 seems implausible relative to expectedPresent 10064095332998
+12-11 22:30:37.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4249940490481629088 seems implausible relative to expectedPresent 10064111999664
+12-11 22:30:37.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4317798332353542048 seems implausible relative to expectedPresent 10064128666330
+12-11 22:30:37.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4390781027987290016 seems implausible relative to expectedPresent 10064145332996
+12-11 22:30:37.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4463239385423607712 seems implausible relative to expectedPresent 10064161999662
+12-11 22:30:37.494 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4540773427836155808 seems implausible relative to expectedPresent 10064178666328
+12-11 22:30:37.509 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4609559309061519264 seems implausible relative to expectedPresent 10064195332994
+12-11 22:30:37.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4686523782976042912 seems implausible relative to expectedPresent 10064211999660
+12-11 22:30:37.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4752154710074783648 seems implausible relative to expectedPresent 10064228666326
+12-11 22:30:37.560 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4826062992635656096 seems implausible relative to expectedPresent 10064245332992
+12-11 22:30:37.576 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4895282188816545696 seems implausible relative to expectedPresent 10064261999658
+12-11 22:30:37.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4966819078199375776 seems implausible relative to expectedPresent 10064278666324
+12-11 22:30:37.612 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5037923481555367840 seems implausible relative to expectedPresent 10064295332990
+12-11 22:30:37.628 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5112226789438322592 seems implausible relative to expectedPresent 10064311999656
+12-11 22:30:37.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5180552632421644192 seems implausible relative to expectedPresent 10064328666322
+12-11 22:30:37.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5252621410554410912 seems implausible relative to expectedPresent 10064345332988
+12-11 22:30:37.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5322460911681992608 seems implausible relative to expectedPresent 10064361999654
+12-11 22:30:37.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5401578508536575904 seems implausible relative to expectedPresent 10064378666320
+12-11 22:30:37.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5471250609018828704 seems implausible relative to expectedPresent 10064395332986
+12-11 22:30:37.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5552002436634572704 seems implausible relative to expectedPresent 10064411999652
+12-11 22:30:37.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5624348068359239584 seems implausible relative to expectedPresent 10064428666318
+12-11 22:30:37.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5695701322120361888 seems implausible relative to expectedPresent 10064445332984
+12-11 22:30:37.776 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5769194397307828128 seems implausible relative to expectedPresent 10064461999650
+12-11 22:30:37.795 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5842733394285623200 seems implausible relative to expectedPresent 10064478666316
+12-11 22:30:37.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5910162426622703520 seems implausible relative to expectedPresent 10064495332982
+12-11 22:30:37.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5981152635388229536 seems implausible relative to expectedPresent 10064511999648
+12-11 22:30:37.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6055857222065649568 seems implausible relative to expectedPresent 10064528666314
+12-11 22:30:37.861 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6127004789842966432 seems implausible relative to expectedPresent 10064545332980
+12-11 22:30:37.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6197994358658365344 seems implausible relative to expectedPresent 10064561999646
+12-11 22:30:37.895 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6265175021626652576 seems implausible relative to expectedPresent 10064578666312
+12-11 22:30:37.909 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6333971008910063520 seems implausible relative to expectedPresent 10064595332978
+12-11 22:30:37.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6412162997362685856 seems implausible relative to expectedPresent 10064611999644
+12-11 22:30:37.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6476214072281200544 seems implausible relative to expectedPresent 10064628666310
+12-11 22:30:37.961 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6549556660404549536 seems implausible relative to expectedPresent 10064645332976
+12-11 22:30:37.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6618781491582531488 seems implausible relative to expectedPresent 10064661999642
+12-11 22:30:37.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6686618137790838688 seems implausible relative to expectedPresent 10064678666308
+12-11 22:30:38.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6750725850443085728 seems implausible relative to expectedPresent 10064695332974
+12-11 22:30:38.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6823785271372609440 seems implausible relative to expectedPresent 10064711999640
+12-11 22:30:38.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6894295135290718112 seems implausible relative to expectedPresent 10064728666306
+12-11 22:30:38.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6966709168664541088 seems implausible relative to expectedPresent 10064745332972
+12-11 22:30:38.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7038906559592986528 seems implausible relative to expectedPresent 10064761999638
+12-11 22:30:38.094 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7113695220255225760 seems implausible relative to expectedPresent 10064778666304
+12-11 22:30:38.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7182555284155725728 seems implausible relative to expectedPresent 10064795332970
+12-11 22:30:38.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7256552017273092000 seems implausible relative to expectedPresent 10064811999636
+12-11 22:30:38.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7329933358886352800 seems implausible relative to expectedPresent 10064828666302
+12-11 22:30:38.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7402674557098981280 seems implausible relative to expectedPresent 10064845332968
+12-11 22:30:38.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7472834840743966624 seems implausible relative to expectedPresent 10064861999634
+12-11 22:30:38.194 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7542766833992267680 seems implausible relative to expectedPresent 10064878666300
+12-11 22:30:38.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7616793210973910944 seems implausible relative to expectedPresent 10064895332966
+12-11 22:30:38.226 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7694169052561078176 seems implausible relative to expectedPresent 10064911999632
+12-11 22:30:38.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7764996301677459360 seems implausible relative to expectedPresent 10064928666298
+12-11 22:30:38.260 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7843583736358959008 seems implausible relative to expectedPresent 10064945332964
+12-11 22:30:38.276 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7914366133131868064 seems implausible relative to expectedPresent 10064961999630
+12-11 22:30:38.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7986402819268999072 seems implausible relative to expectedPresent 10064978666296
+12-11 22:30:38.311 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8055766107307702176 seems implausible relative to expectedPresent 10064995332962
+12-11 22:30:38.326 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8122773777583241120 seems implausible relative to expectedPresent 10065011999628
+12-11 22:30:38.344 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8196517124810012576 seems implausible relative to expectedPresent 10065028666294
+12-11 22:30:38.360 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8271671532002277280 seems implausible relative to expectedPresent 10065045332960
+12-11 22:30:38.377 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8341364501730621344 seems implausible relative to expectedPresent 10065061999626
+12-11 22:30:38.404 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8407095999783565216 seems implausible relative to expectedPresent 10065078666292
+12-11 22:30:38.428 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8484391177589946272 seems implausible relative to expectedPresent 10065111999624
+12-11 22:30:38.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8609172643397302176 seems implausible relative to expectedPresent 10065128666290
+12-11 22:30:38.459 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8704940101881624480 seems implausible relative to expectedPresent 10065145332956
+12-11 22:30:38.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8759703249892997024 seems implausible relative to expectedPresent 10065161999622
+12-11 22:30:38.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8833735562519443360 seems implausible relative to expectedPresent 10065178666288
+12-11 22:30:38.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8908753063334180768 seems implausible relative to expectedPresent 10065195332954
+12-11 22:30:38.526 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8985062773779396512 seems implausible relative to expectedPresent 10065211999620
+12-11 22:30:38.544 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9052345115803449248 seems implausible relative to expectedPresent 10065228666286
+12-11 22:30:38.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9123235840241498016 seems implausible relative to expectedPresent 10065245332952
+12-11 22:30:38.577 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9190847155285587872 seems implausible relative to expectedPresent 10065261999618
+12-11 22:30:39.017 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 480
+12-11 22:30:39.033 W/Unity   ( 6217): lua-> [LoopDiag] Update 480
+12-11 22:30:39.549 D/AF::Track(  421): interceptBuffer: took 592us to intercept 0 tracks
+12-11 22:30:40.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 64351249708152736 seems implausible relative to expectedPresent 10067428666198
+12-11 22:30:40.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 128234649103431584 seems implausible relative to expectedPresent 10067445332864
+12-11 22:30:40.778 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 202871173434111904 seems implausible relative to expectedPresent 10067461999530
+12-11 22:30:40.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 276333994871945120 seems implausible relative to expectedPresent 10067478666196
+12-11 22:30:40.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 344817750917838752 seems implausible relative to expectedPresent 10067495332862
+12-11 22:30:40.826 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 417526281609213856 seems implausible relative to expectedPresent 10067511999528
+12-11 22:30:40.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 487186523686762400 seems implausible relative to expectedPresent 10067528666194
+12-11 22:30:40.861 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 560099396037179296 seems implausible relative to expectedPresent 10067545332860
+12-11 22:30:40.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 633928599660197792 seems implausible relative to expectedPresent 10067561999526
+12-11 22:30:40.894 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 699671324757653408 seems implausible relative to expectedPresent 10067578666192
+12-11 22:30:40.909 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 771748933343180704 seems implausible relative to expectedPresent 10067595332858
+12-11 22:30:40.929 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 838284509403477920 seems implausible relative to expectedPresent 10067611999524
+12-11 22:30:40.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 909532849998460832 seems implausible relative to expectedPresent 10067628666190
+12-11 22:30:40.959 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 986303062542186400 seems implausible relative to expectedPresent 10067645332856
+12-11 22:30:40.978 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1050254292355970976 seems implausible relative to expectedPresent 10067661999522
+12-11 22:30:40.994 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1121238612721334176 seems implausible relative to expectedPresent 10067678666188
+12-11 22:30:41.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1191259120950638496 seems implausible relative to expectedPresent 10067695332854
+12-11 22:30:41.018 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 600
+12-11 22:30:41.027 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1259605261949400992 seems implausible relative to expectedPresent 10067711999520
+12-11 22:30:41.028 W/Unity   ( 6217): lua-> [LoopDiag] Update 600
+12-11 22:30:41.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1337594828593362848 seems implausible relative to expectedPresent 10067728666186
+12-11 22:30:41.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1410040996912494496 seems implausible relative to expectedPresent 10067745332852
+12-11 22:30:41.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1477339917510309792 seems implausible relative to expectedPresent 10067761999518
+12-11 22:30:41.094 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1550935474912425888 seems implausible relative to expectedPresent 10067778666184
+12-11 22:30:41.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1624090536173696928 seems implausible relative to expectedPresent 10067795332850
+12-11 22:30:41.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1693232517432539040 seems implausible relative to expectedPresent 10067811999516
+12-11 22:30:41.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1768910519792891808 seems implausible relative to expectedPresent 10067828666182
+12-11 22:30:41.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1843565667101767584 seems implausible relative to expectedPresent 10067845332848
+12-11 22:30:41.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1915229193595320224 seems implausible relative to expectedPresent 10067861999514
+12-11 22:30:41.194 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1993635247512942496 seems implausible relative to expectedPresent 10067878666180
+12-11 22:30:41.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2062315408118314912 seems implausible relative to expectedPresent 10067895332846
+12-11 22:30:41.228 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2136433302263101344 seems implausible relative to expectedPresent 10067911999512
+12-11 22:30:41.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2213595709745461152 seems implausible relative to expectedPresent 10067928666178
+12-11 22:30:41.259 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2282403830311483296 seems implausible relative to expectedPresent 10067945332844
+12-11 22:30:41.263 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:41.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2351652837860374432 seems implausible relative to expectedPresent 10067961999510
+12-11 22:30:41.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2427256687610361760 seems implausible relative to expectedPresent 10067978666176
+12-11 22:30:41.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2495390219138037664 seems implausible relative to expectedPresent 10067995332842
+12-11 22:30:41.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2568707539968784288 seems implausible relative to expectedPresent 10068011999508
+12-11 22:30:41.344 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2640963299502782368 seems implausible relative to expectedPresent 10068028666174
+12-11 22:30:41.359 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2714172580431198112 seems implausible relative to expectedPresent 10068045332840
+12-11 22:30:41.377 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2784485455674275744 seems implausible relative to expectedPresent 10068061999506
+12-11 22:30:41.393 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2851079323030714272 seems implausible relative to expectedPresent 10068078666172
+12-11 22:30:41.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2922552711322072992 seems implausible relative to expectedPresent 10068095332838
+12-11 22:30:41.426 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2991921312235321248 seems implausible relative to expectedPresent 10068111999504
+12-11 22:30:41.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3060617544608315296 seems implausible relative to expectedPresent 10068128666170
+12-11 22:30:41.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3134979882521786272 seems implausible relative to expectedPresent 10068145332836
+12-11 22:30:41.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3208613510514014112 seems implausible relative to expectedPresent 10068161999502
+12-11 22:30:41.494 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3272857425169151904 seems implausible relative to expectedPresent 10068178666168
+12-11 22:30:41.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3342732596000126880 seems implausible relative to expectedPresent 10068195332834
+12-11 22:30:41.528 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3415391008718124960 seems implausible relative to expectedPresent 10068211999500
+12-11 22:30:41.544 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3481558604865402784 seems implausible relative to expectedPresent 10068228666166
+12-11 22:30:41.560 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3553447402393630624 seems implausible relative to expectedPresent 10068245332832
+12-11 22:30:41.577 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3625026262196877216 seems implausible relative to expectedPresent 10068261999498
+12-11 22:30:41.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3695067738456520608 seems implausible relative to expectedPresent 10068278666164
+12-11 22:30:41.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3760837693646632864 seems implausible relative to expectedPresent 10068295332830
+12-11 22:30:41.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3833074615454070688 seems implausible relative to expectedPresent 10068311999496
+12-11 22:30:41.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3907779880736323488 seems implausible relative to expectedPresent 10068328666162
+12-11 22:30:41.661 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3985514579725973408 seems implausible relative to expectedPresent 10068345332828
+12-11 22:30:41.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4054746686578554784 seems implausible relative to expectedPresent 10068361999494
+12-11 22:30:41.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4132513018002339744 seems implausible relative to expectedPresent 10068378666160
+12-11 22:30:41.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4198940820448278432 seems implausible relative to expectedPresent 10068395332826
+12-11 22:30:41.728 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4278073458278332320 seems implausible relative to expectedPresent 10068411999492
+12-11 22:30:41.744 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4347715588478793632 seems implausible relative to expectedPresent 10068428666158
+12-11 22:30:41.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4419493932333070240 seems implausible relative to expectedPresent 10068445332824
+12-11 22:30:41.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4498296265703225248 seems implausible relative to expectedPresent 10068461999490
+12-11 22:30:41.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4568943830567810976 seems implausible relative to expectedPresent 10068478666156
+12-11 22:30:41.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4642810460535846816 seems implausible relative to expectedPresent 10068495332822
+12-11 22:30:41.826 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4713585560159319968 seems implausible relative to expectedPresent 10068511999488
+12-11 22:30:41.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4785554905504216992 seems implausible relative to expectedPresent 10068528666154
+12-11 22:30:41.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4863299809336162208 seems implausible relative to expectedPresent 10068545332820
+12-11 22:30:41.878 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4932291913416243104 seems implausible relative to expectedPresent 10068561999486
+12-11 22:30:41.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5005941673305634720 seems implausible relative to expectedPresent 10068578666152
+12-11 22:30:41.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5074458328801015712 seems implausible relative to expectedPresent 10068595332818
+12-11 22:30:41.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5149354750192711584 seems implausible relative to expectedPresent 10068611999484
+12-11 22:30:41.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5216339597012039584 seems implausible relative to expectedPresent 10068628666150
+12-11 22:30:41.959 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5287443897288816544 seems implausible relative to expectedPresent 10068645332816
+12-11 22:30:41.979 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5358031719158314912 seems implausible relative to expectedPresent 10068661999482
+12-11 22:30:41.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5429206143366133664 seems implausible relative to expectedPresent 10068678666148
+12-11 22:30:42.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5502142285849360288 seems implausible relative to expectedPresent 10068695332814
+12-11 22:30:42.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5565591300842256288 seems implausible relative to expectedPresent 10068711999480
+12-11 22:30:42.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5635380568032343968 seems implausible relative to expectedPresent 10068728666146
+12-11 22:30:42.059 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5703615160140494752 seems implausible relative to expectedPresent 10068745332812
+12-11 22:30:42.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5777038158641559456 seems implausible relative to expectedPresent 10068761999478
+12-11 22:30:42.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5849098084846729120 seems implausible relative to expectedPresent 10068778666144
+12-11 22:30:42.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5913906422629070752 seems implausible relative to expectedPresent 10068795332810
+12-11 22:30:42.128 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5982737027348887456 seems implausible relative to expectedPresent 10068811999476
+12-11 22:30:42.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6056813526598875040 seems implausible relative to expectedPresent 10068828666142
+12-11 22:30:42.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6133628428277315488 seems implausible relative to expectedPresent 10068845332808
+12-11 22:30:42.178 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6202814810908063648 seems implausible relative to expectedPresent 10068861999474
+12-11 22:30:42.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6272881137848481696 seems implausible relative to expectedPresent 10068878666140
+12-11 22:30:42.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6344527080745924512 seems implausible relative to expectedPresent 10068895332806
+12-11 22:30:42.226 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6425593029384796064 seems implausible relative to expectedPresent 10068911999472
+12-11 22:30:42.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6496673917794842528 seems implausible relative to expectedPresent 10068928666138
+12-11 22:30:42.261 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6567335866504902560 seems implausible relative to expectedPresent 10068945332804
+12-11 22:30:42.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6644235426283714464 seems implausible relative to expectedPresent 10068961999470
+12-11 22:30:42.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6720339321896105888 seems implausible relative to expectedPresent 10068978666136
+12-11 22:30:42.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6791285717700245408 seems implausible relative to expectedPresent 10068995332802
+12-11 22:30:42.326 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6864006626487367584 seems implausible relative to expectedPresent 10069011999468
+12-11 22:30:42.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6937601771572623264 seems implausible relative to expectedPresent 10069028666134
+12-11 22:30:42.359 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7011743919397730208 seems implausible relative to expectedPresent 10069045332800
+12-11 22:30:42.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7081444843405506464 seems implausible relative to expectedPresent 10069061999466
+12-11 22:30:42.394 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7150738252326303648 seems implausible relative to expectedPresent 10069078666132
+12-11 22:30:42.409 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7222675703244060576 seems implausible relative to expectedPresent 10069095332798
+12-11 22:30:42.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7297283902265423776 seems implausible relative to expectedPresent 10069111999464
+12-11 22:30:42.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7364712225932900256 seems implausible relative to expectedPresent 10069128666130
+12-11 22:30:42.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7435976402072303520 seems implausible relative to expectedPresent 10069145332796
+12-11 22:30:42.476 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7502966325542975392 seems implausible relative to expectedPresent 10069161999462
+12-11 22:30:42.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7578588613587564448 seems implausible relative to expectedPresent 10069178666128
+12-11 22:30:42.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7645650954501814176 seems implausible relative to expectedPresent 10069195332794
+12-11 22:30:42.526 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7712465505867855776 seems implausible relative to expectedPresent 10069211999460
+12-11 22:30:42.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7781990546669893536 seems implausible relative to expectedPresent 10069228666126
+12-11 22:30:42.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7859656302844508064 seems implausible relative to expectedPresent 10069245332792
+12-11 22:30:42.577 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7922226735032367008 seems implausible relative to expectedPresent 10069261999458
+12-11 22:30:42.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7996665007967631264 seems implausible relative to expectedPresent 10069278666124
+12-11 22:30:42.611 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8062097155389978528 seems implausible relative to expectedPresent 10069295332790
+12-11 22:30:42.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8135112144882825120 seems implausible relative to expectedPresent 10069311999456
+12-11 22:30:42.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8206174620768073632 seems implausible relative to expectedPresent 10069328666122
+12-11 22:30:42.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8276325000218474400 seems implausible relative to expectedPresent 10069345332788
+12-11 22:30:42.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8348916501640968096 seems implausible relative to expectedPresent 10069361999454
+12-11 22:30:42.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8422941126275954592 seems implausible relative to expectedPresent 10069378666120
+12-11 22:30:42.711 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8494750149081626528 seems implausible relative to expectedPresent 10069395332786
+12-11 22:30:42.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8566454765527300000 seems implausible relative to expectedPresent 10069411999452
+12-11 22:30:42.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8645524709719734176 seems implausible relative to expectedPresent 10069428666118
+12-11 22:30:42.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8717493866086070176 seems implausible relative to expectedPresent 10069445332784
+12-11 22:30:42.776 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8788960232105899936 seems implausible relative to expectedPresent 10069461999450
+12-11 22:30:42.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8858986615850465184 seems implausible relative to expectedPresent 10069478666116
+12-11 22:30:42.809 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8928447704589465504 seems implausible relative to expectedPresent 10069495332782
+12-11 22:30:42.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9002359521908422560 seems implausible relative to expectedPresent 10069511999448
+12-11 22:30:42.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9080080343858739104 seems implausible relative to expectedPresent 10069528666114
+12-11 22:30:42.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9154077008256628640 seems implausible relative to expectedPresent 10069545332780
+12-11 22:30:42.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9220195766330783648 seems implausible relative to expectedPresent 10069561999446
+12-11 22:30:43.021 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 720
+12-11 22:30:43.027 W/Unity   ( 6217): lua-> [LoopDiag] Update 720
+12-11 22:30:45.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1701785827080096 seems implausible relative to expectedPresent 10071711999360
+12-11 22:30:45.045 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 94836081466603424 seems implausible relative to expectedPresent 10071728666026
+12-11 22:30:45.055 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 840
+12-11 22:30:45.061 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 144594278318143392 seems implausible relative to expectedPresent 10071745332692
+12-11 22:30:45.070 W/Unity   ( 6217): lua-> [LoopDiag] Update 840
+12-11 22:30:45.076 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 219047218566723488 seems implausible relative to expectedPresent 10071761999358
+12-11 22:30:45.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 289104667809740704 seems implausible relative to expectedPresent 10071778666024
+12-11 22:30:45.111 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 363707377862899616 seems implausible relative to expectedPresent 10071795332690
+12-11 22:30:45.125 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 440403459271096224 seems implausible relative to expectedPresent 10071795332690
+12-11 22:30:45.143 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 507037377197569952 seems implausible relative to expectedPresent 10071828666022
+12-11 22:30:45.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 581982812756047776 seems implausible relative to expectedPresent 10071845332688
+12-11 22:30:45.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 721637179078801312 seems implausible relative to expectedPresent 10071878666020
+12-11 22:30:45.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 790049273595361184 seems implausible relative to expectedPresent 10071895332686
+12-11 22:30:45.228 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 861963802272659360 seems implausible relative to expectedPresent 10071911999352
+12-11 22:30:45.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 933499510539483040 seems implausible relative to expectedPresent 10071928666018
+12-11 22:30:45.261 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1001627415660001184 seems implausible relative to expectedPresent 10071945332684
+12-11 22:30:45.276 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1071087563801163680 seems implausible relative to expectedPresent 10071961999350
+12-11 22:30:45.294 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1145611091837253536 seems implausible relative to expectedPresent 10071978666016
+12-11 22:30:45.311 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1213089791176144800 seems implausible relative to expectedPresent 10071995332682
+12-11 22:30:45.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1282146710607689632 seems implausible relative to expectedPresent 10072011999348
+12-11 22:30:45.344 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1356034377325541280 seems implausible relative to expectedPresent 10072028666014
+12-11 22:30:45.361 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1427696555199362976 seems implausible relative to expectedPresent 10072045332680
+12-11 22:30:45.377 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1498902736395368352 seems implausible relative to expectedPresent 10072061999346
+12-11 22:30:45.393 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1566700788027553696 seems implausible relative to expectedPresent 10072078666012
+12-11 22:30:45.411 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1645478700213663648 seems implausible relative to expectedPresent 10072095332678
+12-11 22:30:45.426 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1711179884387432352 seems implausible relative to expectedPresent 10072111999344
+12-11 22:30:45.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1792327961390938016 seems implausible relative to expectedPresent 10072128666010
+12-11 22:30:45.461 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1863386339877386144 seems implausible relative to expectedPresent 10072145332676
+12-11 22:30:45.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1937371678446516128 seems implausible relative to expectedPresent 10072161999342
+12-11 22:30:45.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2019531924622866336 seems implausible relative to expectedPresent 10072178666008
+12-11 22:30:45.509 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2089901351700330400 seems implausible relative to expectedPresent 10072195332674
+12-11 22:30:45.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2159327208822601632 seems implausible relative to expectedPresent 10072211999340
+12-11 22:30:45.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2230513341111269280 seems implausible relative to expectedPresent 10072228666006
+12-11 22:30:45.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2304085576840968096 seems implausible relative to expectedPresent 10072245332672
+12-11 22:30:45.576 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2372353811427948448 seems implausible relative to expectedPresent 10072261999338
+12-11 22:30:45.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2444013833228187552 seems implausible relative to expectedPresent 10072278666004
+12-11 22:30:45.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2512647148625262496 seems implausible relative to expectedPresent 10072295332670
+12-11 22:30:45.628 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2587722799002220448 seems implausible relative to expectedPresent 10072311999336
+12-11 22:30:45.642 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2660792343169660832 seems implausible relative to expectedPresent 10072328666002
+12-11 22:30:45.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2728544692054849440 seems implausible relative to expectedPresent 10072345332668
+12-11 22:30:45.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2796395378511247264 seems implausible relative to expectedPresent 10072361999334
+12-11 22:30:45.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2866387432582215584 seems implausible relative to expectedPresent 10072378666000
+12-11 22:30:45.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2945128597028140960 seems implausible relative to expectedPresent 10072395332666
+12-11 22:30:45.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3008666045397661600 seems implausible relative to expectedPresent 10072411999332
+12-11 22:30:45.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3080762792357459872 seems implausible relative to expectedPresent 10072428665998
+12-11 22:30:45.761 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3148117006364243872 seems implausible relative to expectedPresent 10072445332664
+12-11 22:30:45.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3222780374240524192 seems implausible relative to expectedPresent 10072461999330
+12-11 22:30:45.794 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3291397441776318368 seems implausible relative to expectedPresent 10072478665996
+12-11 22:30:45.809 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3358529863671936928 seems implausible relative to expectedPresent 10072495332662
+12-11 22:30:45.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3427802137058670496 seems implausible relative to expectedPresent 10072511999328
+12-11 22:30:45.848 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3504537255424620448 seems implausible relative to expectedPresent 10072528665994
+12-11 22:30:45.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3582907820027475872 seems implausible relative to expectedPresent 10072545332660
+12-11 22:30:45.877 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3648734271217399712 seems implausible relative to expectedPresent 10072561999326
+12-11 22:30:45.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3721033654734223264 seems implausible relative to expectedPresent 10072578665992
+12-11 22:30:45.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3788515880241264544 seems implausible relative to expectedPresent 10072595332658
+12-11 22:30:45.926 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3860342439398406048 seems implausible relative to expectedPresent 10072611999324
+12-11 22:30:45.944 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3932697086259427232 seems implausible relative to expectedPresent 10072628665990
+12-11 22:30:45.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3999621451349292960 seems implausible relative to expectedPresent 10072645332656
+12-11 22:30:45.976 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4071141826582869920 seems implausible relative to expectedPresent 10072661999322
+12-11 22:30:45.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4151031173225969568 seems implausible relative to expectedPresent 10072678665988
+12-11 22:30:46.011 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4223961221150603168 seems implausible relative to expectedPresent 10072695332654
+12-11 22:30:46.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4296929021837768608 seems implausible relative to expectedPresent 10072711999320
+12-11 22:30:46.044 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4370446458079737760 seems implausible relative to expectedPresent 10072728665986
+12-11 22:30:46.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4447947467898812320 seems implausible relative to expectedPresent 10072745332652
+12-11 22:30:46.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4516654695388084128 seems implausible relative to expectedPresent 10072761999318
+12-11 22:30:46.093 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4588133508223137696 seems implausible relative to expectedPresent 10072778665984
+12-11 22:30:46.109 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4660845702521616288 seems implausible relative to expectedPresent 10072795332650
+12-11 22:30:46.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4733062833119754144 seems implausible relative to expectedPresent 10072811999316
+12-11 22:30:46.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4803786036653389728 seems implausible relative to expectedPresent 10072828665982
+12-11 22:30:46.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4872384751793928096 seems implausible relative to expectedPresent 10072845332648
+12-11 22:30:46.176 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4949492931019208608 seems implausible relative to expectedPresent 10072861999314
+12-11 22:30:46.194 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5011470756504467360 seems implausible relative to expectedPresent 10072878665980
+12-11 22:30:46.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5089741166764947360 seems implausible relative to expectedPresent 10072895332646
+12-11 22:30:46.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5158526785997305760 seems implausible relative to expectedPresent 10072911999312
+12-11 22:30:46.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5232700957098571680 seems implausible relative to expectedPresent 10072928665978
+12-11 22:30:46.260 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5297597036767803296 seems implausible relative to expectedPresent 10072945332644
+12-11 22:30:46.276 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5372621598508775328 seems implausible relative to expectedPresent 10072961999310
+12-11 22:30:46.294 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5439605534795036576 seems implausible relative to expectedPresent 10072978665976
+12-11 22:30:46.309 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5512835203933206432 seems implausible relative to expectedPresent 10072995332642
+12-11 22:30:46.326 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5583940311663835040 seems implausible relative to expectedPresent 10073011999308
+12-11 22:30:46.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5651993806475949984 seems implausible relative to expectedPresent 10073028665974
+12-11 22:30:46.359 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5723607794816710560 seems implausible relative to expectedPresent 10073045332640
+12-11 22:30:46.378 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5797063095766808480 seems implausible relative to expectedPresent 10073061999306
+12-11 22:30:46.393 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5868789805524252576 seems implausible relative to expectedPresent 10073078665972
+12-11 22:30:46.409 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5937161566002935712 seems implausible relative to expectedPresent 10073095332638
+12-11 22:30:46.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6005430981705922464 seems implausible relative to expectedPresent 10073111999304
+12-11 22:30:46.443 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6076791648580597664 seems implausible relative to expectedPresent 10073128665970
+12-11 22:30:46.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6150361260085278624 seems implausible relative to expectedPresent 10073145332636
+12-11 22:30:46.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6223041590021388192 seems implausible relative to expectedPresent 10073161999302
+12-11 22:30:46.494 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6293399536651270048 seems implausible relative to expectedPresent 10073178665968
+12-11 22:30:46.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6364916364241860512 seems implausible relative to expectedPresent 10073195332634
+12-11 22:30:46.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6439320517956925344 seems implausible relative to expectedPresent 10073211999300
+12-11 22:30:46.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6513616039064172448 seems implausible relative to expectedPresent 10073228665966
+12-11 22:30:46.560 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6581490777337427872 seems implausible relative to expectedPresent 10073245332632
+12-11 22:30:46.577 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6655835694863546272 seems implausible relative to expectedPresent 10073261999298
+12-11 22:30:46.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6732697914196686752 seems implausible relative to expectedPresent 10073278665964
+12-11 22:30:46.611 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6798997709437335456 seems implausible relative to expectedPresent 10073295332630
+12-11 22:30:46.626 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6876633624179177376 seems implausible relative to expectedPresent 10073311999296
+12-11 22:30:46.644 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6954237051788392352 seems implausible relative to expectedPresent 10073328665962
+12-11 22:30:46.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7021168121322207136 seems implausible relative to expectedPresent 10073345332628
+12-11 22:30:46.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7090399145843029920 seems implausible relative to expectedPresent 10073361999294
+12-11 22:30:46.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7163616325216303008 seems implausible relative to expectedPresent 10073378665960
+12-11 22:30:46.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7239875453831673760 seems implausible relative to expectedPresent 10073395332626
+12-11 22:30:46.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7306593432858064800 seems implausible relative to expectedPresent 10073411999292
+12-11 22:30:46.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7375865895223359392 seems implausible relative to expectedPresent 10073428665958
+12-11 22:30:46.761 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7449650431186499488 seems implausible relative to expectedPresent 10073445332624
+12-11 22:30:46.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7523298129491589024 seems implausible relative to expectedPresent 10073461999290
+12-11 22:30:46.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7587739273339926432 seems implausible relative to expectedPresent 10073478665956
+12-11 22:30:46.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7661257422546466720 seems implausible relative to expectedPresent 10073495332622
+12-11 22:30:46.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7737033199837312928 seems implausible relative to expectedPresent 10073511999288
+12-11 22:30:46.844 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7806480922638088096 seems implausible relative to expectedPresent 10073528665954
+12-11 22:30:46.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7874529211949840288 seems implausible relative to expectedPresent 10073545332620
+12-11 22:30:46.879 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7944977331418101664 seems implausible relative to expectedPresent 10073561999286
+12-11 22:30:46.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8015752572775495584 seems implausible relative to expectedPresent 10073578665952
+12-11 22:30:46.911 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8092198249000400800 seems implausible relative to expectedPresent 10073595332618
+12-11 22:30:46.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8163160630672816032 seems implausible relative to expectedPresent 10073611999284
+12-11 22:30:46.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8239700955092023200 seems implausible relative to expectedPresent 10073645332616
+12-11 22:30:46.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8379260192184137632 seems implausible relative to expectedPresent 10073661999282
+12-11 22:30:46.995 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8445041022231443360 seems implausible relative to expectedPresent 10073678665948
+12-11 22:30:47.012 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8591693689870677920 seems implausible relative to expectedPresent 10073695332614
+12-11 22:30:47.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8657333537616492448 seems implausible relative to expectedPresent 10073728665946
+12-11 22:30:47.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8732002033683724192 seems implausible relative to expectedPresent 10073745332612
+12-11 22:30:47.078 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8804029455576397728 seems implausible relative to expectedPresent 10073761999278
+12-11 22:30:47.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8950100833751857056 seems implausible relative to expectedPresent 10073795332610
+12-11 22:30:47.121 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 960
+12-11 22:30:47.128 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9020089623647680416 seems implausible relative to expectedPresent 10073811999276
+12-11 22:30:47.141 W/Unity   ( 6217): lua-> [LoopDiag] Update 960
+12-11 22:30:47.143 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9095092328300083104 seems implausible relative to expectedPresent 10073828665942
+12-11 22:30:47.161 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9172901854209963936 seems implausible relative to expectedPresent 10073845332608
+12-11 22:30:47.619 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(12)
+12-11 22:30:47.696 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(35)
+12-11 22:30:49.200 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:30:49.296 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 1080
+12-11 22:30:49.313 W/Unity   ( 6217): lua-> [LoopDiag] Update 1080
+12-11 22:30:49.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 15047782519076768 seems implausible relative to expectedPresent 10076011999188
+12-11 22:30:49.344 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 86962998391142304 seems implausible relative to expectedPresent 10076028665854
+12-11 22:30:49.359 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 163633460319418272 seems implausible relative to expectedPresent 10076045332520
+12-11 22:30:49.376 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 239898619068872608 seems implausible relative to expectedPresent 10076061999186
+12-11 22:30:49.395 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 317004676580308896 seems implausible relative to expectedPresent 10076078665852
+12-11 22:30:49.409 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 383886345400285088 seems implausible relative to expectedPresent 10076095332518
+12-11 22:30:49.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 463737612863338400 seems implausible relative to expectedPresent 10076111999184
+12-11 22:30:49.444 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 533016457550034848 seems implausible relative to expectedPresent 10076128665850
+12-11 22:30:49.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 602162037991471008 seems implausible relative to expectedPresent 10076145332516
+12-11 22:30:49.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 680121741727823776 seems implausible relative to expectedPresent 10076161999182
+12-11 22:30:49.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 746234972179068832 seems implausible relative to expectedPresent 10076178665848
+12-11 22:30:49.510 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 818574801402918816 seems implausible relative to expectedPresent 10076195332514
+12-11 22:30:49.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 888696683745310624 seems implausible relative to expectedPresent 10076211999180
+12-11 22:30:49.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 967113419246598048 seems implausible relative to expectedPresent 10076228665846
+12-11 22:30:49.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1033281234437207968 seems implausible relative to expectedPresent 10076245332512
+12-11 22:30:49.576 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1102713057269053344 seems implausible relative to expectedPresent 10076261999178
+12-11 22:30:49.594 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1177486741380331424 seems implausible relative to expectedPresent 10076278665844
+12-11 22:30:49.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1245574016110229408 seems implausible relative to expectedPresent 10076295332510
+12-11 22:30:49.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1321538084767332256 seems implausible relative to expectedPresent 10076311999176
+12-11 22:30:49.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1384592113092851616 seems implausible relative to expectedPresent 10076328665842
+12-11 22:30:49.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1453222718365562784 seems implausible relative to expectedPresent 10076345332508
+12-11 22:30:49.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1523212161096415136 seems implausible relative to expectedPresent 10076361999174
+12-11 22:30:49.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1596693850325579680 seems implausible relative to expectedPresent 10076378665840
+12-11 22:30:49.711 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1663601589597042592 seems implausible relative to expectedPresent 10076395332506
+12-11 22:30:49.726 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1730709238121297824 seems implausible relative to expectedPresent 10076411999172
+12-11 22:30:49.744 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1801735773720213408 seems implausible relative to expectedPresent 10076428665838
+12-11 22:30:49.761 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1872762176175142816 seems implausible relative to expectedPresent 10076445332504
+12-11 22:30:49.776 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1945413429182658464 seems implausible relative to expectedPresent 10076461999170
+12-11 22:30:49.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2021248081885198240 seems implausible relative to expectedPresent 10076478665836
+12-11 22:30:49.821 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2091813385241163680 seems implausible relative to expectedPresent 10076495332502
+12-11 22:30:49.827 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2170111205982926752 seems implausible relative to expectedPresent 10076511999168
+12-11 22:30:49.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2240884643454056352 seems implausible relative to expectedPresent 10076528665834
+12-11 22:30:49.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2318924714618451872 seems implausible relative to expectedPresent 10076545332500
+12-11 22:30:49.876 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2382429740279855008 seems implausible relative to expectedPresent 10076561999166
+12-11 22:30:49.894 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2450679059830863776 seems implausible relative to expectedPresent 10076578665832
+12-11 22:30:49.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2529600226356164512 seems implausible relative to expectedPresent 10076595332498
+12-11 22:30:49.926 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2597800153783269280 seems implausible relative to expectedPresent 10076611999164
+12-11 22:30:49.944 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2670319675848849312 seems implausible relative to expectedPresent 10076628665830
+12-11 22:30:49.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2748933266881181600 seems implausible relative to expectedPresent 10076645332496
+12-11 22:30:49.976 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2818904567670175648 seems implausible relative to expectedPresent 10076661999162
+12-11 22:30:49.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2895050257609324448 seems implausible relative to expectedPresent 10076678665828
+12-11 22:30:50.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 2963699210982324128 seems implausible relative to expectedPresent 10076695332494
+12-11 22:30:50.027 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3035323906676553632 seems implausible relative to expectedPresent 10076711999160
+12-11 22:30:50.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3105519043981146016 seems implausible relative to expectedPresent 10076728665826
+12-11 22:30:50.059 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3184871584136755104 seems implausible relative to expectedPresent 10076745332492
+12-11 22:30:50.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3252153891801069472 seems implausible relative to expectedPresent 10076761999158
+12-11 22:30:50.094 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3322092391924823968 seems implausible relative to expectedPresent 10076778665824
+12-11 22:30:50.109 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3388525747763476384 seems implausible relative to expectedPresent 10076795332490
+12-11 22:30:50.126 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3461293991385167776 seems implausible relative to expectedPresent 10076811999156
+12-11 22:30:50.143 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3536453088681719712 seems implausible relative to expectedPresent 10076828665822
+12-11 22:30:50.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3604914150120421280 seems implausible relative to expectedPresent 10076845332488
+12-11 22:30:50.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3680580852421818272 seems implausible relative to expectedPresent 10076861999154
+12-11 22:30:50.193 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3748704191992100768 seems implausible relative to expectedPresent 10076878665820
+12-11 22:30:50.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3819780579276421024 seems implausible relative to expectedPresent 10076895332486
+12-11 22:30:50.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3891546772668217248 seems implausible relative to expectedPresent 10076911999152
+12-11 22:30:50.243 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 3960665573988562848 seems implausible relative to expectedPresent 10076928665818
+12-11 22:30:50.260 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4033014298089682848 seems implausible relative to expectedPresent 10076945332484
+12-11 22:30:50.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4099816673223440288 seems implausible relative to expectedPresent 10076961999150
+12-11 22:30:50.293 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4174764591273015200 seems implausible relative to expectedPresent 10076978665816
+12-11 22:30:50.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4239393532566370208 seems implausible relative to expectedPresent 10076995332482
+12-11 22:30:50.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4319513476003592096 seems implausible relative to expectedPresent 10077011999148
+12-11 22:30:50.343 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4389737402473969568 seems implausible relative to expectedPresent 10077028665814
+12-11 22:30:50.359 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4455813180810393504 seems implausible relative to expectedPresent 10077045332480
+12-11 22:30:50.378 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4534421875580008352 seems implausible relative to expectedPresent 10077061999146
+12-11 22:30:50.394 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4605726793779181472 seems implausible relative to expectedPresent 10077078665812
+12-11 22:30:50.409 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4672590913362786208 seems implausible relative to expectedPresent 10077095332478
+12-11 22:30:50.427 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4747008407246272416 seems implausible relative to expectedPresent 10077111999144
+12-11 22:30:50.444 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4817494739038566304 seems implausible relative to expectedPresent 10077128665810
+12-11 22:30:50.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4894230699218106272 seems implausible relative to expectedPresent 10077145332476
+12-11 22:30:50.477 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 4970366149955221408 seems implausible relative to expectedPresent 10077161999142
+12-11 22:30:50.493 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5039616282785544096 seems implausible relative to expectedPresent 10077178665808
+12-11 22:30:50.509 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5111586800656512928 seems implausible relative to expectedPresent 10077195332474
+12-11 22:30:50.527 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5181987817218439072 seems implausible relative to expectedPresent 10077211999140
+12-11 22:30:50.543 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5261167562249795488 seems implausible relative to expectedPresent 10077228665806
+12-11 22:30:50.561 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5327478322541950880 seems implausible relative to expectedPresent 10077245332472
+12-11 22:30:50.576 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5398662431901022112 seems implausible relative to expectedPresent 10077261999138
+12-11 22:30:50.593 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5473603482297890720 seems implausible relative to expectedPresent 10077278665804
+12-11 22:30:50.610 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5546341583839098784 seems implausible relative to expectedPresent 10077295332470
+12-11 22:30:50.628 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5613374542882076576 seems implausible relative to expectedPresent 10077311999136
+12-11 22:30:50.643 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5684971394303326112 seems implausible relative to expectedPresent 10077328665802
+12-11 22:30:50.661 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5759152664985532320 seems implausible relative to expectedPresent 10077345332468
+12-11 22:30:50.677 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5827441867602851744 seems implausible relative to expectedPresent 10077361999134
+12-11 22:30:50.693 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5903386918144767904 seems implausible relative to expectedPresent 10077378665800
+12-11 22:30:50.710 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 5969187998962874272 seems implausible relative to expectedPresent 10077395332466
+12-11 22:30:50.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6039194015972521888 seems implausible relative to expectedPresent 10077411999132
+12-11 22:30:50.743 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6110448627219756960 seems implausible relative to expectedPresent 10077428665798
+12-11 22:30:50.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6181993359212869536 seems implausible relative to expectedPresent 10077445332464
+12-11 22:30:50.777 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6254699871269615520 seems implausible relative to expectedPresent 10077461999130
+12-11 22:30:50.793 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6322262472794634144 seems implausible relative to expectedPresent 10077478665796
+12-11 22:30:50.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6399625292040959904 seems implausible relative to expectedPresent 10077495332462
+12-11 22:30:50.828 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6462508200279472032 seems implausible relative to expectedPresent 10077511999128
+12-11 22:30:50.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6537520293730383776 seems implausible relative to expectedPresent 10077528665794
+12-11 22:30:50.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6611375911402272672 seems implausible relative to expectedPresent 10077545332460
+12-11 22:30:50.876 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6674599638180624288 seems implausible relative to expectedPresent 10077561999126
+12-11 22:30:50.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6745649121789802400 seems implausible relative to expectedPresent 10077578665792
+12-11 22:30:50.910 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6819476680440346528 seems implausible relative to expectedPresent 10077595332458
+12-11 22:30:50.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6886394650323908512 seems implausible relative to expectedPresent 10077611999124
+12-11 22:30:50.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 6959671186145212320 seems implausible relative to expectedPresent 10077628665790
+12-11 22:30:50.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7030981640557229984 seems implausible relative to expectedPresent 10077645332456
+12-11 22:30:50.977 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7107107990258644896 seems implausible relative to expectedPresent 10077661999122
+12-11 22:30:50.994 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7176772518713554848 seems implausible relative to expectedPresent 10077678665788
+12-11 22:30:51.010 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7251271689990109088 seems implausible relative to expectedPresent 10077695332454
+12-11 22:30:51.028 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7322123841326872480 seems implausible relative to expectedPresent 10077711999120
+12-11 22:30:51.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7393860627077592992 seems implausible relative to expectedPresent 10077728665786
+12-11 22:30:51.063 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7468438684018472864 seems implausible relative to expectedPresent 10077745332452
+12-11 22:30:51.076 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7540641405001332640 seems implausible relative to expectedPresent 10077761999118
+12-11 22:30:51.110 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7686188505108903840 seems implausible relative to expectedPresent 10077795332450
+12-11 22:30:51.127 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7774166357502130080 seems implausible relative to expectedPresent 10077811999116
+12-11 22:30:51.144 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7831465911335057312 seems implausible relative to expectedPresent 10077828665782
+12-11 22:30:51.160 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7907515664589715360 seems implausible relative to expectedPresent 10077845332448
+12-11 22:30:51.177 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 7982045849825114016 seems implausible relative to expectedPresent 10077861999114
+12-11 22:30:51.194 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8050115704167659424 seems implausible relative to expectedPresent 10077878665780
+12-11 22:30:51.210 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8126159384338560928 seems implausible relative to expectedPresent 10077895332446
+12-11 22:30:51.227 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8196921543225571232 seems implausible relative to expectedPresent 10077911999112
+12-11 22:30:51.244 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8270661059341514656 seems implausible relative to expectedPresent 10077928665778
+12-11 22:30:51.260 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8339989197367867296 seems implausible relative to expectedPresent 10077945332444
+12-11 22:30:51.277 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8413172656952899488 seems implausible relative to expectedPresent 10077961999110
+12-11 22:30:51.294 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8486476160873854880 seems implausible relative to expectedPresent 10077978665776
+12-11 22:30:51.310 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8554425472664270752 seems implausible relative to expectedPresent 10077995332442
+12-11 22:30:51.317 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 1200
+12-11 22:30:51.327 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8624836758493001632 seems implausible relative to expectedPresent 10078011999108
+12-11 22:30:51.331 W/Unity   ( 6217): lua-> [LoopDiag] Update 1200
+12-11 22:30:51.344 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8700187166517819296 seems implausible relative to expectedPresent 10078028665774
+12-11 22:30:51.360 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8763485307899541408 seems implausible relative to expectedPresent 10078045332440
+12-11 22:30:51.377 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8838228467678246816 seems implausible relative to expectedPresent 10078061999106
+12-11 22:30:51.394 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8903108320961034144 seems implausible relative to expectedPresent 10078078665772
+12-11 22:30:51.410 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 8975952748712621984 seems implausible relative to expectedPresent 10078095332438
+12-11 22:30:51.428 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9042126134475814816 seems implausible relative to expectedPresent 10078111999104
+12-11 22:30:51.444 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9114057615389030304 seems implausible relative to expectedPresent 10078128665770
+12-11 22:30:51.460 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 9186755189618833312 seems implausible relative to expectedPresent 10078145332436
+12-11 22:30:53.329 W/Unity   ( 6217): lua-> [LoopDiag] LateUpdate 1320
+12-11 22:30:53.347 W/Unity   ( 6217): lua-> [LoopDiag] Update 1320
+12-11 22:30:53.627 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 49713056270579616 seems implausible relative to expectedPresent 10080311999016
+12-11 22:30:53.644 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 127593608054634400 seems implausible relative to expectedPresent 10080328665682
+12-11 22:30:53.660 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 197949136617928608 seems implausible relative to expectedPresent 10080345332348
+12-11 22:30:53.676 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 267346698495653792 seems implausible relative to expectedPresent 10080361999014
+12-11 22:30:53.695 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 337358629675268000 seems implausible relative to expectedPresent 10080378665680
+12-11 22:30:53.709 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 410169140070119328 seems implausible relative to expectedPresent 10080378665680
+12-11 22:30:53.727 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 485939643141126048 seems implausible relative to expectedPresent 10080411999012
+12-11 22:30:53.744 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 551666970780825504 seems implausible relative to expectedPresent 10080428665678
+12-11 22:30:53.760 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 624640221781489568 seems implausible relative to expectedPresent 10080445332344
+12-11 22:30:53.776 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 696564976775919520 seems implausible relative to expectedPresent 10080461999010
+12-11 22:30:53.794 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 767031856661329824 seems implausible relative to expectedPresent 10080478665676
+12-11 22:30:53.810 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 837415719123875744 seems implausible relative to expectedPresent 10080495332342
+12-11 22:30:53.826 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 908440888923191200 seems implausible relative to expectedPresent 10080511999008
+12-11 22:30:53.843 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 978996154940585888 seems implausible relative to expectedPresent 10080528665674
+12-11 22:30:53.860 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1049956758496540576 seems implausible relative to expectedPresent 10080545332340
+12-11 22:30:53.878 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1118536915083392928 seems implausible relative to expectedPresent 10080561999006
+12-11 22:30:53.893 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1189078875292104608 seems implausible relative to expectedPresent 10080578665672
+12-11 22:30:53.909 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1261666159056713632 seems implausible relative to expectedPresent 10080595332338
+12-11 22:30:53.927 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1328265790259263392 seems implausible relative to expectedPresent 10080611999004
+12-11 22:30:53.943 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1410886907901310880 seems implausible relative to expectedPresent 10080628665670
+12-11 22:30:53.960 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1470803943653439392 seems implausible relative to expectedPresent 10080645332336
+12-11 22:30:53.976 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1543600538354251680 seems implausible relative to expectedPresent 10080661999002
+12-11 22:30:53.993 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1618727685389088672 seems implausible relative to expectedPresent 10080678665668
+12-11 22:30:54.009 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1686500731721676704 seems implausible relative to expectedPresent 10080695332334
+12-11 22:30:54.026 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1756648517011830688 seems implausible relative to expectedPresent 10080711999000
+12-11 22:30:54.043 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1832992604375283616 seems implausible relative to expectedPresent 10080728665666
+12-11 22:30:54.060 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1906171348086224800 seems implausible relative to expectedPresent 10080745332332
+12-11 22:30:54.077 W/BufferQueueLayer(  331): [SurfaceView - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] Timestamp 1976897016931088288 seems implausible relative to expectedPresent 10080761998998
+12-11 22:30:57.136 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:31:00.004 D/KeyguardClockSwitch(  667): Updating clock: 1031
+12-11 22:31:05.331 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:31:06.878 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(31)
+12-11 22:31:07.105 D/AF::Track(  421): interceptBuffer: took 23840us to intercept 0 tracks
+12-11 22:31:08.580 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-11 22:31:13.263 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:31:13.971 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 75 events previously dropped
+12-11 22:31:15.993 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 22:31:18.012 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 22:31:19.361 D/AudioFlinger(  421): mixer(0xec55f030) throttle end: throttle time(3)
+12-11 22:31:20.032 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 22:31:21.199 I/wpa_supplicant(  643): wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 22:31:22.052 W/SensorService(  510): Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 22:31:22.338 I/adbd    ( 5545): host-15: write thread spawning
+12-11 22:31:22.338 I/adbd    ( 5545): host-15: read thread spawning
+12-11 22:31:22.341 I/adbd    ( 5545): host-15: already offline
+12-11 22:31:22.341 I/adbd    ( 5545): authentication not required
+12-11 22:31:22.360 D/logd    (    0): logdr: UID=0 GID=0 PID=6319 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

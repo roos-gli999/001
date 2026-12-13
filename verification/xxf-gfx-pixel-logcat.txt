@@ -1,0 +1,237 @@
+--------- beginning of system
+12-11 17:25:04.632   504  5192 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: from pid 10579
+--------- beginning of main
+12-11 17:25:04.634 10579 10581 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:04.639   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 17:25:04.742 10584 10584 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-11 17:25:04.743 10584 10584 I AndroidRuntime: Using default boot image
+12-11 17:25:04.743 10584 10584 I AndroidRuntime: Leaving lock profiling enabled
+12-11 17:25:04.745 10584 10584 W app_process: Could not reserve sentinel fault page
+12-11 17:25:04.745 10584 10584 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 17:25:04.786 10584 10584 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 17:25:04.786 10584 10584 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-11 17:25:04.789 10584 10584 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-11 17:25:04.791 10584 10584 I app_process: The ClassLoaderContext is a special shared library.
+12-11 17:25:04.800 10584 10584 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-11 17:25:04.804 10584 10584 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-11 17:25:04.804 10584 10584 W Monkey  : args: [-p, com.xilaifeng.app, -c, android.intent.category.LAUNCHER, 1]
+12-11 17:25:04.804 10584 10584 W Monkey  :  arg: "-p"
+12-11 17:25:04.805 10584 10584 W Monkey  :  arg: "com.xilaifeng.app"
+12-11 17:25:04.805 10584 10584 W Monkey  :  arg: "-c"
+12-11 17:25:04.805 10584 10584 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-11 17:25:04.806 10584 10584 W Monkey  :  arg: "1"
+12-11 17:25:04.806 10584 10584 W Monkey  : data="com.xilaifeng.app"
+12-11 17:25:04.806 10584 10584 W Monkey  : data="android.intent.category.LAUNCHER"
+12-11 17:25:04.820   504   536 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{809a4c8 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{7004961 10584 (unknown name)/0/u-1 remote:da6aeba}: process gone or crashing
+12-11 17:25:04.830   504   527 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-11 17:25:04.831   504   835 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 17:25:04.833   395   395 I perfetto: ing_service_impl.cc:758 Configured tracing session 33, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 17:25:04.834   391   391 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=33)
+12-11 17:25:04.840 10584 10584 I Monkey  : Events injected: 1
+12-11 17:25:04.842   504   527 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 17:25:04.843   504   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 17:25:04.848   292   292 D Zygote  : Forked child process 10604
+12-11 17:25:04.855   391   391 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+--------- beginning of kernel
+12-11 17:25:04.844     0     0 W perfetto: enabled ftrace
+12-11 17:25:04.865 10584 10584 I Monkey  : ## Network stats: elapsed time=34ms (0ms mobile, 0ms wifi, 34ms not connected)
+12-11 17:25:04.870 10584 10584 I app_process: System.exit called, status: 0
+12-11 17:25:04.870 10584 10584 I AndroidRuntime: VM exiting with result code 0.
+12-11 17:25:04.871   504   537 I ActivityManager: Start proc 10604:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 17:25:04.875 10604 10604 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 17:25:04.876 10604 10604 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 17:25:05.018  4677  4683 I adbd    : jdwp connection from 10604
+12-11 17:25:05.055 10604 10604 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 17:25:05.056 10604 10604 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 17:25:05.217   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:25:05.294 10604 10604 I Mono    : JNI_OnLoad called
+12-11 17:25:05.395   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 17:25:05.395 10604 10604 I Gralloc4: mapper 4.x is not supported
+12-11 17:25:05.396 10604 10604 D HostConnection: createUnique: call
+12-11 17:25:05.436 10604 10604 D HostConnection: HostConnection::get() New Host Connection established 0xf74a85d0, tid 10604
+12-11 17:25:05.439 10604 10604 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:25:05.495   504   535 W system_server: Failed to determine oat file name for dex location /data/app/~~6vHG-THVI_KOtz_W-XRleg==/com.xilaifeng.app-fdrdKSiJWt6EYb20pNWBLA==/base.apk: Dalvik cache directory does not exist
+12-11 17:25:05.495   504   535 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 17:25:05.501   504   535 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +664ms
+12-11 17:25:05.507   504   527 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-11 17:25:05.577  1505 10524 I PBSessionCacheImpl: Deleted sessionId[6620857003632000] from persistence.
+12-11 17:25:05.591  1505  2022 W SearchServiceCore: Abort, client detached.
+12-11 17:25:05.634 10604 10631 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 17:25:05.807 10604 10631 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 17:25:05.808 10604 10631 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 17:25:05.810 10604 10631 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 17:25:05.810 10604 10631 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 17:25:07.137 10604 10631 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 17:25:07.189 10604 10631 I chatty  : uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 17:25:07.190 10604 10631 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 17:25:07.339 10604 10631 I Unity   : Company Name: xilaifeng
+12-11 17:25:07.339 10604 10631 I Unity   : Product Name: 喜相逢
+12-11 17:25:07.348 10604 10631 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 17:25:07.349 10604 10631 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 17:25:07.350 10604 10631 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 17:25:07.366 10604 10631 D HostConnection: HostConnection::get() New Host Connection established 0xf7491ab0, tid 10631
+12-11 17:25:07.369 10604 10631 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:25:07.370   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 17:25:07.371 10604 10631 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 17:25:07.371 10604 10631 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 17:25:07.371 10604 10631 E EGL_emulation: tid 10631: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 17:25:07.419 10604 10631 D EGL_emulation: eglCreateContext: 0xf74912d0: maj 3 min 1 rcv 4
+12-11 17:25:07.441 10604 10631 D EGL_emulation: eglMakeCurrent: 0xf74912d0: ver 3 1 (tinfo 0xf77f3970) (first time)
+12-11 17:25:07.470 10604 10631 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU
+12-11 17:25:07.471 10604 10631 D Unity   : _YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-11 17:25:07.509 10604 10659 I SwappyDisplayManager: Starting looper thread
+12-11 17:25:07.673   504  4888 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:07.673   504  4888 I chatty  : uid=1000(system) Binder:504_1E identical 1 line
+12-11 17:25:07.673   504  4888 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:07.673   504  5192 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:07.696   407   771 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 17:25:07.698   407   771 D AF::TrackHandle: OpPlayAudio: track:87 usage:1 not muted
+12-11 17:25:07.705 10604 10663 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 17:25:07.705 10604 10663 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 17:25:07.705   407   771 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:25:07.705   407   771 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:25:07.706   504  5192 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:07.800   407   471 D AudioFlinger: mixer(0xef8e7030) throttle end: throttle time(19)
+12-11 17:25:09.548 10604 10631 I MONO    : Getting locale
+12-11 17:25:09.551 10604 10631 I Mono    : Locale en-US
+12-11 17:25:09.836   391   391 I perfetto: probes_producer.cc:329  Producer stop (id=33)
+12-11 17:25:09.838   395   395 I perfetto: ng_service_impl.cc:1948 Tracing session 33 ended, total sessions:0
+12-11 17:25:09.839   391   391 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 17:25:09.839   420 10600 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797009909839462600.perfetto_trace.pb
+12-11 17:25:09.827     0     0 W perfetto: disabled ftrace
+12-11 17:25:10.344 10604 10631 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 17:25:10.600  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 17:25:10.600  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 17:25:10.627 10604 10660 D HostConnection: HostConnection::get() New Host Connection established 0xf7499d10, tid 10660
+12-11 17:25:10.631 10604 10660 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:25:10.682   504  4888 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:10.688   336  1030 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 17:25:10.689   504   527 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 17:25:10.834   504   535 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +6s0ms
+12-11 17:25:12.694 10604 10631 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 17:25:12.701   504  4089 W SensorService: sensor 00000000 already enabled in connection 0xf7547590 (ignoring)
+12-11 17:25:13.153   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:25:13.276 10604 10631 I Unity   : [CanvasSetup] UI Canvas ready: active=True, size=(1024.00, 576.00)
+12-11 17:25:13.590 10604 10631 I Unity   : [LoopDiagCS] Dedicated root probe canvas=GuiCanvas root=True shaderSupported=True
+12-11 17:25:13.685 10604 10631 I Unity   : [LoopDiagCS] RendererState actual depth=-1 materials=0 control depth=-1 materials=0
+12-11 17:25:15.919 10604 10631 I Unity   : 17:25:15.588-1: Init lua state cost: 1.345611
+12-11 17:25:18.703     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-11 17:25:18.761 10604 10631 I Unity   : 17:25:18.758-1: Register lua type cost time: 2.786193
+12-11 17:25:21.345   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:25:21.837 10604 10631 I Unity   : [LoopDiagCS] AppView.OnGUI entered
+12-11 17:25:22.542 10604 10631 I Unity   : 17:25:22.536-2: LuaState start
+12-11 17:25:22.628 10604 10631 I Unity   : 17:25:22.626-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 17:25:22.630 10604 10631 I Unity   : 17:25:22.630-2: os: Linux, arch: arm
+12-11 17:25:22.877 10604 10631 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 17:25:22.882 10604 10631 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 17:25:22.883 10604 10631 I Unity   : [LuaTableCompat] DOBlendableMoveBy registered
+12-11 17:25:22.888 10604 10631 I Unity   : 17:25:22.886-2: [LuaTableCompat] loaded
+12-11 17:25:22.889 10604 10631 I Unity   : [LuaTableCompat] Init complete
+12-11 17:25:22.927 10604 10631 I Unity   : 17:25:22.926-2: logic start
+12-11 17:25:23.233 10604 10631 W Unity   : lua-> LuaFramework InitOK--->>>
+12-11 17:25:23.313 10604 10631 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: sound/commonbgm
+12-11 17:25:23.316 10604 10631 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/sound/commonbgm.unity3d
+12-11 17:25:25.075 10604 10631 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: ui/login
+12-11 17:25:25.076 10604 10631 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/ui/login.unity3d
+12-11 17:25:25.085 10604 10631 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: atlas/login
+12-11 17:25:25.086 10604 10631 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/atlas/login.unity3d
+12-11 17:25:25.113 10604 10631 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: font/tongyongziti
+12-11 17:25:25.116 10604 10631 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/font/tongyongziti.unity3d
+12-11 17:25:25.293 10604 10631 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: texture/common
+12-11 17:25:25.293 10604 10631 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/texture/common.unity3d
+12-11 17:25:26.272 10604 10631 I Unity   : [PanelMgr] 面板实例化: LoginPanel, active=True, canvas=True
+12-11 17:25:26.372 10604 10631 I Unity   : [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 17:25:26.444 10604 10631 I Unity   : [LoopDiagCS] Update enter 1
+12-11 17:25:26.446 10604 10631 I Unity   : [LoopDiagCS] Update time read 1
+12-11 17:25:26.449 10604 10631 W Unity   : lua-> [LoopDiag] Update 1
+12-11 17:25:26.461 10604 10631 I Unity   : [LoopDiagCS] LuaUpdate returned 1 result=0
+12-11 17:25:26.461 10604 10631 I Unity   : [LoopDiagCS] Update pop returned 1
+12-11 17:25:26.466 10604 10631 I Unity   : [LoopDiagCS] Update collect returned 1
+12-11 17:25:26.471 10604 10631 I Unity   : [LoopDiagCS] LateUpdate enter 1
+12-11 17:25:26.474 10604 10631 W Unity   : lua-> [LoopDiag] LateUpdate 1
+12-11 17:25:26.474 10604 10631 W Unity   : lua-> [LoopDiag] after LateUpdateBeat
+12-11 17:25:26.474 10604 10631 W Unity   : lua-> [LoopDiag] after CoUpdateBeat
+12-11 17:25:26.474 10604 10631 W Unity   : lua-> [LoopDiag] after SetFrameCount
+12-11 17:25:26.475 10604 10631 I Unity   : [LoopDiagCS] LuaLateUpdate returned 1 result=0
+12-11 17:25:26.475 10604 10631 I Unity   : [LoopDiagCS] LateUpdate pop returned 1
+12-11 17:25:26.555 10604 10631 I Unity   : [LoopDiagCS] AppView.OnGUI resourceReady return
+12-11 17:25:26.625 10604 10631 I Unity   : [LoopDiagCS] Update enter 2
+12-11 17:25:26.626 10604 10631 I Unity   : [LoopDiagCS] Update time read 2
+12-11 17:25:26.626 10604 10631 I Unity   : [LoopDiagCS] LuaUpdate returned 2 result=0
+12-11 17:25:26.626 10604 10631 I Unity   : [LoopDiagCS] Update pop returned 2
+12-11 17:25:26.626 10604 10631 I Unity   : [LoopDiagCS] Update collect returned 2
+12-11 17:25:26.627 10604 10631 I Unity   : [LoopDiagCS] LateUpdate enter 2
+12-11 17:25:26.628 10604 10631 I Unity   : [LoopDiagCS] LuaLateUpdate returned 2 result=0
+12-11 17:25:26.628 10604 10631 I Unity   : [LoopDiagCS] LateUpdate pop returned 2
+12-11 17:25:26.762 10604 10631 I Unity   : [GfxIsolation] Baseline count=30 rootEnabled=True rootMode=ScreenSpaceOverlay rootOrder=32766 rootPos=(512.00, 288.00, 0.00) rootScale=(1.00, 1.00, 1.00) probeDepth=13 probeMaterials=1 probeCull=False probeAlpha=1 probeColor=RGBA(1.000, 0.000, 0.000, 1.000) probePos=(752.00, 288.00, 0.00) probeScale=(1.00, 1.00, 1.00) probePixel=RGBA(0.192, 0.302, 0.475, 0.000)
+12-11 17:25:26.894 10604 10631 I Unity   : [GfxIsolation] Index=0 path=GuiCanvas/LoginPanel/Image_Bg active=True enabled=True depth=0 materials=1 cull=False rect=(x:-722.00, y:-288.00, width:1444.00, height:576.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=xpjiazaiyemain-01 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.079 10604 10631 I Unity   : [GfxIsolation] Index=1 path=GuiCanvas/LoginPanel/Image_Bg/Image_dong active=True enabled=True depth=1 materials=1 cull=False rect=(x:-389.00, y:-197.50, width:778.00, height:395.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=xpjiazaiyemain-02 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.147 10604 10631 I Unity   : [GfxIsolation] Index=2 path=GuiCanvas/LoginPanel/Login/Image_LoginBg active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-601.00, y:-145.50, width:1202.00, height:291.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.255 10604 10631 I Unity   : [GfxIsolation] Index=3 path=GuiCanvas/LoginPanel/Login/Button_Login active=True enabled=True depth=2 materials=1 cull=False rect=(x:-197.50, y:-82.50, width:395.00, height:165.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.331 10604 10631 I TetheringManager: registerTetheringEventCallback:com.xilaifeng.app
+12-11 17:25:27.333   504  1356 D ConnectivityService: requestNetwork for uid/pid:10169/10604 NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ]
+12-11 17:25:27.333   504   598 D ConnectivityService: NetReassign [64 : null → 101]
+12-11 17:25:27.334   504   594 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:25:27.334   843   843 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:25:27.334   504   594 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:25:27.340   664   664 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 17:25:27.340   843   843 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 17:25:27.340   843   843 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 17:25:27.342   664   664 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@772a20c mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 17:25:27.573 10604 10631 I Unity   : [GfxIsolation] Index=4 path=GuiCanvas/LoginPanel/Login/Button_WechatLogin active=True enabled=True depth=3 materials=1 cull=False rect=(x:-197.00, y:-88.00, width:394.00, height:176.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=SpriteAtlasTexture-Login-512x512-fmt47 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.625 10604 10631 I Unity   : [GfxIsolation] Index=5 path=GuiCanvas/LoginPanel/Login/Button_XianLiaoLogin active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-197.00, y:-88.00, width:394.00, height:176.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=SpriteAtlasTexture-Login-512x512-fmt47 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.657 10604 10631 I Unity   : [GfxIsolation] Index=6 path=GuiCanvas/LoginPanel/Login/Button_PhoneLogin active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-264.00, y:-82.50, width:528.00, height:165.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.702 10604 10631 I Unity   : [GfxIsolation] Index=7 path=GuiCanvas/LoginPanel/Login/Button_Regist active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-103.50, y:-46.00, width:207.00, height:92.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:27.732 10604 10631 I Unity   : [GfxIsolation] Index=8 path=GuiCanvas/LoginPanel/Login/InputField_Account active=True enabled=True depth=4 materials=1 cull=False rect=(x:-150.00, y:-36.50, width:300.00, height:73.00) scale=(1.00, 1.00, 1.00) color=RGBA(0.419, 0.419, 0.419, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.053 10604 10631 I Unity   : [GfxIsolation] Index=9 path=GuiCanvas/LoginPanel/Login/InputField_Account/Placeholder active=True enabled=True depth=5 materials=1 cull=False rect=(x:-140.00, y:-30.00, width:280.00, height:60.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 0.500) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.106 10604 10631 I Unity   : [GfxIsolation] Index=10 path=GuiCanvas/LoginPanel/Login/InputField_Account/Text active=True enabled=True depth=6 materials=1 cull=False rect=(x:-140.00, y:-30.00, width:280.00, height:60.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.167 10604 10631 I Unity   : [GfxIsolation] Index=11 path=GuiCanvas/LoginPanel/Login/InputField_Password active=True enabled=True depth=7 materials=1 cull=False rect=(x:-150.00, y:-36.50, width:300.00, height:73.00) scale=(1.00, 1.00, 1.00) color=RGBA(0.420, 0.420, 0.420, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.195 10604 10631 I Unity   : [GfxIsolation] Index=12 path=GuiCanvas/LoginPanel/Login/InputField_Password/Placeholder active=True enabled=True depth=8 materials=1 cull=False rect=(x:-140.00, y:-30.00, width:280.00, height:60.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 0.500) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.241 10604 10631 I Unity   : [GfxIsolation] Index=13 path=GuiCanvas/LoginPanel/Login/InputField_Password/Text active=True enabled=True depth=9 materials=1 cull=False rect=(x:-140.00, y:-30.00, width:280.00, height:60.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.279 10604 10631 I Unity   : [GfxIsolation] Index=14 path=GuiCanvas/LoginPanel/Login/Button_Agreement active=True enabled=True depth=10 materials=1 cull=False rect=(x:-235.50, y:-21.50, width:471.00, height:43.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=SpriteAtlasTexture-Login-512x512-fmt47 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.318 10604 10631 I Unity   : [GfxIsolation] Index=15 path=GuiCanvas/LoginPanel/Login/Toggle_Agree/Background active=True enabled=True depth=11 materials=1 cull=False rect=(x:-30.00, y:-30.00, width:60.00, height:60.00) scale=(1.00, 1.00, 1.00) color=RGBA(0.000, 0.000, 0.000, 0.078) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.351 10604 10631 I Unity   : [GfxIsolation] Index=16 path=GuiCanvas/LoginPanel/Login/Toggle_Agree/Background/Checkmark active=True enabled=True depth=12 materials=1 cull=False rect=(x:-22.50, y:-22.50, width:45.00, height:45.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=SpriteAtlasTexture-Login-512x512-fmt47 probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.382 10604 10631 I Unity   : [GfxIsolation] Index=17 path=GuiCanvas/LoginPanel/Verification/bg active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-405.00, y:-272.00, width:810.00, height:544.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.429 10604 10631 I Unity   : [GfxIsolation] Index=18 path=GuiCanvas/LoginPanel/Verification/Button_Close active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-52.50, y:-53.00, width:105.00, height:106.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.463 10604 10631 I Unity   : [GfxIsolation] Index=19 path=GuiCanvas/LoginPanel/Verification/InputField_Phone active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-315.00, y:-53.50, width:630.00, height:107.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.496 10604 10631 I Unity   : [GfxIsolation] Index=20 path=GuiCanvas/LoginPanel/Verification/InputField_Phone/Placeholder active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-305.00, y:-47.00, width:610.00, height:94.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 0.500) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.534 10604 10631 I Unity   : [GfxIsolation] Index=21 path=GuiCanvas/LoginPanel/Verification/InputField_Phone/Text active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-305.00, y:-47.00, width:610.00, height:94.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.565 10604 10631 I Unity   : [GfxIsolation] Index=22 path=GuiCanvas/LoginPanel/Verification/InputField_Verification active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-203.00, y:-53.50, width:406.00, height:107.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.596 10604 10631 I Unity   : [GfxIsolation] Index=23 path=GuiCanvas/LoginPanel/Verification/InputField_Verification/Placeholder active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-193.00, y:-47.00, width:386.00, height:94.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 0.500) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.628 10604 10631 I Unity   : [GfxIsolation] Index=24 path=GuiCanvas/LoginPanel/Verification/InputField_Verification/Text active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-193.00, y:-47.00, width:386.00, height:94.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.663 10604 10631 I Unity   : [GfxIsolation] Index=25 path=GuiCanvas/LoginPanel/Verification/Button_GetVerification active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-70.50, y:-38.50, width:141.00, height:77.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.695 10604 10631 I Unity   : [GfxIsolation] Index=26 path=GuiCanvas/LoginPanel/Verification/Button_GetVerification/Text active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-70.50, y:-38.50, width:141.00, height:77.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.728 10604 10631 I Unity   : [GfxIsolation] Index=27 path=GuiCanvas/LoginPanel/Verification/Image_CountDown active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-70.50, y:-38.50, width:141.00, height:77.00) scale=(1.00, 1.00, 1.00) color=RGBA(0.412, 0.412, 0.412, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.763 10604 10631 I Unity   : [GfxIsolation] Index=28 path=GuiCanvas/LoginPanel/Verification/Image_CountDown/Text_CountDown active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-70.50, y:-38.50, width:141.00, height:77.00) scale=(1.00, 1.00, 1.00) color=RGBA(0.603, 0.603, 0.603, 1.000) material=Default UI Material shader=UI/Default texture=Font Texture probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.797 10604 10631 I Unity   : [GfxIsolation] Index=29 path=GuiCanvas/LoginPanel/Verification/Button_Login active=False enabled=True depth=-1 materials=0 cull=False rect=(x:-197.50, y:-82.50, width:395.00, height:165.00) scale=(1.00, 1.00, 1.00) color=RGBA(1.000, 1.000, 1.000, 1.000) material=Default UI Material shader=UI/Default texture=UnityWhite probeDepth=13 probeMaterials=1 probeCull=False probePixel=RGBA(0.192, 0.302, 0.475, 0.000) rootEnabled=True
+12-11 17:25:28.817 10604 10631 I Unity   : [GfxIsolation] Complete probePixel=RGBA(0.192, 0.302, 0.475, 0.000)
+12-11 17:25:29.280   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:25:29.828 10604 10631 I Unity   : [LoopDiagCS] Update enter 120
+12-11 17:25:29.828 10604 10631 W Unity   : lua-> [LoopDiag] Update 120
+12-11 17:25:29.828 10604 10631 I Unity   : [LoopDiagCS] LateUpdate enter 120
+12-11 17:25:29.829 10604 10631 W Unity   : lua-> [LoopDiag] LateUpdate 120
+12-11 17:25:31.082   407   471 D AF::Track: interceptBuffer: took 514us to intercept 0 tracks
+12-11 17:25:31.872 10604 10631 I Unity   : [LoopDiagCS] Update enter 240
+12-11 17:25:31.874 10604 10631 W Unity   : lua-> [LoopDiag] Update 240
+12-11 17:25:31.874 10604 10631 I Unity   : [LoopDiagCS] LateUpdate enter 240
+12-11 17:25:31.875 10604 10631 W Unity   : lua-> [LoopDiag] LateUpdate 240
+12-11 17:25:33.584   407   471 D AF::Track: interceptBuffer: took 1368us to intercept 0 tracks
+12-11 17:25:33.988 10604 10631 I Unity   : [LoopDiagCS] Update enter 360
+12-11 17:25:33.989 10604 10631 W Unity   : lua-> [LoopDiag] Update 360
+12-11 17:25:33.989 10604 10631 I Unity   : [LoopDiagCS] LateUpdate enter 360
+12-11 17:25:33.989 10604 10631 W Unity   : lua-> [LoopDiag] LateUpdate 360
+12-11 17:25:35.042   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 17:25:35.042 10671 10671 I Gralloc4: mapper 4.x is not supported
+12-11 17:25:35.046 10671 10671 D HostConnection: createUnique: call
+12-11 17:25:35.046 10671 10671 D HostConnection: HostConnection::get() New Host Connection established 0xf1f01740, tid 10671
+12-11 17:25:35.050 10671 10671 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:25:35.139 10675 10677 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:25:35.142  1443  3985 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-gfx-pixel.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 17:25:35.140  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:221): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 17:25:35.132     0     0 W audit   : audit_lost=20 audit_rate_limit=5 audit_backlog_limit=64
+12-11 17:25:35.140     0     0 E audit   : rate limit exceeded
+12-11 17:25:35.140  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:222): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 17:25:35.158  1443  3985 W ModernMediaScanner: Failed to visit /sdcard/xxf-gfx-pixel.png: java.nio.file.AccessDeniedException: /sdcard/xxf-gfx-pixel.png
+12-11 17:25:35.159  1443  3985 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 17ms, 0 inserts 0 updates 0 deletes
+12-11 17:25:35.159  1443  3985 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-gfx-pixel.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 17:25:35.140  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:223): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module

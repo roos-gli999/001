@@ -1,0 +1,6 @@
+atlas/clubapply.unity3d
+atlas/clubroom.unity3d
+atlas/common.unity3d
+atlas/commonnew.unity3d
+font/tongyongziti.unity3d
+texture/common.unity3d

@@ -1,0 +1,78 @@
+ManifestFileVersion: 0
+CRC: 3742611434
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: ed0ef4e8e58c074822e03fa8f2376c8f
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2d8df09e698f722ada1caa03d3413830
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: ed0ef4e8e58c074822e03fa8f2376c8f
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/TempRawTiles/301.png
+- Assets/TempRawTiles/303.png
+- Assets/TempRawTiles/101.png
+- Assets/TempRawTiles/212.png
+- Assets/TempRawTiles/312.png
+- Assets/TempRawTiles/204.png
+- Assets/TempRawTiles/521.png
+- Assets/TempRawTiles/205.png
+- Assets/TempRawTiles/106.png
+- Assets/TempRawTiles/406.png
+- Assets/TempRawTiles/113.png
+- Assets/TempRawTiles/407.png
+- Assets/TempRawTiles/102.png
+- Assets/TempRawTiles/408.png
+- Assets/TempRawTiles/411.png
+- Assets/TempRawTiles/515.png
+- Assets/TempRawTiles/209.png
+- Assets/TempRawTiles/310.png
+- Assets/TempRawTiles/206.png
+- Assets/TempRawTiles/308.png
+- Assets/TempRawTiles/307.png
+- Assets/TempRawTiles/306.png
+- Assets/TempRawTiles/112.png
+- Assets/TempRawTiles/402.png
+- Assets/TempRawTiles/105.png
+- Assets/TempRawTiles/401.png
+- Assets/TempRawTiles/103.png
+- Assets/TempRawTiles/203.png
+- Assets/TempRawTiles/107.png
+- Assets/TempRawTiles/313.png
+- Assets/TempRawTiles/412.png
+- Assets/TempRawTiles/409.png
+- Assets/TempRawTiles/104.png
+- Assets/TempRawTiles/522.png
+- Assets/TempRawTiles/201.png
+- Assets/TempRawTiles/403.png
+- Assets/TempRawTiles/108.png
+- Assets/TempRawTiles/514.png
+- Assets/TempRawTiles/109.png
+- Assets/TempRawTiles/404.png
+- Assets/TempRawTiles/309.png
+- Assets/TempRawTiles/405.png
+- Assets/TempRawTiles/213.png
+- Assets/TempRawTiles/302.png
+- Assets/TempRawTiles/410.png
+- Assets/TempRawTiles/110.png
+- Assets/TempRawTiles/111.png
+- Assets/TempRawTiles/305.png
+- Assets/TempRawTiles/207.png
+- Assets/TempRawTiles/413.png
+- Assets/TempRawTiles/304.png
+- Assets/TempRawTiles/311.png
+- Assets/TempRawTiles/523.png
+- Assets/TempRawTiles/211.png
+- Assets/TempRawTiles/210.png
+- Assets/TempRawTiles/202.png
+- Assets/TempRawTiles/208.png
+Dependencies: []

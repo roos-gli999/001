@@ -1,0 +1,40 @@
+# ---------- Unity ----------
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+.vs/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+sysinfo.txt
+*.apk
+*.aab
+*.ipa
+*.unitypackage
+crashlytics-build.properties
+
+# ---------- Go 服务端 ----------
+server/xixiangfeng-server.exe
+server/*.log
+server/*.err.log
+server/data/
+
+# ---------- 验收截图（运行时产物） ----------
+verification/*.png

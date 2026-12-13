@@ -1,0 +1,2 @@
+atlas/clubinfo.unity3d
+font/tongyongziti.unity3d

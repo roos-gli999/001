@@ -1,0 +1,797 @@
+--------- beginning of main
+12-11 19:44:29.455  4101  4101 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 19:44:29.459  4101  4106 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:29.456   510   510 W Binder:510_14: type=1400 audit(0.0:21): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:29.465  4101  4101 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 19:44:29.456   510   510 W Binder:510_14: type=1400 audit(0.0:22): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:29.456   510   510 I chatty  : uid=1000(system) Binder:510_3 identical 1 line
+12-11 19:44:30.232   510   510 W Binder:510_14: type=1400 audit(0.0:24): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:30.321   643   643 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+--------- beginning of system
+12-11 19:44:30.841   510   587 W RuleEvaluation: Integrity rule files are not available.
+12-11 19:44:30.842   510   553 I PackageManager: Integrity check passed for file:///data/app/vmdl94776462.tmp
+12-11 19:44:30.880   510   536 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=-1: installPackageLI
+12-11 19:44:30.883   510   553 I PackageManager: Update package com.xilaifeng.app code path from /data/app/~~NqhnzCtVELRuMLEoEBV7Ag==/com.xilaifeng.app-mPr6Gk-R_jxyLwsdhNiU9Q== to /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==; Retain data and using new
+12-11 19:44:30.883   510   553 I PackageManager: Update package com.xilaifeng.app resource path from /data/app/~~NqhnzCtVELRuMLEoEBV7Ag==/com.xilaifeng.app-mPr6Gk-R_jxyLwsdhNiU9Q== to /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==; Retain data and using new
+12-11 19:44:30.923   510   553 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-11 19:44:30.923   510   553 D PackageManager: Clear ephemeral installer activity
+12-11 19:44:30.933   510   553 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk pkg=com.xilaifeng.app isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/oat classLoaderContext=PCL[]{}
+12-11 19:44:30.934   418   418 V installd: DexInv: --- BEGIN '/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk' ---
+12-11 19:44:30.997  4109  4109 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:30.997  4109  4109 W dex2oat32: Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+12-11 19:44:30.997  4109  4109 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-11 19:44:30.997  4109  4109 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-11 19:44:31.000  4109  4109 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-11 19:44:31.216  4109  4109 I dex2oat32: dex2oat took 230.574ms (302.484ms cpu) (threads: 4) arena alloc=3696B (3696B) java alloc=326KB (333848B) native alloc=1044KB (1069584B) free=1499KB (1535760B)
+12-11 19:44:31.218   418   418 V installd: DexInv: --- END '/data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk' (success) ---
+12-11 19:44:31.228   418   418 E installd: Couldn't opendir /data/app/vmdl94776462.tmp: No such file or directory
+12-11 19:44:31.228   418   418 E installd: Failed to delete /data/app/vmdl94776462.tmp: No such file or directory
+12-11 19:44:31.229   510   553 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: pkg removed
+12-11 19:44:31.230  4101  4106 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:31.224   510   510 W Binder:510_14: type=1400 audit(0.0:25): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:31.224   510   510 W Binder:510_14: type=1400 audit(0.0:26): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:31.242  1366  1366 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 19:44:31.244   645   645 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 19:44:31.244  1381  1381 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 19:44:31.224   510   510 W Binder:510_14: type=1400 audit(0.0:27): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-11 19:44:31.247  1366  1366 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 19:44:31.253   645   645 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 19:44:31.253   645   645 D AvrcpMediaPlayerList: Name of package changed: com.xilaifeng.app
+12-11 19:44:31.258   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 19:44:31.269   510   579 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 19:44:31.270  1381  1381 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 19:44:31.270   510   579 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 19:44:31.275   510  2845 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10113; state: DISABLED
+12-11 19:44:31.275   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10113; state: DISABLED
+12-11 19:44:31.280   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 19:44:31.281   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 19:44:31.282   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-11 19:44:31.277   510   579 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 19:44:31.285  1381  1381 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 19:44:31.294   293   293 D Zygote  : Forked child process 4118
+12-11 19:44:31.300  4118  4118 W .apps.wellbein: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:31.302   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 19:44:31.302   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 19:44:31.302   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 19:44:31.302   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 19:44:31.302   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 19:44:31.303   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 19:44:31.303   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 19:44:31.303   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 19:44:31.307   510   510 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 1000; state: DISABLED
+12-11 19:44:31.307   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 19:44:31.308   510   537 I ActivityManager: Start proc 4118:com.google.android.apps.wellbeing/u0a113 for content provider {com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider}
+12-11 19:44:31.333  3313  3336 I PermissionControllerServiceImpl: Updating user sensitive for uid 10169
+12-11 19:44:31.335   510  1442 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: clear data
+12-11 19:44:31.336   510   510 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AGE
+12-11 19:44:31.337   378   412 I adbd    : jdwp connection from 4118
+12-11 19:44:31.341   293   293 D Zygote  : Forked child process 4142
+12-11 19:44:31.342   510   510 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-11 19:44:31.342   510   510 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-11 19:44:31.342   510   510 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-11 19:44:31.347  4142  4142 W ndroid.keychai: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:31.350   378   412 I adbd    : jdwp connection from 4142
+12-11 19:44:31.361   510   537 W ActivityManager: Slow operation: 54ms so far, now at startProcess: done updating battery stats
+12-11 19:44:31.361   510   537 W ActivityManager: Slow operation: 55ms so far, now at startProcess: building log message
+12-11 19:44:31.361   510   537 I ActivityManager: Start proc 4142:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-11 19:44:31.361   510   537 W ActivityManager: Slow operation: 55ms so far, now at startProcess: starting to update pids map
+12-11 19:44:31.361   510   537 W ActivityManager: Slow operation: 55ms so far, now at startProcess: done updating pids map
+12-11 19:44:31.361   510   536 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=-1: clearApplicationUserData
+12-11 19:44:31.370  1153  4164 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-11 19:44:31.374  4118  4118 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 19:44:31.375  4118  4118 I .apps.wellbein: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.376  4118  4118 I .apps.wellbein: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.377  4118  4118 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/WellbeingPrebuilt/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:31.383   510   525 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10117; state: DISABLED
+12-11 19:44:31.383   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10117; state: ENABLED
+12-11 19:44:31.386  4118  4118 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:31.393  4118  4118 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:31.394  4118  4118 I MultiDex: VM with version 2.1.0 has multidex support
+12-11 19:44:31.394  4118  4118 I MultiDex: install
+12-11 19:44:31.394  4118  4118 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-11 19:44:31.395   293   293 D Zygote  : Forked child process 4173
+12-11 19:44:31.398   510   537 I ActivityManager: Start proc 4173:com.google.android.gms.ui/u0a117 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-11 19:44:31.406  4142  4142 I ndroid.keychai: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.412  4173  4173 W .android.gms.u: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:31.424   378   412 I adbd    : jdwp connection from 4173
+12-11 19:44:31.429   891   891 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 19:44:31.433  4142  4142 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:31.433  4142  4142 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:31.435   891   891 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 19:44:31.468  4173  4173 I .android.gms.u: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.469  4173  4173 I .android.gms.u: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.476   891   891 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 19:44:31.479  4173  4173 I .android.gms.u: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.480  4173  4173 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:31.483  1735  4176 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-11 19:44:31.483  1735  4176 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-11 19:44:31.486  1735  4176 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-11 19:44:31.491   510  1452 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-11 19:44:31.492  4173  4173 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:31.511   510   560 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@626c859
+12-11 19:44:31.493  4173  4173 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:31.514  1735  1850 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-11 19:44:31.516   510   510 W Looper  : Slow dispatch took 180ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@89bccff m=0
+12-11 19:44:31.518   510   510 W Looper  : Slow delivery took 249ms main h=android.app.ActivityThread$H c=null m=133
+12-11 19:44:31.593  4118  4118 W .apps.wellbein: Long monitor contention with owner Binder:4118_3 (4167) at java.lang.Object onh.generatedComponent()(PG:10) waiters=0 in java.lang.Object onh.generatedComponent() for 130ms
+12-11 19:44:31.595   420   420 I keystore: clear_uid 10169
+12-11 19:44:31.604  1735  4176 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://fg71PdGWNkv4S_8Hm3DjIx-qsLErBVHrOJkhik0ImZblIhJPw_rlFEA7JlTYJOJXaaX9AleLzgekPsm4AziEvw==@com.xilaifeng.app/ was not found. Marking affiliation data as stale...
+12-11 19:44:31.608  1735  4191 W SQLiteLog: (28) double-quoted string literal: "com.xilaifeng.app"
+12-11 19:44:31.626   891   909 I m.android.phon: Background concurrent copying GC freed 321038(23MB) AllocSpace objects, 38(1008KB) LOS objects, 49% free, 2970KB/5940KB, paused 2.948ms total 154.954ms
+12-11 19:44:31.630   891   891 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 19:44:31.633   645   645 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_DATA_CLEARED
+12-11 19:44:31.636  4117  4132 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:31.638  1153  1153 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.xilaifeng.app]
+12-11 19:44:31.651   510   520 I system_server: Background young concurrent copying GC freed 191151(8831KB) AllocSpace objects, 33(1980KB) LOS objects, 19% free, 23MB/29MB, paused 4.831ms total 333.543ms
+12-11 19:44:31.657   510   536 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10127; state: DISABLED
+12-11 19:44:31.658   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10127; state: ENABLED
+12-11 19:44:31.659  2517  2517 I CarrierServices: [2] RcsAutoStartReceiver.a: enableRcs changed from true to true
+12-11 19:44:31.662   510   510 W Looper  : Slow dispatch took 122ms main h=com.android.server.job.JobSchedulerService$JobHandler c=null m=1
+12-11 19:44:31.663   510   510 W Looper  : Drained
+12-11 19:44:31.668  4118  4118 I kew     : SslGuard completed installation.
+12-11 19:44:31.702   293   293 D Zygote  : Forked child process 4226
+12-11 19:44:31.716  4226  4226 W .android.chrom: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:31.725   510   537 W ActivityManager: Slow operation: 91ms so far, now at startProcess: returned from zygote!
+12-11 19:44:31.725   510   537 W ActivityManager: Slow operation: 91ms so far, now at startProcess: done updating battery stats
+12-11 19:44:31.726   510   537 W ActivityManager: Slow operation: 91ms so far, now at startProcess: building log message
+12-11 19:44:31.726   510   537 I ActivityManager: Start proc 4226:com.android.chrome/u0a127 for broadcast {com.android.chrome/org.chromium.chrome.browser.browserservices.ClientAppBroadcastReceiver}
+12-11 19:44:31.726   510   537 W ActivityManager: Slow operation: 91ms so far, now at startProcess: starting to update pids map
+12-11 19:44:31.726   510   537 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating pids map
+12-11 19:44:31.731   378   412 I adbd    : jdwp connection from 4226
+12-11 19:44:31.740  4118  4222 W .apps.wellbein: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-11 19:44:31.740  4118  4222 W .apps.wellbein: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:31.741  4118  4222 W .apps.wellbein: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:31.752  1735  2100 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-11 19:44:31.752  4226  4226 I .android.chrom: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.753  4226  4226 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:31.758  4226  4226 I .android.chrom: The ClassLoaderContext is a special shared library.
+12-11 19:44:31.758  4226  4226 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/Chrome/lib/x86:/product/app/Chrome/Chrome.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:31.776  4226  4226 I LoadedApk: No resource references to update in package com.android.chrome.autofill_assistant
+12-11 19:44:31.776  4226  4226 I LoadedApk: No resource references to update in package com.android.chrome.chime
+12-11 19:44:31.776  4226  4226 I LoadedApk: No resource references to update in package com.android.chrome.test_dummy
+12-11 19:44:31.779  4226  4226 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:31.779  4226  4226 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:31.784  4173  4173 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-11 19:44:31.788  4173  4173 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-11 19:44:31.799  4173  4173 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-11 19:44:31.800  4173  4173 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 19:44:31.803  4173  4173 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 19:44:31.814  4173  4173 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-11 19:44:31.851   891   911 W System  : A resource failed to call end. 
+12-11 19:44:31.851   891   911 W System  : A resource failed to call end. 
+12-11 19:44:31.852   891   911 W System  : A resource failed to call close. 
+12-11 19:44:31.881   510  1447 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10083; state: DISABLED
+12-11 19:44:31.882   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10083; state: ENABLED
+12-11 19:44:31.893  4173  4173 I Safeboot: Checking safeboot...
+12-11 19:44:31.905   510   560 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 2000
+12-11 19:44:31.906   510   530 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-11 19:44:31.910  4173  4173 I Safeboot: Not entering safeboot; wrong process.
+12-11 19:44:31.912   293   293 D Zygote  : Forked child process 4270
+12-11 19:44:31.918   510   537 I ActivityManager: Start proc 4270:com.google.android.documentsui/u0a83 for broadcast {com.google.android.documentsui/com.android.documentsui.PackageReceiver}
+12-11 19:44:31.921   402   402 I perfetto: ing_service_impl.cc:758 Configured tracing session 2, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 19:44:31.922   401   401 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=2)
+--------- beginning of kernel
+12-11 19:44:31.928     0     0 W perfetto: enabled ftrace
+12-11 19:44:31.942   510   537 W ActivityManager: Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-11 19:44:31.953   510   531 W System  : ClassLoader referenced unknown path: 
+12-11 19:44:31.953   510   530 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 19:44:31.954   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 19:44:31.954   401   401 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-11 19:44:31.956   510   530 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-11 19:44:31.958  4270  4270 W oid.documentsu: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:31.993   378   412 I adbd    : jdwp connection from 4270
+12-11 19:44:31.996   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 19:44:31.996   510   531 I Gralloc4: mapper 4.x is not supported
+12-11 19:44:31.997   510   531 D HostConnection: createUnique: call
+12-11 19:44:32.000   510   531 D HostConnection: HostConnection::get() New Host Connection established 0xe9f78390, tid 531
+12-11 19:44:32.005   510   531 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 19:44:32.051   293   293 D Zygote  : Forked child process 4297
+12-11 19:44:32.052   510   537 W ActivityManager: Slow operation: 100ms so far, now at startProcess: returned from zygote!
+12-11 19:44:32.054  1735  2601 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 19:44:32.057   510   537 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating battery stats
+12-11 19:44:32.057   510   537 W ActivityManager: Slow operation: 105ms so far, now at startProcess: building log message
+12-11 19:44:32.057   510   537 I ActivityManager: Start proc 4297:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 19:44:32.057   510   537 W ActivityManager: Slow operation: 105ms so far, now at startProcess: starting to update pids map
+12-11 19:44:32.058   510   537 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating pids map
+12-11 19:44:32.065  4270  4270 I oid.documentsu: The ClassLoaderContext is a special shared library.
+12-11 19:44:32.080  4297  4297 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:32.105  4118  4167 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-11 19:44:32.112  1735  2601 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 19:44:32.152  4173  4173 W bdhq    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-11 19:44:32.153  4118  4167 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:4
+12-11 19:44:32.153  4118  4167 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 4
+12-11 19:44:32.166  1735  2100 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-11 19:44:32.199  4297  4297 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 19:44:32.211  1735  2085 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 19:44:32.245  4118  4167 W .apps.wellbein: Unsupported class loader
+12-11 19:44:32.246  4270  4270 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:32.247  4270  4270 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:32.252  4118  4167 W .apps.wellbein: Unsupported class loader
+12-11 19:44:32.253   510  1447 E system_server: Invalid class loader spec: =UnsupportedClassLoaderContext=
+12-11 19:44:32.253   510  1447 E PackageDexUsage: Unsupported context?
+12-11 19:44:32.258  1735  2085 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 19:44:32.439  4270  4270 D DocumentsApplication: OverlayManager.setEnabled() result: true
+12-11 19:44:32.441   510  1452 I ActivityManager: Killing 3377:com.google.android.projection.gearhead:shared/u0a122 (adj 985): empty #17
+12-11 19:44:32.466  1153  4162 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_DATA_CLEARED [CONTEXT service_id=17 ]
+12-11 19:44:32.477  1735  2086 I Icing   : doRemovePackageData com.xilaifeng.app [CONTEXT service_id=21 ]
+12-11 19:44:32.490  1366  3776 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.xilaifeng.app flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-11 19:44:32.492  1366  3776 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_DATA_CLEARED dat=package:com.xilaifeng.app flg=0x1000010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-11 19:44:32.496  1735  4214 I Vision  : Requesting optional module download of ocr.
+12-11 19:44:32.496  1735  4214 I Vision  : Checking for download completion for 109166 -- ocr
+12-11 19:44:32.501   293   293 I Zygote  : Process 3377 exited due to signal 9 (Killed)
+12-11 19:44:32.506   378   412 I adbd    : jdwp connection from 4297
+12-11 19:44:32.511   510   538 I libprocessgroup: Successfully killed process cgroup uid 10122 pid 3377 in 49ms
+12-11 19:44:32.555   510  1456 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10143; state: DISABLED
+12-11 19:44:32.556   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10143; state: DISABLED
+12-11 19:44:32.569  4297  4297 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:32.569  4297  4297 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:44:32.618   293   293 D Zygote  : Forked child process 4341
+12-11 19:44:32.619   510   537 W ActivityManager: Slow operation: 64ms so far, now at startProcess: returned from zygote!
+12-11 19:44:32.619   510   537 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating battery stats
+12-11 19:44:32.619   510   537 W ActivityManager: Slow operation: 64ms so far, now at startProcess: building log message
+12-11 19:44:32.619   510   537 I ActivityManager: Start proc 4341:com.google.android.apps.docs/u0a143 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-11 19:44:32.619   510   537 W ActivityManager: Slow operation: 64ms so far, now at startProcess: starting to update pids map
+12-11 19:44:32.620   510   537 W ActivityManager: Slow operation: 64ms so far, now at startProcess: done updating pids map
+12-11 19:44:32.623  4341  4341 W droid.apps.doc: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:32.631   378   412 I adbd    : jdwp connection from 4341
+12-11 19:44:32.654  4341  4341 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 19:44:32.658  4341  4341 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-11 19:44:32.665  4341  4341 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-11 19:44:32.665  4341  4341 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/Drive/lib/x86:/product/app/Drive/Drive.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:32.671  4341  4341 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:32.672  4341  4341 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:32.720  4341  4366 W droid.apps.doc: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-11 19:44:32.720  4341  4366 W droid.apps.doc: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:32.720  4341  4366 W droid.apps.doc: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:32.870  4341  4371 I GAv4    : Google Analytics 202.3.00 is starting up. To enable debug logging on a device run:
+12-11 19:44:32.870  4341  4371 I GAv4    :   adb shell setprop log.tag.GAv4 DEBUG
+12-11 19:44:32.870  4341  4371 I GAv4    :   adb logcat -s GAv4
+12-11 19:44:32.905  4341  4384 W GAv4    : CampaignTrackingReceiver is not registered, not exported or is disabled. Installation campaign tracking is not possible. See http://goo.gl/8Rd3yj for instructions.
+12-11 19:44:32.920   510  4326 I ActivityManager: Killing 3521:com.google.android.syncadapters.contacts/u0a134 (adj 985): empty #17
+12-11 19:44:32.931   293   293 I Zygote  : Process 3521 exited due to signal 9 (Killed)
+12-11 19:44:32.936  4341  4378 W FieldDefinition: [RxCachedThreadScheduler-5] Ignoring isIndexed constraint as field also has uniqueness constraint (on just this field, and therefore SQLite will have to create an index on that. For field: bok$a@c375c28
+12-11 19:44:32.963   510   538 I libprocessgroup: Successfully killed process cgroup uid 10134 pid 3521 in 43ms
+12-11 19:44:32.966  4341  4374 I TetheringManager: registerTetheringEventCallback:com.google.android.apps.docs
+12-11 19:44:32.978  4297  4297 I Mono    : JNI_OnLoad called
+12-11 19:44:33.023   331   403 W ServiceManager: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10169 pid=4297
+12-11 19:44:33.023   331   403 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10169 => denied (769 us)
+12-11 19:44:33.033   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 19:44:33.034  4297  4297 I Gralloc4: mapper 4.x is not supported
+12-11 19:44:33.034  4297  4297 D HostConnection: createUnique: call
+12-11 19:44:33.035  4297  4297 D HostConnection: HostConnection::get() New Host Connection established 0xe9f57bd0, tid 4297
+12-11 19:44:33.067  4297  4297 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 19:44:33.104   510   535 W system_server: Failed to determine oat file name for dex location /data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk: Dalvik cache directory does not exist
+12-11 19:44:33.106   510   535 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 19:44:33.107   510   530 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-11 19:44:33.112   510   535 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +1s199ms
+12-11 19:44:33.118  1735  2086 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 19:44:33.135  4270  4315 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 19:44:33.205  1590  3778 I PBSessionCacheImpl: Deleted sessionId[6994690970867233] from persistence.
+12-11 19:44:33.217  1735  1789 I PeopleChimeraService: onService. callbacks = zup@d28bf71, request = com.google.android.gms.common.internal.GetServiceRequest@7142156
+12-11 19:44:33.220  1735  2086 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 19:44:33.260  1590  2041 W SearchServiceCore: Abort, client detached.
+12-11 19:44:33.262  4341  4341 D CompatibilityChangeReporter: Compat change id reported: 119147584; UID 10143; state: DISABLED
+12-11 19:44:33.267  1590  2041 I MicroDetectionState: Should stop hotword detection immediately - false
+12-11 19:44:33.268  1735  2086 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 19:44:33.269  1735  2086 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 19:44:33.291  4297  4396 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 19:44:33.408  1735  2086 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 19:44:33.432  1735  2086 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-11 19:44:33.433  1735  2086 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 19:44:33.438  1735  2086 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-11 19:44:33.516  4297  4396 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 19:44:33.518  4297  4396 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 19:44:33.523  4297  4396 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 19:44:33.523  4297  4396 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 19:44:34.738  1735  3301 W ChimeraConfigurator: Error syncing flags: qiy: COMMIT_TIMEOUT
+12-11 19:44:34.738  1735  3301 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-11 19:44:34.754  1735  3301 I ChmraDebugLogger: [52] null
+12-11 19:44:34.763  1735  3301 W ChimeraConfigService: Retry attempt was throttled.
+12-11 19:44:34.885   510   521 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 19:44:34.885   510   521 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 19:44:34.942  4297  4396 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 19:44:34.987  4297  4396 I chatty  : uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 19:44:34.987  4297  4396 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 19:44:35.128  4297  4396 I Unity   : Company Name: xilaifeng
+12-11 19:44:35.129  4297  4396 I Unity   : Product Name: 喜相逢
+12-11 19:44:35.136  4297  4396 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 19:44:35.137  4297  4396 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 19:44:35.138  4297  4396 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 19:44:35.153  4297  4396 D HostConnection: HostConnection::get() New Host Connection established 0xe9f5a800, tid 4396
+12-11 19:44:35.156  4297  4396 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 19:44:35.157   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 19:44:35.159  4297  4396 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 19:44:35.160  4297  4396 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 19:44:35.160  4297  4396 E EGL_emulation: tid 4396: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 19:44:35.176  4297  4396 D EGL_emulation: eglCreateContext: 0xe9f5a720: maj 3 min 0 rcv 3
+12-11 19:44:35.177  4297  4396 D EGL_emulation: eglMakeCurrent: 0xe9f5a720: ver 3 0 (tinfo 0xea2b2b10) (first time)
+12-11 19:44:35.213  4297  4396 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-11 19:44:35.213  4297  4396 D Unity   : D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-11 19:44:35.251  4297  4439 I SwappyDisplayManager: Starting looper thread
+12-11 19:44:35.449   510   560 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:35.450   510   560 I chatty  : uid=1000(system) Binder:510_4 identical 2 lines
+12-11 19:44:35.450   510   560 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:35.472   421   466 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 19:44:35.474   421   466 D AF::TrackHandle: OpPlayAudio: track:55 usage:1 not muted
+12-11 19:44:35.481  4297  4442 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 19:44:35.481  4297  4442 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 19:44:35.483   421   466 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 19:44:35.483   421   466 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 19:44:35.508   510   525 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:35.508   298   369 E FMQ     : grantorIdx must be less than 3
+12-11 19:44:35.508   298   369 E FMQ     : grantorIdx must be less than 3
+12-11 19:44:35.510   421   472 E FMQ     : grantorIdx must be less than 3
+12-11 19:44:35.589     0     0 I snd_hda_intel 0000: 00:02.0: IRQ timing workaround is activated for card #0. Suggest a bigger bdl_pos_adj.
+12-11 19:44:35.510   421   472 E FMQ     : grantorIdx must be less than 3
+12-11 19:44:35.882  4341  4370 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-11 19:44:35.883  1153  1174 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-11 19:44:35.885  4341  4370 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 19:44:35.889  4341  4370 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-11 19:44:35.894  4341  4370 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-11 19:44:35.895  4341  4370 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:35.900  4341  4370 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 19:44:35.912  4341  4370 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-11 19:44:36.487  4173  4202 I .android.gms.u: Waiting for a blocking GC ProfileSaver
+12-11 19:44:36.925   401   401 I perfetto: probes_producer.cc:329  Producer stop (id=2)
+12-11 19:44:36.927   401   401 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 19:44:36.904     0     0 W perfetto: disabled ftrace
+12-11 19:44:36.929   402   402 I perfetto: ng_service_impl.cc:1948 Tracing session 2 ended, total sessions:0
+12-11 19:44:36.930   419  4276 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797018276930163000.perfetto_trace.pb
+12-11 19:44:37.601  4297  4396 I MONO    : Getting locale
+12-11 19:44:37.604  4297  4396 I Mono    : Locale en-US
+12-11 19:44:38.217  1283  1345 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 19:44:38.217  1283  1345 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 19:44:38.256   643   643 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 19:44:38.460   510   560 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:38.503  4297  4396 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 19:44:39.006  4297  4440 D HostConnection: HostConnection::get() New Host Connection established 0xe9f589d0, tid 4440
+12-11 19:44:39.009  4297  4440 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 19:44:39.081   331   404 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 19:44:39.082   510   530 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 19:44:39.168   510   535 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +7s263ms
+12-11 19:44:39.169   510   530 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to REPORT_FULLY_DRAWN
+12-11 19:44:40.854  4297  4396 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 19:44:40.863   510   560 W SensorService: sensor 00000000 already enabled in connection 0xe9f082b0 (ignoring)
+12-11 19:44:41.387   510   527 I ActivityManager: Killing 3559:com.google.android.videos/u0a147 (adj 975): empty #17
+12-11 19:44:41.390   510   560 I ActivityManager: Killing 2157:android.process.media/u0a80 (adj 975): empty #17
+12-11 19:44:41.417   293   293 I Zygote  : Process 2157 exited due to signal 9 (Killed)
+12-11 19:44:41.426   293   293 I Zygote  : Process 3559 exited due to signal 9 (Killed)
+12-11 19:44:41.430   510   538 I libprocessgroup: Successfully killed process cgroup uid 10147 pid 3559 in 43ms
+12-11 19:44:41.431   510   538 I libprocessgroup: Successfully killed process cgroup uid 10080 pid 2157 in 0ms
+12-11 19:44:41.446   510   510 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10128; state: DISABLED
+12-11 19:44:41.446   510   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10128; state: DISABLED
+12-11 19:44:41.447   645   645 V AvrcpMediaPlayerList: onActiveSessionsChanged: number of controllers: 0
+12-11 19:44:41.450   293   293 D Zygote  : Forked child process 4454
+12-11 19:44:41.452   510   537 I ActivityManager: Start proc 4454:com.google.android.apps.youtube.music/u0a128 for service {com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService}
+12-11 19:44:41.453  4454  4454 W s.youtube.musi: Unexpected CPU variant for X86 using defaults: x86
+12-11 19:44:41.461   378   412 I adbd    : jdwp connection from 4454
+12-11 19:44:41.477  4454  4454 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-11 19:44:41.478  4454  4454 I s.youtube.musi: The ClassLoaderContext is a special shared library.
+12-11 19:44:41.480  4454  4454 I s.youtube.musi: The ClassLoaderContext is a special shared library.
+12-11 19:44:41.480  4454  4454 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/YouTubeMusicPrebuilt/lib/x86:/product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:41.484  4454  4454 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:41.484  4454  4454 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 19:44:41.555  4454  4486 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-11 19:44:41.556  1153  1174 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-11 19:44:41.560  4454  4486 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 19:44:41.568  4454  4486 I s.youtube.musi: The ClassLoaderContext is a special shared library.
+12-11 19:44:41.587  4454  4488 I TetheringManager: registerTetheringEventCallback:com.google.android.apps.youtube.music
+12-11 19:44:41.602  4454  4486 I s.youtube.musi: The ClassLoaderContext is a special shared library.
+12-11 19:44:41.602  4454  4486 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 19:44:41.619  4454  4486 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 19:44:41.627   510   529 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-11 19:44:41.632   510   529 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-11 19:44:41.634   510  4326 D ConnectivityService: requestNetwork for uid/pid:10128/4454 NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10128 AdministratorUids: [] RequestorUid: 10128 RequestorPackageName: com.google.android.apps.youtube.music] ]
+12-11 19:44:41.635   510   602 D ConnectivityService: NetReassign [34 : null → 101]
+12-11 19:44:41.635   510   598 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10128 AdministratorUids: [] RequestorUid: 10128 RequestorPackageName: com.google.android.apps.youtube.music] ] with score 60 and providerId 3
+12-11 19:44:41.635   891   891 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10128 AdministratorUids: [] RequestorUid: 10128 RequestorPackageName: com.google.android.apps.youtube.music] ] with score 60 and providerId 3
+12-11 19:44:41.635   510   598 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10128 AdministratorUids: [] RequestorUid: 10128 RequestorPackageName: com.google.android.apps.youtube.music] ] with score 60 and providerId 3
+12-11 19:44:41.637   510   602 D ConnectivityService: NetReassign [no changes]
+12-11 19:44:41.639   510   529 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-11 19:44:41.645   667   667 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 19:44:41.646   891   891 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 19:44:41.646   891   891 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 19:44:41.647   667   667 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@8e5d6f5 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 19:44:41.687  4454  4486 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-11 19:44:41.688  4454  4497 E GEL_DELAYED_EVENT_DEBUG: Failed delayed event dispatch, no dispatchers.
+12-11 19:44:41.697  4454  4523 E AwarenessClientProvider: Account associated with identity was null
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: Exception while syncing fences
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zsp.a(PG:135)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zsp.get(PG:82)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zwj.a(PG:1)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zuv.a(PG:4)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at fyf.run(Unknown Source:1)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at pqt.run(PG:13)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at java.lang.Thread.run(Thread.java:923)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: Caused by: java.lang.IllegalStateException: Account associated with identity was null
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at fxj.a(Unknown Source:3)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zsr.a(PG:3)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zst.run(PG:23)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	at zvn.run(PG:2)
+12-11 19:44:41.698  4454  4523 E AwarenessRouterSyncMgr: 	... 7 more
+12-11 19:44:41.699  4454  4522 I DynamiteModule: Considering local module com.google.android.gms.ads.dynamite:0 and remote module com.google.android.gms.ads.dynamite:21400
+12-11 19:44:41.699  4454  4522 I DynamiteModule: Selected remote version of com.google.android.gms.ads.dynamite, version >= 21400
+12-11 19:44:41.735  4454  4505 W GoogleTagManager: Failed to extract the container from the resource file. Resource is a UTF-8 encoded string but doesn't contain a JSON container
+12-11 19:44:41.758  4454  4522 W s.youtube.musi: Unsupported class loader
+12-11 19:44:41.784  4454  4523 W s.youtube.musi: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (greylist-max-o, reflection, denied)
+12-11 19:44:41.791  4454  4523 W s.youtube.musi: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:41.792  4454  4523 W s.youtube.musi: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (greylist-max-o, reflection, denied)
+12-11 19:44:41.824  4454  4454 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 19:44:41.837  4454  4454 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 19:44:41.920  4454  4522 W s.youtube.musi: Unsupported class loader
+12-11 19:44:41.920   510   525 E system_server: Invalid class loader spec: =UnsupportedClassLoaderContext=
+12-11 19:44:41.651   510   529 I chatty  : uid=1000(system) android.io identical 3 lines
+12-11 19:44:41.653   510   529 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-11 19:44:41.921   510   525 E PackageDexUsage: Unsupported context?
+12-11 19:44:41.932  4454  4522 D DynamitePackage: Instantiated singleton DynamitePackage.
+12-11 19:44:41.932  4454  4522 D DynamitePackage: Instantiating com.google.android.gms.ads.adshield.ChimeraAdShieldCreatorImpl
+12-11 19:44:42.003   510  4326 I ActivityManager: Killing 3620:com.google.android.youtube/u0a141 (adj 985): empty #17
+12-11 19:44:42.029   510   850 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=31, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10141 AdministratorUids: [] RequestorUid: 10141 RequestorPackageName: com.google.android.youtube] ], android.os.BinderProxy@78b525d)
+12-11 19:44:42.030   510   602 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=31, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10141 AdministratorUids: [] RequestorUid: 10141 RequestorPackageName: com.google.android.youtube] ] (release request)
+12-11 19:44:42.032   293   293 I Zygote  : Process 3620 exited due to signal 9 (Killed)
+12-11 19:44:42.032   510  3873 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=32, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND Uid: 10141 AdministratorUids: [] RequestorUid: 10141 RequestorPackageName: com.google.android.youtube] ], android.os.BinderProxy@a5897d2)
+12-11 19:44:42.041   891   891 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 19:44:42.041   891   891 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 19:44:42.043   667   667 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 19:44:42.045   667   667 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@7d95c8a mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 19:44:42.048   510   538 I libprocessgroup: Successfully killed process cgroup uid 10141 pid 3620 in 44ms
+12-11 19:44:42.092  1735  1996 W SQLiteLog: (28) double-quoted string literal: "1796845482092"
+12-11 19:44:42.092  1735  1996 W SQLiteLog: (28) double-quoted string literal: "1"
+12-11 19:44:42.104  4454  4505 E GoogleTagManager: Invalid macro: _gtm.loadEventEnabled
+12-11 19:44:42.369  4454  4555 E GoogleTagManager: Invalid macro: _gtm.loadEventEnabled
+12-11 19:44:42.433  4454  4521 E GoogleTagManager: Unsupported Value Escaping: 3
+12-11 19:44:42.437  4454  4521 E GoogleTagManager: Unsupported Value Escaping: 3
+12-11 19:44:42.437  4454  4489 I FA      : App measurement disabled by setAnalyticsCollectionEnabled(false)
+12-11 19:44:42.442  4454  4521 E GoogleTagManager: Unsupported Value Escaping: 3
+12-11 19:44:42.442  4454  4489 I FA      : App measurement initialized, version: 28015
+12-11 19:44:42.442  4454  4489 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 19:44:42.442  4454  4489 I FA      : To enable faster debug mode event logging run:
+12-11 19:44:42.442  4454  4489 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.android.apps.youtube.music
+12-11 19:44:42.503  1735  4588 I Vision  : Requesting optional module download of ocr.
+12-11 19:44:42.503  1735  4588 I Vision  : Checking for download completion for 119173 -- ocr
+12-11 19:44:43.042  4270  4270 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10083; state: ENABLED
+12-11 19:44:43.042  4270  4270 I ProvidersCache: Updating roots due to change on user 0at content://com.google.android.apps.docs.storage/root
+12-11 19:44:43.055  4270  4315 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 19:44:43.636   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-11 19:44:43.636   510   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 19:44:44.191  4297  4396 I Unity   : 19:44:43.824-1: Init lua state cost: 1.545772
+12-11 19:44:45.570   510   524 I ActivityManager: Killing 3827:com.google.android.cellbroadcastreceiver/u0a166 (adj 985): empty #17
+12-11 19:44:45.598   293   293 I Zygote  : Process 3827 exited due to signal 9 (Killed)
+12-11 19:44:45.609   510   538 I libprocessgroup: Successfully killed process cgroup uid 10166 pid 3827 in 38ms
+12-11 19:44:46.192   643   643 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at rex.b(PG:18)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at uqp.f(PG:65)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at uqp.g(PG:134)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at uqp.b(PG:99)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at uqn.run(Unknown Source:1)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at ywx.run(Unknown Source:1)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at pqt.run(PG:13)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:923)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at zsp.a(PG:135)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at zsp.get(PG:91)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at rex.b(PG:17)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	... 11 more
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: Caused by: qjl: Precondition check failed.
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at rdu.b(PG:106)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at pyo.a(PG:61)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:17)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: Caused by: bjj
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:13)
+12-11 19:44:46.348  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:46.518  4454  4475 I s.youtube.musi: Waiting for a blocking GC ProfileSaver
+12-11 19:44:46.534  4454  4475 I s.youtube.musi: WaitForGcToComplete blocked ProfileSaver on RunEmptyCheckpoint for 15.812ms
+12-11 19:44:47.158  4297  4396 I Unity   : 19:44:47.156-1: Register lua type cost time: 2.905569
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at rex.b(PG:18)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at uqp.f(PG:65)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at uqp.g(PG:134)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at uqp.b(PG:99)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at uqn.run(Unknown Source:1)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at ywx.run(Unknown Source:1)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at pqt.run(PG:13)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:923)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at zsp.a(PG:135)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at zsp.get(PG:91)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at rex.b(PG:17)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	... 11 more
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: Caused by: qjl: Precondition check failed.
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at rdu.b(PG:106)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at pyo.a(PG:61)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:17)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: Caused by: bjj
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:13)
+12-11 19:44:47.445  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: Exception thrown while unbinding
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: java.lang.IllegalArgumentException: Service not registered: lbw@2812128
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1757)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1874)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:792)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at kcy.b(PG:30)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at kcy.a(PG:26)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at lbx.q(PG:48)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at lbi.a(PG:5)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at ksz.run(PG:5)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 19:44:47.511  4454  4489 W ConnectionTracker: 	at kyl.run(PG:26)
+12-11 19:44:49.254  4297  4396 I Unity   : jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/files.txt
+12-11 19:44:49.255  4297  4396 I Unity   : /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/files.txt
+12-11 19:44:49.667  1590  1590 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task DOODLE_SCHEDULE_SYNC_TASK.
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at rex.b(PG:18)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at uqp.f(PG:65)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at uqp.g(PG:134)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at uqp.b(PG:99)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at uqn.run(Unknown Source:1)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:462)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at ywx.run(Unknown Source:1)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at pqt.run(PG:13)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:923)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at zsp.a(PG:135)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at zsp.get(PG:91)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at rex.b(PG:17)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	... 11 more
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: Caused by: qjl: Precondition check failed.
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at rdu.b(PG:106)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at pyo.a(PG:61)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:17)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: Caused by: bjj
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	at pxo.run(Unknown Source:13)
+12-11 19:44:49.775  4454  4593 W YouTubeMusic: 	... 4 more
+12-11 19:44:50.694   510  2828 I ActivityManager: Killing 3853:com.google.android.apps.maps/u0a133 (adj 975): empty #17
+12-11 19:44:50.704   293   293 I Zygote  : Process 3853 exited due to signal 9 (Killed)
+12-11 19:44:50.744   510   538 I libprocessgroup: Successfully killed process cgroup uid 10133 pid 3853 in 45ms
+12-11 19:44:50.897  4297  4396 I Unity   : [LoopDiagCS] AppView.OnGUI entered
+12-11 19:44:51.909  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/android
+12-11 19:44:52.065  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/android.manifest
+12-11 19:44:52.147  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/baozifilesfiles.txt
+12-11 19:44:52.196  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/ios
+12-11 19:44:52.316  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/ios.manifest
+12-11 19:44:52.381  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/shisanshuifilesfiles.txt
+12-11 19:44:52.417  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/xiapaifilesfiles.txt
+12-11 19:44:52.450  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/animation/junlimahjong.unity3d
+12-11 19:44:52.515  1735  4599 I Vision  : Requesting optional module download of ocr.
+12-11 19:44:52.516  1735  4599 I Vision  : Checking for download completion for 129185 -- ocr
+12-11 19:44:52.516  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/chat2font.unity3d
+12-11 19:44:52.755  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/chat3font.unity3d
+12-11 19:44:52.948  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/chat4font.unity3d
+12-11 19:44:52.968  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/chatfont.unity3d
+12-11 19:44:52.982  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/junlimahjonghuisesza.unity3d
+12-11 19:44:53.001  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/junlimahjongxjssza.unity3d
+12-11 19:44:53.032  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/score1font.unity3d
+12-11 19:44:53.051  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/score2font.unity3d
+12-11 19:44:53.065  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/shengsiduhongsejianbsz.unity3d
+12-11 19:44:53.076  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/artfont/shengsidulvsejianbsz.unity3d
+12-11 19:44:53.088  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/activity.unity3d
+12-11 19:44:53.101  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/applyformerger.unity3d
+12-11 19:44:53.118  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baozicreate.unity3d
+12-11 19:44:53.134  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baozigame.unity3d
+12-11 19:44:53.152  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baozigamekaipaidha.unity3d
+12-11 19:44:53.169  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baozigamezhuangjiaxdh.unity3d
+12-11 19:44:53.185  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baoziresult.unity3d
+12-11 19:44:53.202  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baozirubcard.unity3d
+12-11 19:44:53.234  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/baoziset.unity3d
+12-11 19:44:53.251  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubaddmembers.unity3d
+12-11 19:44:53.268  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubapply.unity3d
+12-11 19:44:53.285  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubchangetext.unity3d
+12-11 19:44:53.300  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubcreate.unity3d
+12-11 19:44:53.317  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubdailirecord.unity3d
+12-11 19:44:53.336  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubdailirecorddetails.unity3d
+12-11 19:44:53.352  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubinfo.unity3d
+12-11 19:44:53.383  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubjoin.unity3d
+12-11 19:44:53.418  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubmemberlist.unity3d
+12-11 19:44:53.446  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubmerger.unity3d
+12-11 19:44:53.458  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubresult.unity3d
+12-11 19:44:53.482  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubresultdetails.unity3d
+12-11 19:44:53.500  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubroom.unity3d
+12-11 19:44:53.535  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubsetting.unity3d
+12-11 19:44:53.551  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubshangfenrecord.unity3d
+12-11 19:44:53.566  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubstatistical.unity3d
+12-11 19:44:53.583  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubview.unity3d
+12-11 19:44:53.600  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/clubwhichgame.unity3d
+12-11 19:44:53.635  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/common.unity3d
+12-11 19:44:53.671  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/commonnew.unity3d
+12-11 19:44:53.701  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/commonnewjion.unity3d
+12-11 19:44:53.717  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/commonnewsetting.unity3d
+12-11 19:44:53.751  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/download.unity3d
+12-11 19:44:53.786  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacebaituo.unity3d
+12-11 19:44:53.802  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacecahan.unity3d
+12-11 19:44:53.821  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacechijing.unity3d
+12-11 19:44:53.833  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacecry.unity3d
+12-11 19:44:53.851  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacedai.unity3d
+12-11 19:44:53.867  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacejinyan.unity3d
+12-11 19:44:53.885  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacekun.unity3d
+12-11 19:44:53.901  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacese.unity3d
+12-11 19:44:53.917  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfaceshengqi.unity3d
+12-11 19:44:53.934  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacetiaopi.unity3d
+12-11 19:44:53.952  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacetuxue.unity3d
+12-11 19:44:53.969  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacexiao.unity3d
+12-11 19:44:54.000  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfaceyun.unity3d
+12-11 19:44:54.018  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/dynamicfacezhuakuang.unity3d
+12-11 19:44:54.035  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/effectfire.unity3d
+12-11 19:44:54.073  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/effectliuju.unity3d
+12-11 19:44:54.116  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/effectmabg.unity3d
+12-11 19:44:54.128   643   643 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 19:44:54.150  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/faceeffectbomb.unity3d
+12-11 19:44:54.167  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/faceeffectcheers.unity3d
+12-11 19:44:54.185  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/faceeffectegg.unity3d
+12-11 19:44:54.201  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/faceeffectkiss.unity3d
+12-11 19:44:54.218  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/faceeffectshoe.unity3d
+12-11 19:44:54.235  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonbet.unity3d
+12-11 19:44:54.235  3786  3822 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-11 19:44:54.236  3786  3786 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-11 19:44:54.237  3786  3786 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-11 19:44:54.238  3786  3786 I Dialer  : VvmTaskReceiver - task received
+12-11 19:44:54.238  3786  3786 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-11 19:44:54.238  3786  3786 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-11 19:44:54.238  3786  3786 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@fcf59f queued, executing in 5000
+12-11 19:44:54.238  3786  3786 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@fcf59f added
+12-11 19:44:54.238  3786  3786 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-11 19:44:54.239  3786  3786 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-11 19:44:54.252  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonchat.unity3d
+12-11 19:44:54.270  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommoncreate.unity3d
+12-11 19:44:54.297  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommoneffecthanpaidikdongha.unity3d
+12-11 19:44:54.315  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommoneffecthuoyianxiaog.unity3d
+12-11 19:44:54.350  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommongame.unity3d
+12-11 19:44:54.385  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommongamedaojishizhuanqdh.unity3d
+12-11 19:44:54.400  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommongameend.unity3d
+12-11 19:44:54.418  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommongps.unity3d
+12-11 19:44:54.434  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommoninvite.unity3d
+12-11 19:44:54.467  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonjoin.unity3d
+12-11 19:44:54.487  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonplayerinfo.unity3d
+12-11 19:44:54.500  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonresult.unity3d
+12-11 19:44:54.518  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonrubcard.unity3d
+12-11 19:44:54.583  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonrubcard.unity3d.manifest
+12-11 19:44:54.601  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonrule.unity3d
+12-11 19:44:54.633  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/gamecommonset.unity3d
+12-11 19:44:54.651  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/invite.unity3d
+12-11 19:44:54.667  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongbuhuatiles.unity3d
+12-11 19:44:54.685  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongchat.unity3d
+12-11 19:44:54.717  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongdesk.unity3d
+12-11 19:44:54.736  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjonggame.unity3d
+12-11 19:44:54.768  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjonggameend.unity3d
+12-11 19:44:54.802  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjonggameqingchupaidh.unity3d
+12-11 19:44:54.818  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjonggps.unity3d
+12-11 19:44:54.835  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongmain.unity3d
+12-11 19:44:54.867  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongrecord.unity3d
+12-11 19:44:54.901  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongroomrule.unity3d
+12-11 19:44:54.918  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongroundend.unity3d
+12-11 19:44:54.934  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/junlimahjongvotedissolve.unity3d
+12-11 19:44:54.953  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/login.unity3d
+12-11 19:44:54.973  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongcards.unity3d
+12-11 19:44:55.000  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectbu.unity3d
+12-11 19:44:55.033  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectchi.unity3d
+12-11 19:44:55.066  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectfangpaodh.unity3d
+12-11 19:44:55.100  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectgang.unity3d
+12-11 19:44:55.134  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffecthu.unity3d
+12-11 19:44:55.166  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectpeng.unity3d
+12-11 19:44:55.203  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/mahjongeffectzimo.unity3d
+12-11 19:44:55.235  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/main.unity3d
+12-11 19:44:55.266  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/marquee.unity3d
+12-11 19:44:55.284  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/playermsgs.unity3d
+12-11 19:44:55.316  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/recharge.unity3d
+12-11 19:44:55.335  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/rechargerecord.unity3d
+12-11 19:44:55.367  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/record.unity3d
+12-11 19:44:55.384  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/rule.unity3d
+12-11 19:44:55.419  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/service.unity3d
+12-11 19:44:55.434  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/share.unity3d
+12-11 19:44:55.467  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsiduchat.unity3d
+12-11 19:44:55.501  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsiducreate.unity3d
+12-11 19:44:55.517  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidudesktop.unity3d
+12-11 19:44:55.537  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidudissolve.unity3d
+12-11 19:44:55.569  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidugame.unity3d
+12-11 19:44:55.616  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidugametexiao.unity3d
+12-11 19:44:55.649  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsiduonlineplayers.unity3d
+12-11 19:44:55.668  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsiduplayerinfo.unity3d
+12-11 19:44:55.684  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidurecord.unity3d
+12-11 19:44:55.720  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shengsidusetting.unity3d
+12-11 19:44:55.738  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuicreate.unity3d
+12-11 19:44:55.752  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigame.unity3d
+12-11 19:44:55.784  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigamepaizhuokaishidonghua-01.unity3d
+12-11 19:44:55.818  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigamepaizuokaisdh-1.unity3d
+12-11 19:44:55.851  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigamequanleida01.unity3d
+12-11 19:44:55.883  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigamequanleida02.unity3d
+12-11 19:44:55.917  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuigamequanleida03.unity3d
+12-11 19:44:56.032  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuiother.unity3d
+12-11 19:44:56.066  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuiplayerinfo.unity3d
+12-11 19:44:56.082  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuiplayers.unity3d
+12-11 19:44:56.117  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/shisanshuismallcalculate.unity3d
+12-11 19:44:56.150  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/tiles
+12-11 19:44:56.202  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/tiles.manifest
+12-11 19:44:56.216  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/tiles.unity3d
+12-11 19:44:56.252  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/update.unity3d
+12-11 19:44:56.267  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaicreate.unity3d
+12-11 19:44:56.284  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaigame.unity3d
+12-11 19:44:56.301  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaiinvite.unity3d
+12-11 19:44:56.320  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaijoin.unity3d
+12-11 19:44:56.334  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaiplayerinfo.unity3d
+12-11 19:44:56.351  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapairesult.unity3d
+12-11 19:44:56.367  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapairule.unity3d
+12-11 19:44:56.403  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/atlas/xiapaiset.unity3d
+12-11 19:44:56.434  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/auto_btn.png
+12-11 19:44:56.469  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp2_1.png
+12-11 19:44:56.485  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp2_2.png
+12-11 19:44:56.502  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp2_ring.png
+12-11 19:44:56.549  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp2_start.png
+12-11 19:44:56.587  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp_1.png
+12-11 19:44:56.601  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp_2.png
+12-11 19:44:56.619  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp_3.png
+12-11 19:44:56.634  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp_ring.png
+12-11 19:44:56.670  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/bp_start.png
+12-11 19:44:56.702  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/club_bg1.jpg
+12-11 19:44:56.734  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/club_bg2.jpg
+12-11 19:44:56.767  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/home_bg.png
+12-11 19:44:56.819  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/login_bg.jpg
+12-11 19:44:56.851  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/logo.png
+12-11 19:44:56.883  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/manual_btn.png
+12-11 19:44:56.901  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld1_launcher.png
+12-11 19:44:56.919  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld1_rocket.png
+12-11 19:44:56.934  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_bomb.png
+12-11 19:44:56.951  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e1.png
+12-11 19:44:56.968  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e2.png
+12-11 19:44:56.984  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e3.png
+12-11 19:44:57.001  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e4.png
+12-11 19:44:57.018  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e5.png
+12-11 19:44:57.050  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_e6.png
+12-11 19:44:57.084  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_s1.png
+12-11 19:44:57.120  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/qld2_s2.png
+12-11 19:44:57.151  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/table1.png
+12-11 19:44:57.185  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/table2.png
+12-11 19:44:57.217  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/table3.png
+12-11 19:44:57.221   510  3873 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 2000; state: ENABLED
+12-11 19:44:57.222   510  3873 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 2000; state: DISABLED
+12-11 19:44:57.399   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 19:44:57.399  4600  4600 I Gralloc4: mapper 4.x is not supported
+12-11 19:44:57.407  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/table33.png
+12-11 19:44:57.407  4600  4600 D HostConnection: createUnique: call
+12-11 19:44:57.408  4600  4600 D HostConnection: HostConnection::get() New Host Connection established 0xf6700ef0, tid 4600
+12-11 19:44:57.443  4600  4600 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 19:44:57.478  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/table4.png
+12-11 19:44:57.500  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/title_shisanshui.png
+12-11 19:44:57.525  1735  2086 I TelephonySpam: TelephonySpamChimeraService - Running Telephony Spam Chimera Service
+12-11 19:44:57.535  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/custom/title_xiapai.png
+12-11 19:44:57.559  4608  4610 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 19:44:57.564  1366  3776 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-swiftshader-one-frame.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 19:44:57.568  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/font/tongyongziti.unity3d
+12-11 19:44:57.575  1366  3776 W ModernMediaScanner: Failed to visit /sdcard/xxf-swiftshader-one-frame.png: java.nio.file.AccessDeniedException: /sdcard/xxf-swiftshader-one-frame.png
+12-11 19:44:57.585  1366  3776 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 12ms, 0 inserts 0 updates 0 deletes
+12-11 19:44:57.560  1366  1366 W com.google.android.providers.media.module: type=1400 audit(0.0:28): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 19:44:57.596  1366  3776 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-swiftshader-one-frame.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 19:44:57.568  1366  1366 W com.google.android.providers.media.module: type=1400 audit(0.0:29): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 19:44:57.568  1366  1366 W com.google.android.providers.media.module: type=1400 audit(0.0:30): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 19:44:57.613  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/lua/Main.lua
+12-11 19:44:57.568  1366  1366 W com.google.android.providers.media.module: type=1400 audit(0.0:31): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 19:44:57.568  1366  1366 I chatty  : uid=10163(com.google.android.providers.media.module) identical 1 line
+12-11 19:44:57.568  1366  1366 W com.google.android.providers.media.module: type=1400 audit(0.0:33): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=26698 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 19:44:57.652  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/lua/event.lua
+12-11 19:44:57.671  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/lua/eventlib.lua
+12-11 19:44:57.706  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/lua/events.lua
+12-11 19:44:57.696     0     0 D logd    : logdr: UID=2000 GID=2000 PID=4614 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-11 19:44:57.720  4297  4396 I Unity   : 正在解包文件:>jar:file:///data/app/~~FjSbeTvFQblfiBlXdUNU4w==/com.xilaifeng.app-yz3-CYvDWgmFXrH37Wq33A==/base.apk!/assets/lua/list.lua

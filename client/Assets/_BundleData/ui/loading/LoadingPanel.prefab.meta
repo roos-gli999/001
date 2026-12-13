@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 49bedf54eeccd55428e3741d524545ae
+timeCreated: 1796992317
+licenseType: Free
+PrefabImporter:
+  externalObjects: {}
+  addedObjectFileIDs:
+  isPrefabVariant: 0
+  variantParentGUID: 00000000000000000000000000000000
+  userData:
+  assetBundleName: ui/loading.unity3d
+  assetBundleVariant:

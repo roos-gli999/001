@@ -1,0 +1,5 @@
+artfont/score1font.unity3d
+artfont/score2font.unity3d
+atlas/common.unity3d
+atlas/shisanshuiother.unity3d
+atlas/shisanshuismallcalculate.unity3d

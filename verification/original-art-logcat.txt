@@ -1,0 +1,280 @@
+﻿--------- beginning of main
+12-11 13:50:44.309   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 13:50:44.853  4429  7726 I adbd    : host-33: read thread spawning
+12-11 13:50:44.854  4429  7727 I adbd    : host-33: write thread spawning
+12-11 13:50:44.854  4429  4429 I adbd    : host-33: already offline
+12-11 13:50:44.854  4429  4429 I adbd    : authentication not required
+12-11 13:50:46.327   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+--------- beginning of system
+12-11 13:50:47.100   482  2580 I ActivityManager: Force stopping com.xilaifeng.app appid=10168 user=0: from pid 7737
+12-11 13:50:47.101   482  2580 I ActivityManager: Killing 7635:com.xilaifeng.app/u0a168 (adj 0): stop com.xilaifeng.app due to from pid 7737
+12-11 13:50:47.103   482  2580 W ActivityTaskManager: Force removing ActivityRecord{28a52e4 u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t23 f}}: app died, no saved state
+12-11 13:50:47.117   345   345 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 13:50:47.117   345   345 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 13:50:47.118   287   330 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 13:50:47.134   287   330 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 13:50:47.136  7737  7739 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:47.151   287   330 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 13:50:47.157   851   851 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 13:50:47.167   287   330 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 13:50:47.217   482  2707 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-11 13:50:47.217   482  2707 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+--------- beginning of kernel
+12-11 13:50:47.332     0     0 I binder_alloc: 7635: binder_alloc_buf, no vma
+12-11 13:50:47.334     0     0 I binder  : 482:2707 transaction failed 29189/-3, size 116-0 line 3226
+12-11 13:50:47.370   482  2707 W InputMethodManagerService: Got RemoteException sending setActive(false) notification to pid 7635 uid 10168
+12-11 13:50:47.392   482   506 W ActivityManager: setHasOverlayUi called on unknown pid: 7635
+12-11 13:50:47.200   287   330 I chatty  : uid=1000(system) HwBinder:287_2 identical 2 lines
+12-11 13:50:47.218   287   330 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 13:50:47.393   270   270 I Zygote  : Process 7635 exited due to signal 9 (Killed)
+12-11 13:50:47.371     0     0 I binder  : undelivered transaction 922907, process died.
+12-11 13:50:47.421  1252  1394 W InputMethodWrapper: Session is already finished: android.inputmethodservice.IInputMethodSessionWrapper@de61c7c
+12-11 13:50:47.430   482   514 I libprocessgroup: Successfully killed process cgroup uid 10168 pid 7635 in 327ms
+12-11 13:50:47.532  1606  1958 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-11 13:50:47.592  1606  1932 W LocationOracle: No location history returned by ContextManager
+12-11 13:50:47.598   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.800} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:47.600   482   506 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827}
+12-11 13:50:47.615   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.800} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:47.644   482   506 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827} for displayId=0
+12-11 13:50:47.645   482   506 V ActivityTaskManager: Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827}
+12-11 13:50:47.645   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:47.653  1252  1252 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1401 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.842}
+12-11 13:50:47.655  1252  1252 W KeyboardModeManager: KeyboardModeManager.reloadOrientationAwareData():457 reloadOrientationAwareData() : orientation = 1
+12-11 13:50:47.680  1252  1252 W KeyboardModeManager: KeyboardModeManager.setInputView():302 setInputView() : inputView = null
+12-11 13:50:47.681  1252  1252 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1171 Apply keyboard theme: theme_border_stylesheet_googleblue_materiallight_assets:theme_package_metadata_google_blue_light.binarypb_port
+12-11 13:50:47.706   482   588 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-11 13:50:47.720  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:47.720  1252  1252 I chatty  : uid=10145(com.google.android.inputmethod.latin) identical 4 lines
+12-11 13:50:47.720  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:47.728   482   506 I InputManager-JNI: Viewport [0] to add: local:8141603649153536, isActive: true
+12-11 13:50:47.735   482   568 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-11 13:50:47.740   482   568 I InputReader: Device reconfigured: id=14, name='virtio_input_multi_touch_1', size 1080x1920, orientation 0, mode 1, display id 0
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.740   482   568 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:47.850  1252  1252 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():128 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-11 13:50:47.857  7742  7742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-11 13:50:47.870  1606  1606 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-11 13:50:47.871  1252  1252 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-11 13:50:47.877  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:47.878  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:47.889   653  1339 D HostConnection: HostConnection::get() New Host Connection established 0xea966c70, tid 1339
+12-11 13:50:47.891   653  1339 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:50:47.905  7742  7742 I AndroidRuntime: Using default boot image
+12-11 13:50:47.907  1606  1933 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-11 13:50:47.908   653  1339 D EGL_emulation: eglCreateContext: 0xea964f20: maj 3 min 0 rcv 3
+12-11 13:50:47.908   653  1339 D EGL_emulation: eglMakeCurrent: 0xea964f20: ver 3 0 (tinfo 0xb70a6310) (first time)
+12-11 13:50:47.909  7742  7742 I AndroidRuntime: Leaving lock profiling enabled
+12-11 13:50:47.915  7742  7742 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 13:50:47.928  1606  1958 I TngMinusOneSync: Syncing TNG:-1
+12-11 13:50:47.938  1099  1917 W GCoreFlp: No location to return for getLastLocation()
+12-11 13:50:47.956   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:50:47.969   373   426 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:50:47.969   373   426 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:50:47.970   482   497 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:48.000   653   653 I OpaEnabledReceiver: Dispatching OPA eligble = false; AGSA = true; OPA enabled = false
+12-11 13:50:48.000   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:50:48.000   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:50:48.085   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:50:48.245  7742  7742 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 13:50:48.245  7742  7742 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-11 13:50:48.256  7742  7742 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-11 13:50:48.257  7742  7742 I app_process: The ClassLoaderContext is a special shared library.
+12-11 13:50:48.273  7742  7742 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-11 13:50:48.279  7742  7742 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-11 13:50:48.281  7742  7742 W Monkey  : args: [-p, com.xilaifeng.app, -c, android.intent.category.LAUNCHER, 1]
+12-11 13:50:48.284  7742  7742 W Monkey  :  arg: "-p"
+12-11 13:50:48.284  7742  7742 W Monkey  :  arg: "com.xilaifeng.app"
+12-11 13:50:48.284  7742  7742 W Monkey  :  arg: "-c"
+12-11 13:50:48.284  7742  7742 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-11 13:50:48.286  7742  7742 W Monkey  :  arg: "1"
+12-11 13:50:48.286  7742  7742 W Monkey  : data="com.xilaifeng.app"
+12-11 13:50:48.287  7742  7742 W Monkey  : data="android.intent.category.LAUNCHER"
+12-11 13:50:48.311   482   512 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{a61e8f1 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{c0fccd6 7742 (unknown name)/0/u-1 remote:770527b}: process gone or crashing
+12-11 13:50:48.322   482   506 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-11 13:50:48.322   482  3273 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 13:50:48.331   389   389 I perfetto: ing_service_impl.cc:758 Configured tracing session 14, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 13:50:48.332   380   380 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=14)
+12-11 13:50:48.340   482   506 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10168; state: DISABLED
+12-11 13:50:48.340   482   513 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10168; state: ENABLED
+12-11 13:50:48.339     0     0 W perfetto: enabled ftrace
+12-11 13:50:48.354   380   380 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-11 13:50:48.356  7742  7742 I Monkey  : Events injected: 1
+12-11 13:50:48.380   270   270 D Zygote  : Forked child process 7768
+12-11 13:50:48.381   482   504 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{39987c8 u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0xfbf915e
+12-11 13:50:48.386   482   513 I ActivityManager: Start proc 7768:com.xilaifeng.app/u0a168 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 13:50:48.392   482   513 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-11 13:50:48.396  7768  7768 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 13:50:48.397  7768  7768 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 13:50:48.412  7742  7742 I Monkey  : ## Network stats: elapsed time=67ms (0ms mobile, 0ms wifi, 67ms not connected)
+12-11 13:50:48.445  7742  7742 I app_process: System.exit called, status: 0
+12-11 13:50:48.445  7742  7742 I AndroidRuntime: VM exiting with result code 0.
+12-11 13:50:48.679  4429  4435 I adbd    : jdwp connection from 7768
+12-11 13:50:48.767  7768  7768 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 13:50:48.964   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:48.965   482   506 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.853}
+12-11 13:50:48.977   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.827} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:48.979   482   506 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.853} for displayId=0
+12-11 13:50:48.979   482   506 V ActivityTaskManager: Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.853}
+12-11 13:50:48.980   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.853} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:50:48.768  7768  7768 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 13:50:48.996  1252  1252 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1401 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.869}
+12-11 13:50:48.996  1252  1252 W KeyboardModeManager: KeyboardModeManager.reloadOrientationAwareData():457 reloadOrientationAwareData() : orientation = 2
+12-11 13:50:48.999  1252  1252 W KeyboardModeManager: KeyboardModeManager.setInputView():302 setInputView() : inputView = null
+12-11 13:50:49.015  1252  1252 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1171 Apply keyboard theme: theme_border_stylesheet_googleblue_materiallight_assets:theme_package_metadata_google_blue_light.binarypb_land
+12-11 13:50:49.022  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:49.025  1252  1252 I chatty  : uid=10145(com.google.android.inputmethod.latin) identical 4 lines
+12-11 13:50:49.026  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:49.043   482   588 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-11 13:50:49.043   482   506 I InputManager-JNI: Viewport [0] to add: local:8141603649153536, isActive: true
+12-11 13:50:49.045   482   568 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-11 13:50:49.045   482   568 I InputReader: Device reconfigured: id=14, name='virtio_input_multi_touch_1', size 1080x1920, orientation 1, mode 1, display id 0
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.045   482   568 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.046   482   568 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.046   482   568 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:50:49.065  1252  1252 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():128 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-11 13:50:49.072   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:50:49.075  1252  1252 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-11 13:50:49.077  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:49.077  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:50:49.098   653   954 D EglHelper: createEglContext start
+12-11 13:50:49.126   653   954 D EGL_emulation: eglCreateContext: 0xea967450: maj 3 min 0 rcv 3
+12-11 13:50:49.126   653   954 D EglHelper: createEglContext done
+12-11 13:50:49.126   653   954 D EglHelper: createEglSurface start
+12-11 13:50:49.142   653   954 D EglHelper: createEglSurface done
+12-11 13:50:49.188   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:50:49.227   653   653 I OpaEnabledReceiver: Dispatching OPA eligble = false; AGSA = true; OPA enabled = false
+12-11 13:50:49.227   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:50:49.227   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:50:49.322   482  3661 D WifiNl80211Manager: Scan result ready event
+12-11 13:50:49.322   482  3661 D WifiNative: Scan result ready event
+12-11 13:50:49.457  7768  7768 I Mono    : JNI_OnLoad called
+12-11 13:50:49.531   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 13:50:49.532  7768  7768 I Gralloc4: mapper 4.x is not supported
+12-11 13:50:49.535  7768  7768 D HostConnection: createUnique: call
+12-11 13:50:49.535  7768  7768 D HostConnection: HostConnection::get() New Host Connection established 0xea966c70, tid 7768
+12-11 13:50:49.552  7768  7768 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:50:49.641   482   511 W system_server: Failed to determine oat file name for dex location /data/app/~~nqY7cebG6FB26hoUIHiurw==/com.xilaifeng.app-E2tB60nh8v63aPwnrQYtRw==/base.apk: Dalvik cache directory does not exist
+12-11 13:50:49.641   482   511 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 13:50:49.642   482   506 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-11 13:50:49.662   482   511 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +1s317ms
+12-11 13:50:49.867  1606  7559 I PBSessionCacheImpl: Deleted sessionId[7065059686940001] from persistence.
+12-11 13:50:49.991  1606  1958 W SearchServiceCore: Abort, client detached.
+12-11 13:50:50.040  7768  7794 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 13:50:50.207   482  1829 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:50.318  7768  7794 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2986mb
+12-11 13:50:50.319  7768  7794 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 13:50:50.330  7768  7794 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 13:50:50.331  7768  7794 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 13:50:51.950  7768  7794 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 13:50:51.999  7768  7794 I chatty  : uid=10168(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 13:50:51.999  7768  7794 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 13:50:52.159  7768  7794 I Unity   : Company Name: xilaifeng
+12-11 13:50:52.159  7768  7794 I Unity   : Product Name: 喜相逢
+12-11 13:50:52.168  7768  7794 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 13:50:52.169  7768  7794 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 13:50:52.171  7768  7794 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 13:50:52.188  7768  7794 D HostConnection: HostConnection::get() New Host Connection established 0xea952140, tid 7794
+12-11 13:50:52.191  7768  7794 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:50:52.192   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 13:50:52.193  7768  7794 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 13:50:52.194  7768  7794 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 13:50:52.194  7768  7794 E EGL_emulation: tid 7794: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 13:50:52.209  7768  7794 D EGL_emulation: eglCreateContext: 0xea951c00: maj 3 min 0 rcv 3
+12-11 13:50:52.210  7768  7794 D EGL_emulation: eglMakeCurrent: 0xea951c00: ver 3 0 (tinfo 0xeacb43b0) (first time)
+12-11 13:50:52.241  7768  7794 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-11 13:50:52.242  7768  7794 D Unity   : D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-11 13:50:52.279  7768  7821 I SwappyDisplayManager: Starting looper thread
+12-11 13:50:52.435   482  1829 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:52.435   482  1829 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:52.436   482  4015 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:52.436   482  4015 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:52.456   373  4221 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 13:50:52.457   373  4221 D AF::TrackHandle: OpPlayAudio: track:69 usage:1 not muted
+12-11 13:50:52.461  7768  7825 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 13:50:52.461  7768  7825 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 13:50:52.462   373   549 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:50:52.462   373   549 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:50:52.464   482  4015 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:52.472  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 13:50:52.472  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 13:50:52.554   373   438 D AudioFlinger: mixer(0xec4ee030) throttle end: throttle time(37)
+12-11 13:50:53.335   380   380 I perfetto: probes_producer.cc:329  Producer stop (id=14)
+12-11 13:50:53.336   380   380 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 13:50:53.321     0     0 W perfetto: disabled ftrace
+12-11 13:50:53.337   389   389 I perfetto: ng_service_impl.cc:1948 Tracing session 14 ended, total sessions:0
+12-11 13:50:53.337   397  7764 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1796997053337738500.perfetto_trace.pb
+12-11 13:50:54.390  7768  7794 I MONO    : Getting locale
+12-11 13:50:54.393  7768  7794 I Mono    : Locale en-US
+12-11 13:50:54.821  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 13:50:54.821  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 13:50:55.310  7768  7794 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 13:50:55.441   482  4015 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:50:55.797  7768  7822 D HostConnection: HostConnection::get() New Host Connection established 0xea95c400, tid 7822
+12-11 13:50:55.803  7768  7822 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:50:55.882   345   370 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 13:50:55.884   482   506 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 13:50:56.015   482   511 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +7s693ms
+12-11 13:50:57.688  7768  7794 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10168; state: ENABLED
+12-11 13:50:57.695   482  4015 W SensorService: sensor 00000000 already enabled in connection 0xeaa04070 (ignoring)
+12-11 13:50:58.388  7768  7794 I Unity   : [CanvasSetup] UI Canvas ready: active=True, size=(1920.00, 1080.00)
+12-11 13:51:00.005   653   653 D KeyguardClockSwitch: Updating clock: 151
+12-11 13:51:00.661  7768  7794 I Unity   : 13:51:00.294-1: Init lua state cost: 1.56297
+12-11 13:51:03.893  7768  7794 I Unity   : 13:51:03.890-1: Register lua type cost time: 3.169641
+12-11 13:51:07.783   373   438 D AF::Track: interceptBuffer: took 864us to intercept 0 tracks
+12-11 13:51:08.187  7768  7794 I Unity   : 13:51:08.186-2: LuaState start
+12-11 13:51:08.280  7768  7794 I Unity   : 13:51:08.278-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 13:51:08.286  7768  7794 I Unity   : 13:51:08.281-2: os: Linux, arch: arm
+12-11 13:51:08.568  7768  7794 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 13:51:08.571  7768  7794 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 13:51:08.572  7768  7794 I Unity   : [LuaTableCompat] DOBlendableMoveBy registered
+12-11 13:51:08.579  7768  7794 I Unity   : 13:51:08.574-2: [LuaTableCompat] loaded
+12-11 13:51:08.584  7768  7794 I Unity   : [LuaTableCompat] Init complete
+12-11 13:51:08.631  7768  7794 I Unity   : 13:51:08.630-2: logic start
+12-11 13:51:08.984  7768  7794 W Unity   : lua-> LuaFramework InitOK--->>>
+12-11 13:51:18.307  7768  7794 I Unity   : BUNDLE_DIAG 已写入: /storage/emulated/0/Android/data/com.xilaifeng.app/files/bundle_diag.txt ok=287 fail=0/287
+12-11 13:51:18.307  7768  7794 I Unity   : PreloadAllBundles 预加载完成: 287 个bundle
+12-11 13:51:18.380   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 0 events previously dropped
+12-11 13:51:20.391  7768  7794 I Unity   : [PanelMgr] 面板实例化: LoginPanel, active=True, canvas=True
+12-11 13:51:20.397  7768  7794 I Unity   : 13:51:20.397-2: Lua function LoginPanel.Awake not exists
+12-11 13:51:20.401   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 13:51:20.797  7768  7794 I Unity   : [Editor] luaEditor-> [版本号] 登录页显示 版本号V:1.4.52
+12-11 13:51:20.882  7768  7794 I Unity   : [Editor] luaEditor-> [LoginUI] ShowViewByArgs active=true root=true
+12-11 13:51:20.898  7768  7794 W Unity   : lua-> Start lua--->>LoginPanel
+12-11 13:51:20.911  7768  7794 I Unity   : [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 13:51:21.080  7768  7794 I Unity   : [PanelMgr] 面板实例化: MarqueePanel, active=True, canvas=True
+12-11 13:51:21.100  7768  7794 I Unity   : 13:51:21.91-2: Lua function MarqueePanel.Awake not exists
+12-11 13:51:21.174  7768  7794 I Unity   : [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 13:51:21.245  7768  7794 W Unity   : lua-> Start lua--->>LoginPanel
+12-11 13:51:21.252  7768  7794 I Unity   : [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 13:51:22.420   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 13:51:30.501   482   556 I chatty  : uid=1000(system) SensorService identical 4 lines
+12-11 13:51:32.521   482   556 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 13:51:33.610   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 13:51:33.612  7839  7839 I Gralloc4: mapper 4.x is not supported
+12-11 13:51:33.618  7839  7839 D HostConnection: createUnique: call
+12-11 13:51:33.618  7839  7839 D HostConnection: HostConnection::get() New Host Connection established 0xed240630, tid 7839
+12-11 13:51:33.621  7839  7839 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:51:33.767  1399  3695 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-original-art.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 13:51:33.774  7843  7845 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:51:33.760     0     0 W audit   : audit_lost=17 audit_rate_limit=5 audit_backlog_limit=64
+12-11 13:51:33.762     0     0 E audit   : rate limit exceeded
+12-11 13:51:33.777  1399  3695 W ModernMediaScanner: Failed to visit /sdcard/xxf-original-art.png: java.nio.file.AccessDeniedException: /sdcard/xxf-original-art.png
+12-11 13:51:33.778  1399  3695 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 4ms, 0 inserts 0 updates 0 deletes
+12-11 13:51:33.779  1399  3695 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-original-art.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 13:51:33.764  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:208): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:51:33.859     0     0 D logd    : logdr: UID=0 GID=0 PID=7847 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

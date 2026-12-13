@@ -1,0 +1,371 @@
+--------- beginning of main
+12-11 17:56:34.699   504   569 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+12-11 17:56:35.573  4989  4989 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 17:56:35.575  4989  5783 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:35.589  4989  4989 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 17:56:36.361   504   906 W system_server: Long monitor contention with owner PackageInstaller (560) at boolean com.android.server.pm.PackageInstallerSession.streamValidateAndCommit()(PackageInstallerSession.java:1432) waiters=0 in int com.android.server.pm.PackageInstallerSession.getInstallerUid() for 298ms
+12-11 17:56:36.506   504   906 W system_server: Long monitor contention with owner PackageInstaller (560) at void com.android.server.pm.PackageInstallerSession.handleInstall()(PackageInstallerSession.java:1714) waiters=0 in android.content.pm.PackageInstaller$SessionInfo com.android.server.pm.PackageInstallerSession.generateInfoInternal(boolean, boolean) for 143ms
+--------- beginning of system
+12-11 17:56:36.520   504   586 W RuleEvaluation: Integrity rule files are not available.
+12-11 17:56:36.521   504   552 I PackageManager: Integrity check passed for file:///data/app/vmdl982182561.tmp
+12-11 17:56:36.550   504   536 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=-1: installPackageLI
+12-11 17:56:36.551   504   536 I ActivityManager: Killing 11992:com.xilaifeng.app/u0a169 (adj 0): stop com.xilaifeng.app due to installPackageLI
+12-11 17:56:36.552   504   552 I PackageManager: Update package com.xilaifeng.app code path from /data/app/~~S1RUgZvvzrmM6hUp27H5iQ==/com.xilaifeng.app-pkGCY5DHKdAFmRL2DYTGUQ== to /data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==; Retain data and using new
+12-11 17:56:36.553   504   552 I PackageManager: Update package com.xilaifeng.app resource path from /data/app/~~S1RUgZvvzrmM6hUp27H5iQ==/com.xilaifeng.app-pkGCY5DHKdAFmRL2DYTGUQ== to /data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==; Retain data and using new
+12-11 17:56:36.553   504   536 W ActivityTaskManager: Force removing ActivityRecord{d3bd79d u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t54 f}}: app died, no saved state
+12-11 17:56:36.554   504   552 D CompatibilityChangeReporter: Compat change id reported: 135549675; UID 10169; state: ENABLED
+12-11 17:56:36.566   336   336 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 17:56:36.566   336   336 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 17:56:36.567   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.579   504  5225 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ], android.os.BinderProxy@233240b)
+12-11 17:56:36.581   504   598 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=73, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] (release request)
+12-11 17:56:36.583   504   552 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+--------- beginning of kernel
+12-11 17:56:36.568     0     0 I binder  : undelivered transaction 2460322, process died.
+12-11 17:56:36.583   504   552 D PackageManager: Clear ephemeral installer activity
+12-11 17:56:36.584   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.584   292   292 I Zygote  : Process 11992 exited due to signal 9 (Killed)
+12-11 17:56:36.587   504   538 I libprocessgroup: Successfully killed process cgroup uid 10169 pid 11992 in 34ms
+12-11 17:56:36.593   504   527 W ActivityManager: setHasOverlayUi called on unknown pid: 11992
+12-11 17:56:36.596   664   664 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 17:56:36.596   843   843 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 17:56:36.596   843   843 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 17:56:36.599   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.600   504   552 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/base.apk pkg=com.xilaifeng.app isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/oat classLoaderContext=PCL[]{}
+12-11 17:56:36.600   664   664 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@f3d0bee mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 17:56:36.600   418   557 V installd: DexInv: --- BEGIN '/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/base.apk' ---
+12-11 17:56:36.608   504   561 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-11 17:56:36.608   504   561 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-11 17:56:36.615   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.625 12100 12100 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86
+12-11 17:56:36.625 12100 12100 W dex2oat32: Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+12-11 17:56:36.625 12100 12100 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-11 17:56:36.626 12100 12100 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-11 17:56:36.629 12100 12100 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-11 17:56:36.632   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.666   309   309 I chatty  : uid=1000(system) composer@2.3-se identical 2 lines
+12-11 17:56:36.682   309   309 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 17:56:36.712 12100 12100 W dex2oat32: Could not reserve sentinel fault page
+12-11 17:56:36.774  1505  2022 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-11 17:56:36.776  1505  1836 W LocationOracle: No location history returned by ContextManager
+12-11 17:56:36.825  1505  1505 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-11 17:56:36.826  1505  1837 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-11 17:56:36.830  1505  2022 I TngMinusOneSync: Syncing TNG:-1
+12-11 17:56:36.830  1132  1942 W GCoreFlp: No location to return for getLastLocation()
+12-11 17:56:36.976 12100 12100 I dex2oat32: dex2oat took 350.929ms (237.017ms cpu) (threads: 4) arena alloc=3432B (3432B) java alloc=310KB (317464B) native alloc=1043KB (1068560B) free=1451KB (1486608B)
+12-11 17:56:36.978   418   557 V installd: DexInv: --- END '/data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/base.apk' (success) ---
+12-11 17:56:36.989   418   557 E installd: Couldn't opendir /data/app/vmdl982182561.tmp: No such file or directory
+12-11 17:56:36.989   418   557 E installd: Failed to delete /data/app/vmdl982182561.tmp: No such file or directory
+12-11 17:56:36.989   504   552 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: pkg removed
+12-11 17:56:36.990  4989  5783 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:36.998  1443  1443 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 17:56:37.014   642   642 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 17:56:37.023  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 17:56:37.023  1443  1443 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 17:56:37.046   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 17:56:37.050   642   642 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 17:56:37.050   642   642 D AvrcpMediaPlayerList: Name of package changed: com.xilaifeng.app
+12-11 17:56:37.052   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 17:56:37.062  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 17:56:37.065   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 17:56:37.065   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 17:56:37.065   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-11 17:56:37.066   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 17:56:37.066   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 17:56:37.066   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 17:56:37.066   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 17:56:37.067   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 17:56:37.068   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 17:56:37.069   504   835 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: from pid 12114
+12-11 17:56:37.124   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 17:56:37.125   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 17:56:37.137  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 17:56:37.140   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 17:56:37.165   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 17:56:37.166   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 17:56:37.182  1540 12129 W SQLiteLog: (28) double-quoted string literal: "com.xilaifeng.app"
+12-11 17:56:37.189   504   504 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AQw
+12-11 17:56:37.198   504   504 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-11 17:56:37.198   504   504 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-11 17:56:37.198   504   504 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-11 17:56:37.213   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 17:56:37.234  1540 12130 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-11 17:56:37.234  1540 12130 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-11 17:56:37.234  1540 12132 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-11 17:56:37.239  3407  7414 I PermissionControllerServiceImpl: Updating user sensitive for uid 10169
+12-11 17:56:37.242   504  5192 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-11 17:56:37.243   504  5192 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@32fb446
+12-11 17:56:37.244  1540  1790 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-11 17:56:37.258  1132 12122 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-11 17:56:37.268  1540 12132 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://fg71PdGWNkv4S_8Hm3DjIx-qsLErBVHrOJkhik0ImZblIhJPw_rlFEA7JlTYJOJXaaX9AleLzgekPsm4AziEvw==@com.xilaifeng.app/ was not found. Marking affiliation data as stale...
+12-11 17:56:37.273 12135 12135 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-11 17:56:37.274   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 17:56:37.275 12135 12135 I AndroidRuntime: Using default boot image
+12-11 17:56:37.275 12135 12135 I AndroidRuntime: Leaving lock profiling enabled
+12-11 17:56:37.279 12135 12135 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 17:56:37.324   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 17:56:37.326   843   843 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 17:56:37.329   843   870 I m.android.phon: IncrementDisableThreadFlip blocked for 7.660ms
+12-11 17:56:37.341 12135 12135 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 17:56:37.341 12135 12135 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-11 17:56:37.344 12135 12135 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-11 17:56:37.349 12135 12135 I app_process: The ClassLoaderContext is a special shared library.
+12-11 17:56:37.354  1540  2168 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-11 17:56:37.371 12135 12135 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-11 17:56:37.375 12135 12135 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-11 17:56:37.376   504   504 W system_server: Long monitor contention with owner android.bg (535) at boolean com.android.server.usage.AppStandbyController.isCarrierApp(java.lang.String)(AppStandbyController.java:1571) waiters=1 in int com.android.server.usage.AppStandbyController.getAppStandbyBucket(java.lang.String, int, long, boolean) for 177ms
+12-11 17:56:37.376   504   514 I system_server: Background concurrent copying GC freed 300089(14MB) AllocSpace objects, 44(2568KB) LOS objects, 50% free, 17MB/34MB, paused 3.262ms total 378.736ms
+12-11 17:56:37.377   504   504 W Looper  : Slow dispatch took 185ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@acbafd7 m=0
+12-11 17:56:37.377   504   504 W Looper  : Slow delivery took 314ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=com.android.server.notification.NotificationManagerService$15@f9790c4 m=0
+12-11 17:56:37.384   504   515 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 17:56:37.385   504   515 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 17:56:37.386 12135 12135 W Monkey  : args: [-p, com.xilaifeng.app, -c, android.intent.category.LAUNCHER, 1]
+12-11 17:56:37.387 12135 12135 W Monkey  :  arg: "-p"
+12-11 17:56:37.387 12135 12135 W Monkey  :  arg: "com.xilaifeng.app"
+12-11 17:56:37.387 12135 12135 W Monkey  :  arg: "-c"
+12-11 17:56:37.387 12135 12135 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-11 17:56:37.387 12135 12135 W Monkey  :  arg: "1"
+12-11 17:56:37.387 12135 12135 W Monkey  : data="com.xilaifeng.app"
+12-11 17:56:37.387 12135 12135 W Monkey  : data="android.intent.category.LAUNCHER"
+12-11 17:56:37.395  1540  8915 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 17:56:37.397   504   524 W Looper  : Slow dispatch took 130ms android.fg h=com.android.server.AppStateTracker$MyHandler c=null m=0
+12-11 17:56:37.400   504   504 W Looper  : Drained
+12-11 17:56:37.423   504   536 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{b482623 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{b691720 12135 (unknown name)/0/u-1 remote:526c2cf}: process gone or crashing
+12-11 17:56:37.434   504  1406 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 17:56:37.434   504   527 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-11 17:56:37.439   395   395 I perfetto: ing_service_impl.cc:758 Configured tracing session 42, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 17:56:37.439   391   391 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=42)
+12-11 17:56:37.442 12135 12135 I Monkey  : Events injected: 1
+12-11 17:56:37.442  1540  8915 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 17:56:37.448   504   527 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 17:56:37.451   504   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 17:56:37.459 12135 12135 I Monkey  : ## Network stats: elapsed time=22ms (0ms mobile, 0ms wifi, 22ms not connected)
+12-11 17:56:37.462   391   391 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-11 17:56:37.451     0     0 W perfetto: enabled ftrace
+12-11 17:56:37.469   292   292 D Zygote  : Forked child process 12163
+12-11 17:56:37.474 12135 12135 I app_process: System.exit called, status: 0
+12-11 17:56:37.474 12135 12135 I AndroidRuntime: VM exiting with result code 0.
+12-11 17:56:37.484   504   537 I ActivityManager: Start proc 12163:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 17:56:37.486 12163 12163 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 17:56:37.487 12163 12163 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 17:56:37.544  1540  2442 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-11 17:56:37.553  1540  9734 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 17:56:37.562  1540  9734 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 17:56:37.679  4677  4683 I adbd    : jdwp connection from 12163
+12-11 17:56:37.715 12163 12163 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 17:56:37.716 12163 12163 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 17:56:37.988 12163 12163 I Mono    : JNI_OnLoad called
+12-11 17:56:38.064   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 17:56:38.064 12163 12163 I Gralloc4: mapper 4.x is not supported
+12-11 17:56:38.065 12163 12163 D HostConnection: createUnique: call
+12-11 17:56:38.100 12163 12163 D HostConnection: HostConnection::get() New Host Connection established 0xf74aa1d0, tid 12163
+12-11 17:56:38.110 12163 12163 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:56:38.159   504   527 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-11 17:56:38.160   504   535 W system_server: Failed to determine oat file name for dex location /data/app/~~OwE6LRhrwMOfApiaCUvbhg==/com.xilaifeng.app-ey5jLaV7Znr0f7xbEwWPdg==/base.apk: Dalvik cache directory does not exist
+12-11 17:56:38.170   504   535 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 17:56:38.171   504   535 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +724ms
+12-11 17:56:38.227  1505 12019 I PBSessionCacheImpl: Deleted sessionId[6620857003632031] from persistence.
+12-11 17:56:38.240  1505  2022 W SearchServiceCore: Abort, client detached.
+12-11 17:56:38.306 12163 12189 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 17:56:38.456  1540  9734 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 17:56:38.466  1540  9734 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-11 17:56:38.471  1540  9734 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 17:56:38.496 12163 12189 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 17:56:38.497 12163 12189 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 17:56:38.502 12163 12189 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 17:56:38.502 12163 12189 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 17:56:38.503  1540  9734 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 17:56:38.515  1540  9734 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 17:56:38.520  1540  9734 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 17:56:39.021   407   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:56:39.021   407   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:56:39.022   504  1376 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:39.585   504  1376 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:39.650   504  1376 D WifiNl80211Manager: Scan result ready event
+12-11 17:56:39.650   504  1376 D WifiNative: Scan result ready event
+12-11 17:56:39.881 12163 12189 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 17:56:39.923 12163 12189 I chatty  : uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 17:56:39.923 12163 12189 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 17:56:40.066 12163 12189 I Unity   : Company Name: xilaifeng
+12-11 17:56:40.066 12163 12189 I Unity   : Product Name: 喜相逢
+12-11 17:56:40.074 12163 12189 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 17:56:40.075 12163 12189 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 17:56:40.076 12163 12189 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 17:56:40.092 12163 12189 D HostConnection: HostConnection::get() New Host Connection established 0xf7493d40, tid 12189
+12-11 17:56:40.095 12163 12189 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:56:40.096   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 17:56:40.097 12163 12189 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 17:56:40.097 12163 12189 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 17:56:40.097 12163 12189 E EGL_emulation: tid 12189: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 17:56:40.142 12163 12189 D EGL_emulation: eglCreateContext: 0xf7492df0: maj 3 min 1 rcv 4
+12-11 17:56:40.162 12163 12189 D EGL_emulation: eglMakeCurrent: 0xf7492df0: ver 3 1 (tinfo 0xf77f5a30) (first time)
+12-11 17:56:40.192 12163 12189 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU
+12-11 17:56:40.193 12163 12189 D Unity   : _YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-11 17:56:40.232 12163 12217 I SwappyDisplayManager: Starting looper thread
+12-11 17:56:40.397   504  1376 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:40.398   504  1376 I chatty  : uid=1000(system) Binder:504_C identical 2 lines
+12-11 17:56:40.399   504  1376 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:40.418   407  1413 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 17:56:40.420   407  1413 D AF::TrackHandle: OpPlayAudio: track:96 usage:1 not muted
+12-11 17:56:40.427 12163 12221 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 17:56:40.427 12163 12221 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 17:56:40.427   407  1413 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:56:40.427   407  1413 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 17:56:40.429   504  1376 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:40.499   407   471 D AudioFlinger: mixer(0xef8e7030) throttle end: throttle time(4)
+12-11 17:56:41.798  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 17:56:41.798  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 17:56:42.256 12163 12189 I MONO    : Getting locale
+12-11 17:56:42.259 12163 12189 I Mono    : Locale en-US
+12-11 17:56:42.446   391   391 I perfetto: probes_producer.cc:329  Producer stop (id=42)
+12-11 17:56:42.447   395   395 I perfetto: ng_service_impl.cc:1948 Tracing session 42 ended, total sessions:0
+12-11 17:56:42.448   420 12159 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797011802447889400.perfetto_trace.pb
+12-11 17:56:42.449   391   391 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 17:56:42.438     0     0 W perfetto: disabled ftrace
+12-11 17:56:43.087 12163 12189 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 17:56:43.258  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 17:56:43.258  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 17:56:43.366 12163 12218 D HostConnection: HostConnection::get() New Host Connection established 0xf74a9fa0, tid 12218
+12-11 17:56:43.375 12163 12218 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:56:43.404   504  1406 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:56:43.424   336   397 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 17:56:43.424   504   527 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 17:56:43.600   504   535 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +6s166ms
+12-11 17:56:45.429 12163 12189 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 17:56:45.439   504  1406 W SensorService: sensor 00000000 already enabled in connection 0xf75401f0 (ignoring)
+12-11 17:56:47.297   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:56:48.040 12163 12189 I Unity   : 17:56:47.698-1: Init lua state cost: 1.369004
+12-11 17:56:50.778 12163 12189 I Unity   : 17:56:50.775-1: Register lua type cost time: 2.687211
+12-11 17:56:53.886 12163 12189 I Unity   : [LoopDiagCS] AppView.OnGUI entered
+12-11 17:56:54.691 12163 12189 I Unity   : 17:56:54.690-2: LuaState start
+12-11 17:56:54.782 12163 12189 I Unity   : 17:56:54.780-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 17:56:54.786 12163 12189 I Unity   : 17:56:54.784-2: os: Linux, arch: arm
+12-11 17:56:55.059 12163 12189 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 17:56:55.063 12163 12189 W Unity   : [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 17:56:55.064 12163 12189 I Unity   : [LuaTableCompat] DOBlendableMoveBy registered
+12-11 17:56:55.071 12163 12189 I Unity   : 17:56:55.67-2: [LuaTableCompat] loaded
+12-11 17:56:55.076 12163 12189 I Unity   : [LuaTableCompat] Init complete
+12-11 17:56:55.119 12163 12189 I Unity   : 17:56:55.118-2: logic start
+12-11 17:56:55.233   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:56:55.421 12163 12189 W Unity   : lua-> LuaFramework InitOK--->>>
+12-11 17:56:55.503 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: sound/commonbgm
+12-11 17:56:55.510 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/sound/commonbgm.unity3d
+12-11 17:56:57.277 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: ui/login
+12-11 17:56:57.278 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/ui/login.unity3d
+12-11 17:56:57.288 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: atlas/login
+12-11 17:56:57.288 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/atlas/login.unity3d
+12-11 17:56:57.316 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: font/tongyongziti
+12-11 17:56:57.318 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/font/tongyongziti.unity3d
+12-11 17:56:57.488 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: texture/common
+12-11 17:56:57.488 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/texture/common.unity3d
+12-11 17:56:58.687 12163 12189 I Unity   : 17:56:58.686-2: Lua function LoginPanel.Awake not exists
+12-11 17:56:59.051 12163 12189 I Unity   : [Editor] luaEditor-> [版本号] 登录页显示 版本号V:1.4.52
+12-11 17:56:59.093 12163 12189 I Unity   : [Editor] luaEditor-> [LoginUI] ShowViewByArgs active=true root=true
+12-11 17:56:59.099 12163 12189 I Unity   : [LoopDiagCS] CallFunction get LoginPanel.Start
+12-11 17:56:59.101 12163 12189 I Unity   : [LoopDiagCS] CallFunction got LoginPanel.Start null=False
+12-11 17:56:59.101 12163 12189 I Unity   : [LoopDiagCS] CallFunction invoke LoginPanel.Start
+12-11 17:56:59.103 12163 12189 W Unity   : lua-> Start lua--->>LoginPanel
+12-11 17:56:59.113 12163 12189 W Unity   : lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 17:56:59.113 12163 12189 W Unity   : lua-> [LoopDiag] CheckNotice starting coroutine
+12-11 17:56:59.113 12163 12189 I Unity   : [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 17:56:59.164 12163 12189 W Unity   : lua-> [LoopDiag] CheckNotice coroutine yielded
+12-11 17:56:59.170 12163 12189 W Unity   : lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 17:56:59.171 12163 12189 I Unity   : [LoopDiagCS] CallFunction returned LoginPanel.Start
+12-11 17:56:59.174 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: ui/marquee
+12-11 17:56:59.174 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/ui/marquee.unity3d
+12-11 17:56:59.176 12163 12189 I Unity   : [LoopDiagCS] Lazy AssetBundle loading: atlas/marquee
+12-11 17:56:59.176 12163 12189 I Unity   : LoadAssetBundle::>> /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/atlas/marquee.unity3d
+12-11 17:56:59.297 12163 12189 I Unity   : 17:56:59.296-2: Lua function MarqueePanel.Awake not exists
+12-11 17:56:59.302 12163 12189 I Unity   : [LoopDiagCS] CallFunction get MarqueePanel.Start
+12-11 17:56:59.303 12163 12189 I Unity   : [LoopDiagCS] CallFunction got MarqueePanel.Start null=False
+12-11 17:56:59.304 12163 12189 I Unity   : [LoopDiagCS] CallFunction invoke MarqueePanel.Start
+12-11 17:56:59.312 12163 12189 I Unity   : [LoopDiagCS] CallFunction returned MarqueePanel.Start
+12-11 17:56:59.313 12163 12189 I Unity   : [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 17:56:59.357 12163 12189 I Unity   : [LoopDiagCS] LateUpdate enter 1
+12-11 17:56:59.359 12163 12189 W Unity   : lua-> [LoopDiag] LateUpdate 1
+12-11 17:56:59.359 12163 12189 W Unity   : lua-> [LoopDiag] after LateUpdateBeat
+12-11 17:56:59.361 12163 12189 W Unity   : lua-> [LoopDiag] after CoUpdateBeat
+12-11 17:56:59.362 12163 12189 W Unity   : lua-> [LoopDiag] after SetFrameCount
+12-11 17:56:59.363 12163 12189 I Unity   : [LoopDiagCS] LuaLateUpdate returned 1 result=0
+12-11 17:56:59.364 12163 12189 I Unity   : [LoopDiagCS] LateUpdate pop returned 1
+12-11 17:56:59.389 12163 12189 I Unity   : [LoopDiagCS] LuaBehaviour.Start enter LoginPanel
+12-11 17:56:59.389 12163 12189 I Unity   : [LoopDiagCS] CallFunction get LoginPanel.Start
+12-11 17:56:59.391 12163 12189 I Unity   : [LoopDiagCS] CallFunction got LoginPanel.Start null=False
+12-11 17:56:59.391 12163 12189 I Unity   : [LoopDiagCS] CallFunction invoke LoginPanel.Start
+12-11 17:56:59.398 12163 12189 W Unity   : lua-> Start lua--->>LoginPanel
+12-11 17:56:59.403 12163 12189 W Unity   : lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 17:56:59.403 12163 12189 W Unity   : lua-> [LoopDiag] CheckNotice already running
+12-11 17:56:59.404 12163 12189 W Unity   : lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 17:56:59.404 12163 12189 I Unity   : [LoopDiagCS] CallFunction returned LoginPanel.Start
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] LuaBehaviour.Start returned LoginPanel
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] LuaBehaviour.Start enter MarqueePanel
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] CallFunction get MarqueePanel.Start
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] CallFunction got MarqueePanel.Start null=False
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] CallFunction invoke MarqueePanel.Start
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] CallFunction returned MarqueePanel.Start
+12-11 17:56:59.405 12163 12189 I Unity   : [LoopDiagCS] LuaBehaviour.Start returned MarqueePanel
+12-11 17:57:00.003   664   664 D KeyguardClockSwitch: Updating clock: 557
+12-11 17:57:00.303 12163 12189 I Unity   : [LoopDiagCS] AppView.OnGUI resourceReady return
+12-11 17:57:00.397 12163 12189 I Unity   : [LoopDiagCS] Update enter 1
+12-11 17:57:00.401 12163 12189 I Unity   : [LoopDiagCS] Update time read 1
+12-11 17:57:00.404 12163 12189 W Unity   : lua-> [LoopDiag] Update 1
+12-11 17:57:00.414 12163 12189 I Unity   : [LoopDiagCS] LuaUpdate returned 1 result=0
+12-11 17:57:00.414 12163 12189 I Unity   : [LoopDiagCS] Update pop returned 1
+12-11 17:57:00.421 12163 12189 I Unity   : [LoopDiagCS] Update collect returned 1
+12-11 17:57:00.422 12163 12189 I Unity   : [LoopDiagCS] LateUpdate enter 2
+12-11 17:57:00.422 12163 12189 W Unity   : lua-> [LoopDiag] FrameTimer before func
+12-11 17:57:00.426 12163 12189 W Unity   : lua-> [LoopDiag] WWW poll 1 isDone=true
+12-11 17:57:00.426 12163 12189 W Unity   : lua-> [LoopDiag] WWW completed, resuming
+12-11 17:57:00.478 12163 12189 I Unity   : [Editor] luaEditor-> [Notice] 返回 error= text={"code":0,"forceUpdate":{"enabled":false,"notice":""},"maintenance":{"enabled":false,"notice":""}}
+12-11 17:57:00.487 12163 12189 I Unity   : [Editor] luaEditor-> [LoginUI] ProceedToLogin begin
+12-11 17:57:00.487 12163 12189 I Unity   : [Editor] luaEditor-> [LoginUI] GetRefreshToken begin
+12-11 17:57:00.492 12163 12189 I Unity   : [Editor] luaEditor-> [LoginUI] GetRefreshToken end token=false
+12-11 17:57:00.492 12163 12189 I Unity   : [Editor] luaEditor-> [LoginUI] ProceedToLogin end
+12-11 17:57:00.492 12163 12189 W Unity   : lua-> [LoopDiag] FrameTimer after func
+12-11 17:57:00.492 12163 12189 I Unity   : [LoopDiagCS] LuaLateUpdate returned 2 result=0
+12-11 17:57:00.492 12163 12189 I Unity   : [LoopDiagCS] LateUpdate pop returned 2
+12-11 17:57:00.585 12163 12189 I Unity   : [LoopDiagCS] Update enter 2
+12-11 17:57:00.585 12163 12189 I Unity   : [LoopDiagCS] Update time read 2
+12-11 17:57:00.586 12163 12189 I Unity   : [LoopDiagCS] LuaUpdate returned 2 result=0
+12-11 17:57:00.586 12163 12189 I Unity   : [LoopDiagCS] Update pop returned 2
+12-11 17:57:00.588 12163 12189 I Unity   : [LoopDiagCS] Update collect returned 2
+12-11 17:57:01.206 12163 12189 I TetheringManager: registerTetheringEventCallback:com.xilaifeng.app
+12-11 17:57:01.207   504  1376 D ConnectivityService: requestNetwork for uid/pid:10169/12163 NetworkRequest [ TRACK_DEFAULT id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ]
+12-11 17:57:01.207   504   598 D ConnectivityService: NetReassign [74 : null → 101]
+12-11 17:57:01.208   504   594 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:57:01.209   504   594 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:57:01.209   843   843 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=74, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] with score 60 and providerId 3
+12-11 17:57:01.212   664   664 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 17:57:01.213   843   843 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 17:57:01.213   843   843 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 17:57:01.215   664   664 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@5188f4c mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 17:57:03.170   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 17:57:03.225 12163 12189 I Unity   : [LoopDiagCS] LateUpdate enter 120
+12-11 17:57:03.226 12163 12189 W Unity   : lua-> [LoopDiag] LateUpdate 120
+12-11 17:57:03.239 12163 12189 I Unity   : [LoopDiagCS] Update enter 120
+12-11 17:57:03.240 12163 12189 W Unity   : lua-> [LoopDiag] Update 120
+12-11 17:57:05.391 12163 12189 I Unity   : [LoopDiagCS] LateUpdate enter 240
+12-11 17:57:05.392 12163 12189 W Unity   : lua-> [LoopDiag] LateUpdate 240
+12-11 17:57:05.410 12163 12189 I Unity   : [LoopDiagCS] Update enter 240
+12-11 17:57:05.410 12163 12189 W Unity   : lua-> [LoopDiag] Update 240
+12-11 17:57:07.539 12163 12189 I Unity   : [LoopDiagCS] LateUpdate enter 360
+12-11 17:57:07.539 12163 12189 W Unity   : lua-> [LoopDiag] LateUpdate 360
+12-11 17:57:07.556 12163 12189 I Unity   : [LoopDiagCS] Update enter 360
+12-11 17:57:07.556 12163 12189 W Unity   : lua-> [LoopDiag] Update 360
+12-11 17:57:07.654   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 17:57:07.655 12229 12229 I Gralloc4: mapper 4.x is not supported
+12-11 17:57:07.658 12229 12229 D HostConnection: createUnique: call
+12-11 17:57:07.659 12229 12229 D HostConnection: HostConnection::get() New Host Connection established 0xeb901120, tid 12229
+12-11 17:57:07.664 12229 12229 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 17:57:07.755 12233 12235 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 17:57:07.755  1443  3985 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-original-canvas.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 17:57:07.752  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:265): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 17:57:07.746     0     0 W audit   : audit_lost=24 audit_rate_limit=5 audit_backlog_limit=64
+12-11 17:57:07.752     0     0 E audit   : rate limit exceeded
+12-11 17:57:07.752  1443  1443 I chatty  : uid=10163(com.google.android.providers.media.module) identical 1 line
+12-11 17:57:07.756  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:267): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 17:57:07.777  1443  3985 W ModernMediaScanner: Failed to visit /sdcard/xxf-original-canvas.png: java.nio.file.AccessDeniedException: /sdcard/xxf-original-canvas.png
+12-11 17:57:07.778  1443  3985 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 22ms, 0 inserts 0 updates 0 deletes
+12-11 17:57:07.780  1443  3985 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-original-canvas.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 17:57:07.756  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:268): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 17:57:07.832     0     0 D logd    : logdr: UID=0 GID=0 PID=12237 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

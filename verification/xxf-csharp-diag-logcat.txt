@@ -1,0 +1,60 @@
+﻿--------- beginning of system
+--------- beginning of main
+--------- beginning of kernel
+12-11 16:02:11.343 I/Unity   ( 5126): MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 16:02:11.526 I/Unity   ( 5126): SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 16:02:11.527 I/Unity   ( 5126): SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 16:02:11.529 I/Unity   ( 5126): ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 16:02:11.529 I/Unity   ( 5126): Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 16:02:13.061 I/Unity   ( 5126): Company Name: xilaifeng
+12-11 16:02:13.061 I/Unity   ( 5126): Product Name: 喜相逢
+12-11 16:02:13.187 D/Unity   ( 5126):  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU
+12-11 16:02:13.187 D/Unity   ( 5126): _YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-11 16:02:19.165 I/Unity   ( 5126): [CanvasSetup] UI Canvas ready: active=True, size=(1024.00, 576.00)
+12-11 16:02:21.210 I/Unity   ( 5126): 16:02:20.871-1: Init lua state cost: 1.393174
+12-11 16:02:23.995 I/Unity   ( 5126): 16:02:23.992-1: Register lua type cost time: 2.732169
+12-11 16:02:27.779 I/Unity   ( 5126): 16:02:27.778-2: LuaState start
+12-11 16:02:27.864 I/Unity   ( 5126): 16:02:27.862-2: ver20100 jit:     false    ARMv7    VFPv3    fold    cse    dce    fwd    dse    narrow    loop    abc    sink    fuse
+12-11 16:02:27.869 I/Unity   ( 5126): 16:02:27.866-2: os: Linux, arch: arm
+12-11 16:02:28.127 W/Unity   ( 5126): [LuaTableCompat] Class not found in registry: UnityEngine.Transform
+12-11 16:02:28.130 W/Unity   ( 5126): [LuaTableCompat] Class not found in registry: UnityEngine.RectTransform
+12-11 16:02:28.130 I/Unity   ( 5126): [LuaTableCompat] DOBlendableMoveBy registered
+12-11 16:02:28.136 I/Unity   ( 5126): 16:02:28.133-2: [LuaTableCompat] loaded
+12-11 16:02:28.141 I/Unity   ( 5126): [LuaTableCompat] Init complete
+12-11 16:02:28.181 I/Unity   ( 5126): 16:02:28.180-2: logic start
+12-11 16:02:28.479 W/Unity   ( 5126): lua-> LuaFramework InitOK--->>>
+12-11 16:02:37.193 I/Unity   ( 5126): BUNDLE_DIAG 已写入: /storage/emulated/0/Android/data/com.xilaifeng.app/files/bundle_diag.txt ok=287 fail=0/287
+12-11 16:02:37.193 I/Unity   ( 5126): PreloadAllBundles 预加载完成: 287 个bundle
+12-11 16:02:39.050 I/Unity   ( 5126): [PanelMgr] 面板实例化: LoginPanel, active=True, canvas=True
+12-11 16:02:39.057 I/Unity   ( 5126): 16:02:39.56-2: Lua function LoginPanel.Awake not exists
+12-11 16:02:39.409 I/Unity   ( 5126): [Editor] luaEditor-> [版本号] 登录页显示 版本号V:1.4.52
+12-11 16:02:39.449 I/Unity   ( 5126): [Editor] luaEditor-> [LoginUI] ShowViewByArgs active=true root=true
+12-11 16:02:39.457 W/Unity   ( 5126): lua-> Start lua--->>LoginPanel
+12-11 16:02:39.467 W/Unity   ( 5126): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 16:02:39.467 W/Unity   ( 5126): lua-> [LoopDiag] CheckNotice starting coroutine
+12-11 16:02:39.467 I/Unity   ( 5126): [Editor] luaEditor-> [Notice] 请求 http://10.0.2.2:8080/api/notice
+12-11 16:02:39.516 W/Unity   ( 5126): lua-> [LoopDiag] CheckNotice coroutine yielded
+12-11 16:02:39.523 W/Unity   ( 5126): lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 16:02:39.606 I/Unity   ( 5126): [PanelMgr] 面板实例化: MarqueePanel, active=True, canvas=True
+12-11 16:02:39.610 I/Unity   ( 5126): 16:02:39.608-2: Lua function MarqueePanel.Awake not exists
+12-11 16:02:39.623 I/Unity   ( 5126): [冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true
+12-11 16:02:39.675 I/Unity   ( 5126): [LoopDiagCS] LuaBehaviour.Start enter
+12-11 16:02:39.678 W/Unity   ( 5126): lua-> Start lua--->>LoginPanel
+12-11 16:02:39.690 W/Unity   ( 5126): lua-> [LoopDiag] LoginPanel.Start version updated
+12-11 16:02:39.691 W/Unity   ( 5126): lua-> [LoopDiag] CheckNotice already running
+12-11 16:02:39.691 W/Unity   ( 5126): lua-> [LoopDiag] LoginPanel.Start notice returned
+12-11 16:02:39.692 I/Unity   ( 5126): [LoopDiagCS] LuaBehaviour.Start returned
+12-11 16:02:39.726 I/Unity   ( 5126): [LoopDiagCS] Update enter 1
+12-11 16:02:39.728 I/Unity   ( 5126): [LoopDiagCS] Update time read 1
+12-11 16:02:39.731 W/Unity   ( 5126): lua-> [LoopDiag] Update 1
+12-11 16:02:39.744 I/Unity   ( 5126): [LoopDiagCS] LuaUpdate returned 1 result=0
+12-11 16:02:39.762 I/Unity   ( 5126): [LoopDiagCS] LateUpdate enter 1
+12-11 16:02:39.764 W/Unity   ( 5126): lua-> [LoopDiag] LateUpdate 1
+12-11 16:02:39.764 W/Unity   ( 5126): lua-> [LoopDiag] after LateUpdateBeat
+12-11 16:02:39.764 W/Unity   ( 5126): lua-> [LoopDiag] FrameTimer before func
+12-11 16:02:39.768 W/Unity   ( 5126): lua-> [LoopDiag] WWW poll 1 isDone=false
+12-11 16:02:39.768 W/Unity   ( 5126): lua-> [LoopDiag] WWW wait return
+12-11 16:02:39.768 W/Unity   ( 5126): lua-> [LoopDiag] FrameTimer after func
+12-11 16:02:39.769 W/Unity   ( 5126): lua-> [LoopDiag] after CoUpdateBeat
+12-11 16:02:39.769 W/Unity   ( 5126): lua-> [LoopDiag] after SetFrameCount
+12-11 16:02:39.769 I/Unity   ( 5126): [LoopDiagCS] LuaLateUpdate returned 1 result=0

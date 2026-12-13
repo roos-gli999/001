@@ -1,0 +1,79 @@
+ManifestFileVersion: 0
+CRC: 3226239421
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 71b1c4851da253ac2f6164ce1c59cfce
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2d8df09e698f722ada1caa03d3413830
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 71b1c4851da253ac2f6164ce1c59cfce
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/TempRawCards/104.png
+- Assets/TempRawCards/211.png
+- Assets/TempRawCards/404.png
+- Assets/TempRawCards/520.png
+- Assets/TempRawCards/206.png
+- Assets/TempRawCards/305.png
+- Assets/TempRawCards/213.png
+- Assets/TempRawCards/523.png
+- Assets/TempRawCards/515.png
+- Assets/TempRawCards/109.png
+- Assets/TempRawCards/208.png
+- Assets/TempRawCards/209.png
+- Assets/TempRawCards/110.png
+- Assets/TempRawCards/411.png
+- Assets/TempRawCards/204.png
+- Assets/TempRawCards/107.png
+- Assets/TempRawCards/412.png
+- Assets/TempRawCards/413.png
+- Assets/TempRawCards/303.png
+- Assets/TempRawCards/113.png
+- Assets/TempRawCards/108.png
+- Assets/TempRawCards/408.png
+- Assets/TempRawCards/210.png
+- Assets/TempRawCards/522.png
+- Assets/TempRawCards/307.png
+- Assets/TempRawCards/410.png
+- Assets/TempRawCards/407.png
+- Assets/TempRawCards/207.png
+- Assets/TempRawCards/111.png
+- Assets/TempRawCards/311.png
+- Assets/TempRawCards/201.png
+- Assets/TempRawCards/301.png
+- Assets/TempRawCards/514.png
+- Assets/TempRawCards/212.png
+- Assets/TempRawCards/304.png
+- Assets/TempRawCards/402.png
+- Assets/TempRawCards/302.png
+- Assets/TempRawCards/406.png
+- Assets/TempRawCards/103.png
+- Assets/TempRawCards/112.png
+- Assets/TempRawCards/401.png
+- Assets/TempRawCards/101.png
+- Assets/TempRawCards/310.png
+- Assets/TempRawCards/308.png
+- Assets/TempRawCards/313.png
+- Assets/TempRawCards/309.png
+- Assets/TempRawCards/405.png
+- Assets/TempRawCards/403.png
+- Assets/TempRawCards/306.png
+- Assets/TempRawCards/202.png
+- Assets/TempRawCards/105.png
+- Assets/TempRawCards/521.png
+- Assets/TempRawCards/106.png
+- Assets/TempRawCards/409.png
+- Assets/TempRawCards/102.png
+- Assets/TempRawCards/312.png
+- Assets/TempRawCards/203.png
+- Assets/TempRawCards/205.png
+Dependencies: []

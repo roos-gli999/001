@@ -1,0 +1,695 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public static class XxfAndroidBuild
+{
+    public static void Build()
+    {
+        const string scene = "Assets/Scenes/SampleScene.unity";
+        string output = Environment.GetEnvironmentVariable("XXF_APK_OUTPUT");
+        if (string.IsNullOrEmpty(output))
+        {
+            output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "build", "xixiangfeng-local.apk"));
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+
+        string jdk = Environment.GetEnvironmentVariable("JAVA_HOME");
+        if (!string.IsNullOrEmpty(jdk))
+        {
+            UnityEditor.Android.AndroidExternalToolsSettings.jdkRootPath = jdk;
+        }
+        string sdk = Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT");
+        if (!string.IsNullOrEmpty(sdk))
+        {
+            UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath = sdk;
+        }
+        string ndk = Environment.GetEnvironmentVariable("ANDROID_NDK_ROOT");
+        if (!string.IsNullOrEmpty(ndk))
+        {
+            UnityEditor.Android.AndroidExternalToolsSettings.ndkRootPath = ndk;
+        }
+
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.Mono2x);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
+        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
+        EditorUserBuildSettings.buildAppBundle = false;
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { scene },
+            locationPathName = output,
+            target = BuildTarget.Android,
+            options = BuildOptions.None
+        };
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new Exception("Android build failed: " + report.summary.result + ", errors=" + report.summary.totalErrors);
+        }
+        Debug.Log("XXF_BUILD_SUCCESS=" + output);
+    }
+
+    private static bool editorFlowActive;
+    private static bool editorFlowFinished;
+    private static bool editorFlowSucceeded;
+    private static double editorFlowStarted;
+    private static double editorFlowNext;
+    private static double editorFlowExitAt;
+    private static double editorFlowSettlementAt;
+    private static int editorFlowStage;
+    private static int editorFlowRounds;
+    private static bool editorFlowStartCaptured;
+    private static bool editorFlowMidCaptured;
+    private static bool editorFlowTrustRequested;
+    private static bool editorFlowSettlementCaptured;
+    private static bool editorFlowSettlementClicked;
+    private static string editorFlowDirectory;
+    private static string editorFlowRunId;
+    private static readonly HashSet<string> editorFlowActionCaptures = new HashSet<string>();
+    private const string EditorFlowSessionKey = "XXF_MJ_EDITOR_FLOW_ACTIVE";
+    private const string EditorFlowRunKey = "XXF_MJ_EDITOR_FLOW_RUN";
+    private const string EditorFlowDirectoryKey = "XXF_MJ_EDITOR_FLOW_DIRECTORY";
+
+    [InitializeOnLoadMethod]
+    private static void ResumeEditorSmokeAfterDomainReload()
+    {
+        if (!SessionState.GetBool(EditorFlowSessionKey, false))
+        {
+            return;
+        }
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+        editorFlowDirectory = SessionState.GetString(EditorFlowDirectoryKey, "");
+        editorFlowRunId = SessionState.GetString(EditorFlowRunKey, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+        editorFlowActionCaptures.Clear();
+        editorFlowActive = true;
+        editorFlowFinished = false;
+        editorFlowSucceeded = false;
+        editorFlowStage = 0;
+        editorFlowRounds = 0;
+        editorFlowStartCaptured = false;
+        editorFlowMidCaptured = false;
+        editorFlowTrustRequested = false;
+        editorFlowSettlementCaptured = false;
+        editorFlowSettlementClicked = false;
+        editorFlowStarted = EditorApplication.timeSinceStartup;
+        editorFlowNext = editorFlowStarted + 5;
+        EditorApplication.update -= EditorSmokeUpdate;
+        EditorApplication.update += EditorSmokeUpdate;
+        Debug.Log("XXF_MJ_FLOW_RESUME=" + editorFlowRunId);
+    }
+
+    public static void RunEditorSmoke()
+    {
+        if (editorFlowActive)
+        {
+            return;
+        }
+
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+        editorFlowDirectory = Environment.GetEnvironmentVariable("XXF_EDITOR_VERIFY_DIR");
+        if (string.IsNullOrEmpty(editorFlowDirectory))
+        {
+            editorFlowDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "verification"));
+        }
+        Directory.CreateDirectory(editorFlowDirectory);
+        editorFlowRunId = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        SessionState.SetBool(EditorFlowSessionKey, true);
+        SessionState.SetString(EditorFlowRunKey, editorFlowRunId);
+        SessionState.SetString(EditorFlowDirectoryKey, editorFlowDirectory);
+        editorFlowActionCaptures.Clear();
+        editorFlowActive = true;
+        editorFlowFinished = false;
+        editorFlowSucceeded = false;
+        editorFlowStage = 0;
+        editorFlowRounds = 0;
+        editorFlowStartCaptured = false;
+        editorFlowMidCaptured = false;
+        editorFlowTrustRequested = false;
+        editorFlowSettlementCaptured = false;
+        editorFlowSettlementClicked = false;
+        editorFlowStarted = EditorApplication.timeSinceStartup;
+        editorFlowNext = editorFlowStarted + 5;
+        EditorApplication.update += EditorSmokeUpdate;
+        Debug.Log("XXF_MJ_FLOW_BEGIN=" + editorFlowRunId);
+        EditorApplication.isPlaying = true;
+    }
+
+    private static void EditorSmokeUpdate()
+    {
+        if (!editorFlowActive)
+        {
+            return;
+        }
+
+        double now = EditorApplication.timeSinceStartup;
+        if (editorFlowFinished)
+        {
+            if (now >= editorFlowExitAt)
+            {
+                editorFlowActive = false;
+                EditorApplication.update -= EditorSmokeUpdate;
+                EditorApplication.Exit(editorFlowSucceeded ? 0 : 2);
+            }
+            return;
+        }
+
+        if (!EditorApplication.isPlaying)
+        {
+            if (now - editorFlowStarted > 120)
+            {
+                FinishEditorFlow(false, "Unity did not enter play mode");
+            }
+            return;
+        }
+        if (now < editorFlowNext)
+        {
+            return;
+        }
+        editorFlowNext = now + 0.25;
+
+        try
+        {
+            UpdateEditorFlow(now);
+            if (!editorFlowFinished && now - editorFlowStarted > 1200)
+            {
+                FinishEditorFlow(false, "Timed out at stage " + editorFlowStage + ", completed rounds=" + editorFlowRounds);
+            }
+        }
+        catch (Exception ex)
+        {
+            FinishEditorFlow(false, ex.ToString());
+        }
+    }
+
+    private static void UpdateEditorFlow(double now)
+    {
+        switch (editorFlowStage)
+        {
+            case 0:
+                if (FindEditorControl("MainPanel/MainHall/Button_Club") != null)
+                {
+                    Debug.Log("XXF_MJ_AUTH=existing-ui-session");
+                    SetEditorFlowStage(1, now, 1);
+                    return;
+                }
+                if (FindEditorControl("LoginPanel/Login/Button_Regist") != null)
+                {
+                    string account = "zp" + DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    SetEditorInput("LoginPanel/Login/InputField_Account", account);
+                    SetEditorInput("LoginPanel/Login/InputField_Password", "Zp123456");
+                    SetEditorToggle("LoginPanel/Login/Toggle_Agree", true);
+                    Debug.Log("XXF_MJ_AUTH=register|" + account);
+                    editorFlowStage = 10;
+                    editorFlowNext = now + 2;
+                }
+                return;
+            case 10:
+                CaptureEditorFlow("01-login");
+                if (ClickEditorControl("LoginPanel/Login/Button_Regist"))
+                {
+                    SetEditorFlowStage(1, now, 4);
+                }
+                return;
+            case 1:
+                if (FindEditorControl("MainPanel/MainHall/Button_Club") != null)
+                {
+                    CaptureEditorFlow("02-main");
+                    SetEditorFlowStage(11, now, 2);
+                }
+                return;
+            case 11:
+                if (ClickEditorControl("MainPanel/MainHall/Button_Club"))
+                {
+                    SetEditorFlowStage(2, now, 4);
+                }
+                return;
+            case 2:
+                if (FindEditorControl("ClubViewPanel/Create_Btn") != null)
+                {
+                    CaptureEditorFlow("03-club-view");
+                    ClickEditorControl("ClubViewPanel/Create_Btn");
+                    SetEditorFlowStage(3, now, 2);
+                }
+                return;
+            case 3:
+                if (FindEditorControl("ClubCreatePanel/Create_Btn") != null)
+                {
+                    SetEditorInput("ClubCreatePanel/Name_Input", "漳浦验收" + editorFlowRunId);
+                    CaptureEditorFlow("04-club-create");
+                    ClickEditorControl("ClubCreatePanel/Create_Btn");
+                    SetEditorFlowStage(4, now, 5);
+                }
+                return;
+            case 4:
+                {
+                    Transform room = FindActiveMahjongRoom();
+                    if (room != null)
+                    {
+                        CaptureEditorFlow("05-club-room");
+                        ClickEditorControl(room.Find("Setting_Btn").gameObject);
+                        SetEditorFlowStage(5, now, 2);
+                    }
+                    else if (ClickClubGameTab("麻将"))
+                    {
+                        SetEditorFlowStage(14, now, 3);
+                    }
+                    return;
+                }
+            case 14:
+                {
+                    Transform room = FindActiveMahjongRoom();
+                    if (room != null)
+                    {
+                        CaptureEditorFlow("05-club-room-mahjong");
+                        ClickEditorControl(room.Find("Setting_Btn").gameObject);
+                        SetEditorFlowStage(5, now, 2);
+                    }
+                    else
+                    {
+                        SetEditorFlowStage(4, now, 1);
+                    }
+                    return;
+                }
+            case 5:
+                if (FindEditorControl("ClubWhichGamePanel/Confirm_Btn") != null)
+                {
+                    SetEditorToggle("ClubWhichGamePanel/ToggleGroup_Games/Toggle2", true);
+                    CaptureEditorFlow("06-game-select");
+                    ClickEditorControl("ClubWhichGamePanel/Confirm_Btn");
+                    SetEditorFlowStage(6, now, 3);
+                }
+                return;
+            case 6:
+                if (FindEditorControl("JunLiMahjongCreatPanel/Button_Create") != null)
+                {
+                    SetEditorToggle("JunLiMahjongCreatPanel/ToggleGroup_Round/Toggle_four", true);
+                    SetEditorToggle("JunLiMahjongCreatPanel/ToggleGroup_Fen/Toggle1", true);
+                    SetEditorInput("JunLiMahjongCreatPanel/LimitEnter_InputF", "0");
+                    SetEditorInput("JunLiMahjongCreatPanel/LimitEnterFaPai_InputF", "0");
+                    SetEditorInput("JunLiMahjongCreatPanel/AutoReady_InputF", "0");
+                    SetEditorSlider("JunLiMahjongCreatPanel/RateNum_Slider", 10f / 15f);
+                    LogEditorControlText("JunLiMahjongCreatPanel/RateNum_Slider/Text_Value", "rate-percent");
+                    CaptureEditorFlow("07-mahjong-settings");
+                    SetEditorFlowStage(16, now, 2);
+                }
+                return;
+            case 16:
+                if (ClickEditorControl("JunLiMahjongCreatPanel/Button_Create"))
+                {
+                    SetEditorFlowStage(7, now, 5);
+                }
+                return;
+            case 7:
+                if (FindEditorControl("JunLiMahjongCreatPanel/Button_Create") == null)
+                {
+                    Transform room = FindActiveMahjongRoom();
+                    if (room != null)
+                    {
+                        CaptureEditorFlow("08-mahjong-configured");
+                        ClickEditorControl(room.Find("Waiting_Btn").gameObject);
+                        SetEditorFlowStage(8, now, 8);
+                    }
+                }
+                return;
+            case 8:
+                if (GameObject.Find("JunLiMahjongGamePanel") != null)
+                {
+                    ClickEditorControl("JunLiMahjongGamePanel/Button_Ready");
+                    SetEditorFlowStage(9, now, 8);
+                }
+                return;
+            case 9:
+                UpdateMahjongGame(now);
+                return;
+            case 12:
+                if (GameObject.Find("JunLiMahjongGameEndPanel") != null)
+                {
+                    DumpEditorPanelText("JunLiMahjongGameEndPanel", "game-end");
+                    CaptureEditorFlow("90-game-end");
+                    FinishEditorFlow(true, "Four real UI rounds completed");
+                }
+                else if (GameObject.Find("ClubRoomPanel") != null && editorFlowRounds >= 4)
+                {
+                    CaptureEditorFlow("90-club-after-game");
+                    FinishEditorFlow(true, "Four real UI rounds completed and returned to club");
+                }
+                return;
+        }
+    }
+
+    private static void UpdateMahjongGame(double now)
+    {
+        GameObject settlement = GameObject.Find("JunLiMahjongRoundEndPanel");
+        if (settlement != null)
+        {
+            if (!editorFlowSettlementCaptured)
+            {
+                editorFlowSettlementCaptured = true;
+                editorFlowSettlementClicked = false;
+                editorFlowSettlementAt = now;
+                editorFlowRounds++;
+                CaptureEditorFlow(string.Format("80-round-{0}-settlement", editorFlowRounds));
+                DumpEditorPanelText("JunLiMahjongRoundEndPanel", "round-" + editorFlowRounds);
+                LogProductionRake(editorFlowRounds);
+                editorFlowNext = now + 2;
+                return;
+            }
+            if (!editorFlowSettlementClicked && now - editorFlowSettlementAt >= 2)
+            {
+                editorFlowSettlementClicked = ClickEditorControl("JunLiMahjongRoundEndPanel/Button_Next");
+                if (editorFlowSettlementClicked && editorFlowRounds >= 4)
+                {
+                    SetEditorFlowStage(12, now, 5);
+                }
+            }
+            return;
+        }
+
+        if (editorFlowSettlementCaptured)
+        {
+            editorFlowSettlementCaptured = false;
+            editorFlowSettlementClicked = false;
+            editorFlowStartCaptured = false;
+            editorFlowMidCaptured = false;
+            editorFlowTrustRequested = false;
+            editorFlowNext = now + 7;
+            return;
+        }
+
+        if (GameObject.Find("JunLiMahjongGamePanel") == null)
+        {
+            return;
+        }
+        if (!editorFlowStartCaptured)
+        {
+            editorFlowStartCaptured = true;
+            CaptureEditorFlow(string.Format("70-round-{0}-start", editorFlowRounds + 1));
+            DumpEditorPanelText("JunLiMahjongGamePanel", "round-" + (editorFlowRounds + 1) + "-start");
+            editorFlowNext = now + 1;
+            return;
+        }
+
+        if (ClickFirstEditorOption("JunLiMahjongGamePanel/Image_Chi/ScrollView_Chi", "Chi"))
+        {
+            editorFlowNext = now + 1;
+            return;
+        }
+        if (ClickFirstEditorOption("JunLiMahjongGamePanel/Image_Gang/ScrollView_Gang", "Gang"))
+        {
+            editorFlowNext = now + 1;
+            return;
+        }
+
+        string[] actions = { "Hu", "Gang", "Peng", "Chi" };
+        foreach (string action in actions)
+        {
+            string path = "JunLiMahjongGamePanel/btns/Button_" + action;
+            if (FindEditorControl(path) != null)
+            {
+                string captureKey = editorFlowRounds + ":" + action;
+                if (editorFlowActionCaptures.Add(captureKey))
+                {
+                    CaptureEditorFlow(string.Format("75-round-{0}-action-{1}", editorFlowRounds + 1, action));
+                }
+                Debug.Log("XXF_MJ_UI_ACTION=" + action + "|round=" + (editorFlowRounds + 1));
+                ClickEditorControl(path);
+                editorFlowNext = now + 1;
+                return;
+            }
+        }
+
+        if (!editorFlowTrustRequested && ClickEditorControl("JunLiMahjongGamePanel/Button_Trusteeship"))
+        {
+            editorFlowTrustRequested = true;
+            Debug.Log("XXF_MJ_UI_TRUSTEESHIP=on|round=" + (editorFlowRounds + 1));
+            editorFlowNext = now + 1;
+            return;
+        }
+        if (!editorFlowMidCaptured && now - editorFlowStarted > 20)
+        {
+            editorFlowMidCaptured = true;
+            CaptureEditorFlow(string.Format("76-round-{0}-playing", editorFlowRounds + 1));
+        }
+    }
+
+    private static bool ClickFirstEditorOption(string path, string action)
+    {
+        GameObject root = FindEditorControl(path);
+        if (root == null)
+        {
+            return false;
+        }
+        Button[] buttons = root.GetComponentsInChildren<Button>(true);
+        foreach (Button button in buttons)
+        {
+            if (button.name == "Button" && button.gameObject.activeInHierarchy && ClickEditorControl(button.gameObject))
+            {
+                CaptureEditorFlow(string.Format("77-round-{0}-option-{1}", editorFlowRounds + 1, action));
+                Debug.Log("XXF_MJ_UI_OPTION=" + action + "|round=" + (editorFlowRounds + 1));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void LogProductionRake(int round)
+    {
+        string dataFile = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "server", "data", "server.json"));
+        if (!File.Exists(dataFile))
+        {
+            Debug.LogWarning("XXF_MJ_RAKE_MISSING=" + dataFile);
+            return;
+        }
+        string contents = File.ReadAllText(dataFile);
+        string clubMarker = "\"clubName\": \"漳浦验收" + editorFlowRunId + "\"";
+        int clubIndex = contents.IndexOf(clubMarker, StringComparison.Ordinal);
+        int rakeIndex = clubIndex >= 0 ? contents.IndexOf("\"rakeTotal\":", clubIndex, StringComparison.Ordinal) : -1;
+        if (rakeIndex < 0)
+        {
+            Debug.LogWarning("XXF_MJ_RAKE_MISSING=club|" + editorFlowRunId);
+            return;
+        }
+        int valueStart = rakeIndex + "\"rakeTotal\":".Length;
+        int valueEnd = valueStart;
+        while (valueEnd < contents.Length && (char.IsDigit(contents[valueEnd]) || contents[valueEnd] == ' '))
+        {
+            valueEnd++;
+        }
+        string value = contents.Substring(valueStart, valueEnd - valueStart).Trim();
+        Debug.Log("XXF_MJ_RAKE=round-" + round + "|rakeTotal=" + value + "|club=漳浦验收" + editorFlowRunId);
+    }
+
+    private static bool ClickClubGameTab(string label)
+    {
+        GameObject club = GameObject.Find("ClubRoomPanel");
+        if (club == null)
+        {
+            return false;
+        }
+        Text[] texts = club.GetComponentsInChildren<Text>(true);
+        foreach (Text text in texts)
+        {
+            if (text.gameObject.activeInHierarchy && text.text == label && text.transform.parent != null)
+            {
+                return ClickEditorControl(text.transform.parent.gameObject);
+            }
+        }
+        return false;
+    }
+
+    private static Transform FindActiveMahjongRoom()
+    {
+        GameObject club = GameObject.Find("ClubRoomPanel");
+        if (club == null)
+        {
+            return null;
+        }
+        Transform[] transforms = club.GetComponentsInChildren<Transform>(true);
+        foreach (Transform item in transforms)
+        {
+            if (item.name != "Mahjong" || !item.gameObject.activeInHierarchy || item.parent == null)
+            {
+                continue;
+            }
+            Transform setting = item.parent.Find("Setting_Btn");
+            Transform waiting = item.parent.Find("Waiting_Btn");
+            if (setting != null && waiting != null && setting.gameObject.activeInHierarchy && waiting.gameObject.activeInHierarchy)
+            {
+                return item.parent;
+            }
+        }
+        return null;
+    }
+
+    private static GameObject FindEditorControl(string path)
+    {
+        GameObject control = GameObject.Find(path);
+        return control != null && control.activeInHierarchy ? control : null;
+    }
+
+    private static bool ClickEditorControl(string path)
+    {
+        GameObject control = FindEditorControl(path);
+        return control != null && ClickEditorControl(control);
+    }
+
+    private static bool ClickEditorControl(GameObject control)
+    {
+        if (control == null || !control.activeInHierarchy)
+        {
+            return false;
+        }
+        UIEventListener listener = control.GetComponent<UIEventListener>();
+        if (listener != null && listener.onClick != null)
+        {
+            Debug.Log("XXF_MJ_CLICK=" + GetEditorPath(control.transform));
+            listener.OnPointerClick(new PointerEventData(EventSystem.current));
+            return true;
+        }
+        if (EventSystem.current != null)
+        {
+            Debug.Log("XXF_MJ_CLICK=" + GetEditorPath(control.transform));
+            ExecuteEvents.Execute(control, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+            return true;
+        }
+        return false;
+    }
+
+    private static void SetEditorInput(string path, string value)
+    {
+        GameObject control = FindEditorControl(path);
+        if (control == null)
+        {
+            throw new Exception("Input not found: " + path);
+        }
+        InputField input = control.GetComponent<InputField>();
+        if (input == null)
+        {
+            throw new Exception("Input component not found: " + path);
+        }
+        input.text = value;
+    }
+
+    private static void SetEditorToggle(string path, bool value)
+    {
+        GameObject control = FindEditorControl(path);
+        if (control == null)
+        {
+            throw new Exception("Toggle not found: " + path);
+        }
+        Toggle toggle = control.GetComponent<Toggle>();
+        if (toggle == null)
+        {
+            throw new Exception("Toggle component not found: " + path);
+        }
+        toggle.isOn = value;
+    }
+
+    private static void SetEditorSlider(string path, float value)
+    {
+        GameObject control = FindEditorControl(path);
+        if (control == null)
+        {
+            throw new Exception("Slider not found: " + path);
+        }
+        Slider slider = control.GetComponent<Slider>();
+        if (slider == null)
+        {
+            throw new Exception("Slider component not found: " + path);
+        }
+        slider.value = value;
+    }
+
+    private static void LogEditorControlText(string path, string label)
+    {
+        GameObject control = FindEditorControl(path);
+        Text text = control != null ? control.GetComponent<Text>() : null;
+        Debug.Log("XXF_MJ_UI_TEXT=" + label + "|" + (text != null ? text.text : "missing"));
+    }
+
+    private static void DumpEditorPanelText(string path, string label)
+    {
+        GameObject panel = GameObject.Find(path);
+        if (panel == null)
+        {
+            return;
+        }
+        Text[] texts = panel.GetComponentsInChildren<Text>(true);
+        foreach (Text text in texts)
+        {
+            if (text.gameObject.activeInHierarchy && !string.IsNullOrWhiteSpace(text.text))
+            {
+                string value = text.text.Replace("\r", " ").Replace("\n", " ");
+                Debug.Log("XXF_MJ_PANEL_TEXT=" + label + "|" + GetEditorPath(text.transform) + "|" + value);
+            }
+        }
+    }
+
+    private static string GetEditorPath(Transform transform)
+    {
+        string path = transform.name;
+        while (transform.parent != null)
+        {
+            transform = transform.parent;
+            path = transform.name + "/" + path;
+        }
+        return path;
+    }
+
+    private static void CaptureEditorFlow(string name)
+    {
+        string file = Path.Combine(editorFlowDirectory, "zp-" + editorFlowRunId + "-" + name + ".png");
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.StartCoroutine(CaptureEditorFlowAtEndOfFrame(name, file));
+        }
+        else
+        {
+            ScreenCapture.CaptureScreenshot(file);
+        }
+        Debug.Log("XXF_MJ_CAPTURE=" + name + "|" + file);
+    }
+
+    private static IEnumerator CaptureEditorFlowAtEndOfFrame(string name, string file)
+    {
+        yield return new WaitForEndOfFrame();
+        Texture2D texture = ScreenCapture.CaptureScreenshotAsTexture();
+        try
+        {
+            File.WriteAllBytes(file, texture.EncodeToPNG());
+            Debug.Log("XXF_MJ_CAPTURE_READY=" + name + "|" + file);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(texture);
+        }
+    }
+
+    private static void SetEditorFlowStage(int stage, double now, double delay)
+    {
+        editorFlowStage = stage;
+        editorFlowNext = now + delay;
+        Debug.Log("XXF_MJ_STAGE=" + stage + "|rounds=" + editorFlowRounds);
+    }
+
+    private static void FinishEditorFlow(bool success, string reason)
+    {
+        if (editorFlowFinished)
+        {
+            return;
+        }
+        editorFlowFinished = true;
+        editorFlowSucceeded = success;
+        SessionState.SetBool(EditorFlowSessionKey, false);
+        editorFlowExitAt = EditorApplication.timeSinceStartup + 4;
+        Debug.Log((success ? "XXF_MJ_FLOW_SUCCESS=" : "XXF_MJ_FLOW_FAILED=") + reason + "|rounds=" + editorFlowRounds);
+    }
+}

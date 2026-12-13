@@ -1,0 +1,6 @@
+atlas/common.unity3d
+atlas/shisanshuicreate.unity3d
+atlas/shisanshuigame.unity3d
+atlas/shisanshuiother.unity3d
+atlas/shisanshuismallcalculate.unity3d
+atlas/tiles.unity3d

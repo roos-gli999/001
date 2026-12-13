@@ -1,0 +1,6 @@
+atlas/commonnew.unity3d
+atlas/commonnewsetting.unity3d
+atlas/gamecommonset.unity3d
+atlas/tiles.unity3d
+font/tongyongziti.unity3d
+texture/common.unity3d

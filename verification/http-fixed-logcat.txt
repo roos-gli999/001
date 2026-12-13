@@ -1,0 +1,357 @@
+﻿--------- beginning of main
+12-11 13:32:40.998  4429  7047 I adbd    : host-13: write thread spawning
+12-11 13:32:40.998  4429  7046 I adbd    : host-13: read thread spawning
+12-11 13:32:40.998  4429  4429 I adbd    : host-13: already offline
+12-11 13:32:40.998  4429  4429 I adbd    : authentication not required
+--------- beginning of system
+12-11 13:32:41.015   482  2580 I ActivityManager: Force stopping com.xilaifeng.app appid=10168 user=0: from pid 7050
+12-11 13:32:41.020   851   851 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 13:32:41.020  7050  7052 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:41.127  7055  7055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-11 13:32:41.129  7055  7055 I AndroidRuntime: Using default boot image
+12-11 13:32:41.129  7055  7055 I AndroidRuntime: Leaving lock profiling enabled
+12-11 13:32:41.130  7055  7055 W app_process: Could not reserve sentinel fault page
+12-11 13:32:41.130  7055  7055 I app_process: Core platform API reporting enabled, enforcing=false
+12-11 13:32:41.170  7055  7055 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 13:32:41.171  7055  7055 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-11 13:32:41.173  7055  7055 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-11 13:32:41.175  7055  7055 I app_process: The ClassLoaderContext is a special shared library.
+12-11 13:32:41.183  7055  7055 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-11 13:32:41.186  7055  7055 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-11 13:32:41.187  7055  7055 W Monkey  : args: [-p, com.xilaifeng.app, -c, android.intent.category.LAUNCHER, 1]
+12-11 13:32:41.187  7055  7055 W Monkey  :  arg: "-p"
+12-11 13:32:41.187  7055  7055 W Monkey  :  arg: "com.xilaifeng.app"
+12-11 13:32:41.188  7055  7055 W Monkey  :  arg: "-c"
+12-11 13:32:41.188  7055  7055 W Monkey  :  arg: "android.intent.category.LAUNCHER"
+12-11 13:32:41.188  7055  7055 W Monkey  :  arg: "1"
+12-11 13:32:41.188  7055  7055 W Monkey  : data="com.xilaifeng.app"
+12-11 13:32:41.188  7055  7055 W Monkey  : data="android.intent.category.LAUNCHER"
+12-11 13:32:41.203   482   512 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{9339146 u-1 android.net.conn.CONNECTIVITY_CHANGE} to ReceiverList{35c5f07 7055 (unknown name)/0/u-1 remote:dfd7b88}: process gone or crashing
+12-11 13:32:41.212   482   506 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-11 13:32:41.213   482  2580 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 13:32:41.214   389   389 I perfetto: ing_service_impl.cc:758 Configured tracing session 10, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 13:32:41.215   380   380 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=10)
+12-11 13:32:41.225   482   506 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10168; state: DISABLED
+12-11 13:32:41.226   482   513 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10168; state: ENABLED
+12-11 13:32:41.229   270   270 D Zygote  : Forked child process 7073
+12-11 13:32:41.230  7055  7055 I Monkey  : Events injected: 1
+12-11 13:32:41.235   482   513 I ActivityManager: Start proc 7073:com.xilaifeng.app/u0a168 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 13:32:41.256  7055  7055 I Monkey  : ## Network stats: elapsed time=44ms (0ms mobile, 0ms wifi, 44ms not connected)
+12-11 13:32:41.258   482   504 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{cdc6f7f u0 Splash Screen com.xilaifeng.app}, surfaceController Surface(name=Splash Screen com.xilaifeng.app)/@0x55f3b02
+12-11 13:32:41.259   380   380 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+--------- beginning of kernel
+12-11 13:32:41.238     0     0 W perfetto: enabled ftrace
+12-11 13:32:41.274  7055  7055 I app_process: System.exit called, status: 0
+12-11 13:32:41.274  7055  7055 I AndroidRuntime: VM exiting with result code 0.
+12-11 13:32:41.280  7073  7073 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 13:32:41.281  7073  7073 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 13:32:41.508  4429  4435 I adbd    : jdwp connection from 7073
+12-11 13:32:41.571  7073  7073 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 13:32:41.808   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.597} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:32:41.809   482   506 I ActivityTaskManager: Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.630}
+12-11 13:32:41.822   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 1920) mAppBounds=Rect(0, 0 - 1080, 1794) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.597} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:32:41.823   482   506 I WindowManager: Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.630} for displayId=0
+12-11 13:32:41.824   482   506 V ActivityTaskManager: Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.630}
+12-11 13:32:41.824   482   506 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.630} unchanged for IME proc com.google.android.inputmethod.latin
+12-11 13:32:41.572  7073  7073 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 13:32:41.839  1252  1252 W GoogleInputMethodService: GoogleInputMethodService.onConfigurationChanged():1401 onConfigurationChanged() : NewConfig = {1.0 310mcc260mnc [en_US] ldltr sw411dp w683dp h387dp 420dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1794, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.647}
+12-11 13:32:41.839  1252  1252 W KeyboardModeManager: KeyboardModeManager.reloadOrientationAwareData():457 reloadOrientationAwareData() : orientation = 2
+12-11 13:32:41.890  1252  1252 W KeyboardModeManager: KeyboardModeManager.setInputView():302 setInputView() : inputView = null
+12-11 13:32:41.891  1252  1252 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1171 Apply keyboard theme: theme_border_stylesheet_googleblue_materiallight_assets:theme_package_metadata_google_blue_light.binarypb_land
+12-11 13:32:41.894   482   506 I InputManager-JNI: Viewport [0] to add: local:8141603649153536, isActive: true
+12-11 13:32:41.895   482   568 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO | 
+12-11 13:32:41.895   482   568 I InputReader: Device reconfigured: id=14, name='virtio_input_multi_touch_1', size 1080x1920, orientation 1, mode 1, display id 0
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.895   482   568 I InputReader: Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.896   482   568 I InputReader: Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.896   482   568 I InputReader: Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.896   482   568 I InputReader: Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.896   482   568 I InputReader: Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-11 13:32:41.898   482   588 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-11 13:32:41.908   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:32:41.916  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:32:41.916  1252  1252 I chatty  : uid=10145(com.google.android.inputmethod.latin) identical 4 lines
+12-11 13:32:41.916  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:32:41.929  7073  7073 I Mono    : JNI_OnLoad called
+12-11 13:32:41.937  1252  1252 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():128 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-11 13:32:41.947  1252  1252 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-11 13:32:41.949  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:32:41.949  1252  1252 I Environment: Environment.getDeviceMode():694 Get device mode by ui mode:1 and smallestScreenWidthDp:411
+12-11 13:32:42.000   345   345 E Layer   : [53e5906 NavigationBar0#0] No local sync point found
+12-11 13:32:42.000   345   345 E Layer   : [NavigationBar0#0] No local sync point found
+12-11 13:32:42.000   345   345 E Layer   : [Surface(name=53e5906 NavigationBar0)/@0x89cb389 - animation-leash#0] No local sync point found
+12-11 13:32:42.007   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 13:32:42.007  7073  7073 I Gralloc4: mapper 4.x is not supported
+12-11 13:32:42.009   653  1339 D HostConnection: HostConnection::get() New Host Connection established 0xea96f9c0, tid 1339
+12-11 13:32:42.009  7073  7073 D HostConnection: createUnique: call
+12-11 13:32:42.009  7073  7073 D HostConnection: HostConnection::get() New Host Connection established 0xea965850, tid 7073
+12-11 13:32:42.012   653  1339 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:32:42.013   653  1339 D EGL_emulation: eglCreateContext: 0xea96f870: maj 3 min 0 rcv 3
+12-11 13:32:42.014  7073  7073 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:32:42.014   653  1339 D EGL_emulation: eglMakeCurrent: 0xea96f870: ver 3 0 (tinfo 0xb70a6310) (first time)
+12-11 13:32:42.076   482   511 W system_server: Failed to determine oat file name for dex location /data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk: Dalvik cache directory does not exist
+12-11 13:32:42.076   482   511 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 13:32:42.078   482   506 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-11 13:32:42.091   653   653 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-11 13:32:42.096   482   511 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +863ms
+12-11 13:32:42.131   653   653 I OpaEnabledReceiver: Dispatching OPA eligble = false; AGSA = true; OPA enabled = false
+12-11 13:32:42.131   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:32:42.131   653   653 I OpaLayout: Setting opa enabled to false
+12-11 13:32:42.146   653   954 D EglHelper: createEglContext start
+12-11 13:32:42.160   653   954 D EGL_emulation: eglCreateContext: 0xea96af60: maj 3 min 0 rcv 3
+12-11 13:32:42.160   653   954 D EglHelper: createEglContext done
+12-11 13:32:42.160   653   954 D EglHelper: createEglSurface start
+12-11 13:32:42.185   653   954 D EglHelper: createEglSurface done
+12-11 13:32:42.244  1606  7001 I PBSessionCacheImpl: Deleted sessionId[7065059686939989] from persistence.
+12-11 13:32:42.322  1606  1958 W SearchServiceCore: Abort, client detached.
+12-11 13:32:42.457  7073  7097 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 13:32:42.699  7073  7097 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2986mb
+12-11 13:32:42.700  7073  7097 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 13:32:42.712  7073  7097 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 13:32:42.714  7073  7097 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 13:32:44.353  7073  7097 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 13:32:44.391  7073  7097 I chatty  : uid=10168(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 13:32:44.392  7073  7097 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 13:32:44.533  7073  7097 I Unity   : Company Name: xilaifeng
+12-11 13:32:44.533  7073  7097 I Unity   : Product Name: 喜相逢
+12-11 13:32:44.542  7073  7097 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 13:32:44.543  7073  7097 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 13:32:44.544  7073  7097 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 13:32:44.559  7073  7097 D HostConnection: HostConnection::get() New Host Connection established 0xea952140, tid 7097
+12-11 13:32:44.562  7073  7097 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:32:44.563   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 13:32:44.564  7073  7097 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 13:32:44.564  7073  7097 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 13:32:44.564  7073  7097 E EGL_emulation: tid 7097: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 13:32:44.579  7073  7097 D EGL_emulation: eglCreateContext: 0xea951c00: maj 3 min 0 rcv 3
+12-11 13:32:44.580  7073  7097 D EGL_emulation: eglMakeCurrent: 0xea951c00: ver 3 0 (tinfo 0xae75f430) (first time)
+12-11 13:32:44.608  7073  7097 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROI
+12-11 13:32:44.608  7073  7097 D Unity   : D_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0
+12-11 13:32:44.643  7073  7124 I SwappyDisplayManager: Starting looper thread
+12-11 13:32:44.794   482   693 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:44.794   482   693 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:44.795   482  3849 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:44.795   482  3849 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:44.815   373   432 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 13:32:44.816   373   432 D AF::TrackHandle: OpPlayAudio: track:65 usage:1 not muted
+12-11 13:32:44.819  7073  7128 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 13:32:44.819  7073  7128 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 13:32:44.820   373   432 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:32:44.820   373   432 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 13:32:44.822   482   693 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:46.218   380   380 I perfetto: probes_producer.cc:329  Producer stop (id=10)
+12-11 13:32:46.219   389   389 I perfetto: ng_service_impl.cc:1948 Tracing session 10 ended, total sessions:0
+12-11 13:32:46.221   380   380 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 13:32:46.206     0     0 W perfetto: disabled ftrace
+12-11 13:32:46.644  7073  7097 I MONO    : Getting locale
+12-11 13:32:46.648  7073  7097 I Mono    : Locale en-US
+12-11 13:32:47.201  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 13:32:47.201  1252  1314 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 13:32:47.456  7073  7097 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 13:32:47.802   482   496 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:32:47.925  7073  7125 D HostConnection: HostConnection::get() New Host Connection established 0xea941c10, tid 7125
+12-11 13:32:47.928  7073  7125 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:32:48.019   345  1120 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 13:32:48.021   482   506 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 13:32:48.128   482   511 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +6s915ms
+12-11 13:32:49.828  7073  7097 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10168; state: ENABLED
+12-11 13:32:49.832   482  4220 W SensorService: sensor 00000000 already enabled in connection 0xeaa08170 (ignoring)
+12-11 13:32:52.420  7073  7097 I Unity   : 13:32:52.84-1: Init lua state cost: 1.439728
+12-11 13:32:55.301  7073  7097 I Unity   : 13:32:55.298-1: Register lua type cost time: 2.824935
+12-11 13:32:59.137  7073  7097 I Unity   : [解包] 内置资源与上次解包快照不同(或快照缺失)，重新解包刷新缓存(修复 install -r 旧 lua 陷阱)
+12-11 13:32:59.637  7073  7097 I Unity   : jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/files.txt
+12-11 13:32:59.638  7073  7097 I Unity   : /storage/emulated/0/Android/data/com.xilaifeng.app/files/luaframework/files.txt
+12-11 13:33:00.002  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/android
+12-11 13:33:00.005   653   653 D KeyguardClockSwitch: Updating clock: 133
+12-11 13:33:00.126  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/android.manifest
+12-11 13:33:00.204  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/baozifilesfiles.txt
+12-11 13:33:00.366  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/ios
+12-11 13:33:00.438  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/ios.manifest
+12-11 13:33:00.490  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/shisanshuifilesfiles.txt
+12-11 13:33:00.553  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/xiapaifilesfiles.txt
+12-11 13:33:00.809  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/animation/junlimahjong.unity3d
+12-11 13:33:00.874  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/chat2font.unity3d
+12-11 13:33:01.062  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/chat3font.unity3d
+12-11 13:33:01.128  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/chat4font.unity3d
+12-11 13:33:01.155  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/chatfont.unity3d
+12-11 13:33:01.180  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/junlimahjonghuisesza.unity3d
+12-11 13:33:01.206  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/junlimahjongxjssza.unity3d
+12-11 13:33:01.225  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/score1font.unity3d
+12-11 13:33:01.280  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/score2font.unity3d
+12-11 13:33:01.296  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/shengsiduhongsejianbsz.unity3d
+12-11 13:33:01.325  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/artfont/shengsidulvsejianbsz.unity3d
+12-11 13:33:01.343  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/activity.unity3d
+12-11 13:33:01.392  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/applyformerger.unity3d
+12-11 13:33:01.431  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baozicreate.unity3d
+12-11 13:33:01.449  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baozigame.unity3d
+12-11 13:33:01.503  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baozigamekaipaidha.unity3d
+12-11 13:33:01.554  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baozigamezhuangjiaxdh.unity3d
+12-11 13:33:01.613  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baoziresult.unity3d
+12-11 13:33:01.627  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baozirubcard.unity3d
+12-11 13:33:01.676  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/baoziset.unity3d
+12-11 13:33:01.725  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubaddmembers.unity3d
+12-11 13:33:01.756  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubapply.unity3d
+12-11 13:33:01.807  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubchangetext.unity3d
+12-11 13:33:01.832  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubcreate.unity3d
+12-11 13:33:01.879  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubdailirecord.unity3d
+12-11 13:33:01.901  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubdailirecorddetails.unity3d
+12-11 13:33:01.929  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubinfo.unity3d
+12-11 13:33:01.944  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubjoin.unity3d
+12-11 13:33:01.992  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubmemberlist.unity3d
+12-11 13:33:02.038  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubmerger.unity3d
+12-11 13:33:02.087  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubresult.unity3d
+12-11 13:33:02.137  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubresultdetails.unity3d
+12-11 13:33:02.163  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubroom.unity3d
+12-11 13:33:02.196  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubsetting.unity3d
+12-11 13:33:02.210  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubshangfenrecord.unity3d
+12-11 13:33:02.261  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubstatistical.unity3d
+12-11 13:33:02.282  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubview.unity3d
+12-11 13:33:02.312  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/clubwhichgame.unity3d
+12-11 13:33:02.336  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/common.unity3d
+12-11 13:33:02.360  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/commonnew.unity3d
+12-11 13:33:02.412  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/commonnewjion.unity3d
+12-11 13:33:02.455  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/commonnewsetting.unity3d
+12-11 13:33:02.503  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/download.unity3d
+12-11 13:33:02.536  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacebaituo.unity3d
+12-11 13:33:02.553  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacecahan.unity3d
+12-11 13:33:02.603  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacechijing.unity3d
+12-11 13:33:02.633  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacecry.unity3d
+12-11 13:33:02.649  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacedai.unity3d
+12-11 13:33:02.677  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacejinyan.unity3d
+12-11 13:33:02.694  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacekun.unity3d
+12-11 13:33:02.746  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacese.unity3d
+12-11 13:33:02.775  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfaceshengqi.unity3d
+12-11 13:33:02.792  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacetiaopi.unity3d
+12-11 13:33:02.826  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacetuxue.unity3d
+12-11 13:33:02.841  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacexiao.unity3d
+12-11 13:33:02.864  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfaceyun.unity3d
+12-11 13:33:02.893  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/dynamicfacezhuakuang.unity3d
+12-11 13:33:02.943  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/effectfire.unity3d
+12-11 13:33:02.963  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/effectliuju.unity3d
+12-11 13:33:02.994  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/effectmabg.unity3d
+12-11 13:33:03.040  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/faceeffectbomb.unity3d
+12-11 13:33:03.065  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/faceeffectcheers.unity3d
+12-11 13:33:03.090  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/faceeffectegg.unity3d
+12-11 13:33:03.144  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/faceeffectkiss.unity3d
+12-11 13:33:03.163  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/faceeffectshoe.unity3d
+12-11 13:33:03.212  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonbet.unity3d
+12-11 13:33:03.236  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonchat.unity3d
+12-11 13:33:03.262  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommoncreate.unity3d
+12-11 13:33:03.313  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommoneffecthanpaidikdongha.unity3d
+12-11 13:33:03.363  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommoneffecthuoyianxiaog.unity3d
+12-11 13:33:03.394  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommongame.unity3d
+12-11 13:33:03.411  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommongamedaojishizhuanqdh.unity3d
+12-11 13:33:03.444  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommongameend.unity3d
+12-11 13:33:03.460  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommongps.unity3d
+12-11 13:33:03.494  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommoninvite.unity3d
+12-11 13:33:03.509  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonjoin.unity3d
+12-11 13:33:03.540  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonplayerinfo.unity3d
+12-11 13:33:03.561  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonresult.unity3d
+12-11 13:33:03.611  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonrubcard.unity3d
+12-11 13:33:03.749  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonrubcard.unity3d.manifest
+12-11 13:33:03.777  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonrule.unity3d
+12-11 13:33:03.804  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/gamecommonset.unity3d
+12-11 13:33:03.823  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/invite.unity3d
+12-11 13:33:03.849  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongbuhuatiles.unity3d
+12-11 13:33:03.879  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongchat.unity3d
+12-11 13:33:03.903  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongdesk.unity3d
+12-11 13:33:03.930  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjonggame.unity3d
+12-11 13:33:03.975  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjonggameend.unity3d
+12-11 13:33:04.007  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjonggameqingchupaidh.unity3d
+12-11 13:33:04.048  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjonggps.unity3d
+12-11 13:33:04.076  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongmain.unity3d
+12-11 13:33:04.129  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongrecord.unity3d
+12-11 13:33:04.143  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongroomrule.unity3d
+12-11 13:33:04.194  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongroundend.unity3d
+12-11 13:33:04.240  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/junlimahjongvotedissolve.unity3d
+12-11 13:33:04.287  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/login.unity3d
+12-11 13:33:04.321  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongcards.unity3d
+12-11 13:33:04.371  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectbu.unity3d
+12-11 13:33:04.425  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectchi.unity3d
+12-11 13:33:04.471  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectfangpaodh.unity3d
+12-11 13:33:04.515  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectgang.unity3d
+12-11 13:33:04.542  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffecthu.unity3d
+12-11 13:33:04.593  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectpeng.unity3d
+12-11 13:33:04.632  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/mahjongeffectzimo.unity3d
+12-11 13:33:04.688  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/main.unity3d
+12-11 13:33:04.746  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/marquee.unity3d
+12-11 13:33:04.770  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/playermsgs.unity3d
+12-11 13:33:04.816  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/recharge.unity3d
+12-11 13:33:04.846  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/rechargerecord.unity3d
+12-11 13:33:04.877  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/record.unity3d
+12-11 13:33:04.892  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/rule.unity3d
+12-11 13:33:04.926  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/service.unity3d
+12-11 13:33:04.943  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/share.unity3d
+12-11 13:33:04.967  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsiduchat.unity3d
+12-11 13:33:05.026  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsiducreate.unity3d
+12-11 13:33:05.071  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidudesktop.unity3d
+12-11 13:33:05.091  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidudissolve.unity3d
+12-11 13:33:05.130  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidugame.unity3d
+12-11 13:33:05.176  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidugametexiao.unity3d
+12-11 13:33:05.227  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsiduonlineplayers.unity3d
+12-11 13:33:05.277  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsiduplayerinfo.unity3d
+12-11 13:33:05.314  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidurecord.unity3d
+12-11 13:33:05.329  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shengsidusetting.unity3d
+12-11 13:33:05.375  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuicreate.unity3d
+12-11 13:33:05.397  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigame.unity3d
+12-11 13:33:05.444  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigamepaizhuokaishidonghua-01.unity3d
+12-11 13:33:05.513  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigamepaizuokaisdh-1.unity3d
+12-11 13:33:05.531  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigamequanleida01.unity3d
+12-11 13:33:05.563  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigamequanleida02.unity3d
+12-11 13:33:05.606  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuigamequanleida03.unity3d
+12-11 13:33:05.661  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuiother.unity3d
+12-11 13:33:05.714  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuiplayerinfo.unity3d
+12-11 13:33:05.731  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuiplayers.unity3d
+12-11 13:33:05.759  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/shisanshuismallcalculate.unity3d
+12-11 13:33:05.808  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/tiles
+12-11 13:33:05.881  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/tiles.manifest
+12-11 13:33:05.909  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/tiles.unity3d
+12-11 13:33:05.955  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/update.unity3d
+12-11 13:33:05.979  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaicreate.unity3d
+12-11 13:33:06.005  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaigame.unity3d
+12-11 13:33:06.062  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaiinvite.unity3d
+12-11 13:33:06.093  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaijoin.unity3d
+12-11 13:33:06.120  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaiplayerinfo.unity3d
+12-11 13:33:06.144  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapairesult.unity3d
+12-11 13:33:06.163  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapairule.unity3d
+12-11 13:33:06.191  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/atlas/xiapaiset.unity3d
+12-11 13:33:06.212  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/auto_btn.png
+12-11 13:33:06.270  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp2_1.png
+12-11 13:33:06.315  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp2_2.png
+12-11 13:33:06.377  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp2_ring.png
+12-11 13:33:06.454  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp2_start.png
+12-11 13:33:06.476  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp_1.png
+12-11 13:33:06.541  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp_2.png
+12-11 13:33:06.594   156   156 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 13:33:06.595  7134  7134 I Gralloc4: mapper 4.x is not supported
+12-11 13:33:06.605  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp_3.png
+12-11 13:33:06.606  7134  7134 D HostConnection: createUnique: call
+12-11 13:33:06.607  7134  7134 D HostConnection: HostConnection::get() New Host Connection established 0xf05c15f0, tid 7134
+12-11 13:33:06.614  7134  7134 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-11 13:33:06.657  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp_ring.png
+12-11 13:33:06.710  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/bp_start.png
+12-11 13:33:06.763  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/club_bg1.jpg
+12-11 13:33:06.848  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/club_bg2.jpg
+12-11 13:33:06.912  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/home_bg.png
+12-11 13:33:06.966  7138  7140 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 13:33:06.971  1399  3695 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-http-fixed.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 13:33:06.978   373   438 D AudioFlinger: mixer(0xec4ee030) throttle end: throttle time(2)
+12-11 13:33:07.004  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/login_bg.jpg
+12-11 13:33:07.025  1399  3695 W ModernMediaScanner: Failed to visit /sdcard/xxf-http-fixed.png: java.nio.file.AccessDeniedException: /sdcard/xxf-http-fixed.png
+12-11 13:33:07.025  1399  3695 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 4ms, 0 inserts 0 updates 0 deletes
+12-11 13:33:07.028  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/logo.png
+12-11 13:33:06.968  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:154): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:33:07.033  1399  3695 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-http-fixed.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 13:33:06.984  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:155): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:33:07.008  1399  1399 I chatty  : uid=10165(com.google.android.providers.media.module) identical 1 line
+12-11 13:33:07.020  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:157): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:33:07.060  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/manual_btn.png
+12-11 13:33:07.020  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:158): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:33:07.020  1399  1399 W com.google.android.providers.media.module: type=1400 audit(0.0:159): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=25451 scontext=u:r:mediaprovider_app:s0:c165,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 13:33:07.130  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/qld1_launcher.png
+12-11 13:33:07.180  7073  7097 I Unity   : 正在解包文件:>jar:file:///data/app/~~LQumwtlMSucsbC3Q7f0ddw==/com.xilaifeng.app-Xd_yORCNY7DXB0IoijYmmg==/base.apk!/assets/custom/qld1_rocket.png
+12-11 13:33:07.184     0     0 D logd    : logdr: UID=0 GID=0 PID=7142 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

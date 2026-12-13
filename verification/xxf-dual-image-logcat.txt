@@ -1,0 +1,302 @@
+--------- beginning of main
+12-11 18:40:26.981  4989  4989 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])
+12-11 18:40:26.983  4989  5783 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:27.410  4989  4989 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])
+12-11 18:40:27.957   504   569 W SensorService: Dropping 1 cached events (984/984) to save 1/1 new events. 100 events previously dropped
+--------- beginning of system
+12-11 18:40:28.611   504   586 W RuleEvaluation: Integrity rule files are not available.
+12-11 18:40:28.612   504   552 I PackageManager: Integrity check passed for file:///data/app/vmdl276230725.tmp
+12-11 18:40:28.645   504   536 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=-1: installPackageLI
+12-11 18:40:28.646   504   536 I ActivityManager: Killing 14251:com.xilaifeng.app/u0a169 (adj 0): stop com.xilaifeng.app due to installPackageLI
+12-11 18:40:28.647   504   536 W ActivityTaskManager: Force removing ActivityRecord{397c024 u0 com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity t68 f}}: app died, no saved state
+12-11 18:40:28.649   504   552 I PackageManager: Update package com.xilaifeng.app code path from /data/app/~~ihJqR0YEhHcsFK_ITgjdIQ==/com.xilaifeng.app-xKZMRRMwpZGk2e2Zvd3hyA== to /data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==; Retain data and using new
+12-11 18:40:28.649   504   552 I PackageManager: Update package com.xilaifeng.app resource path from /data/app/~~ihJqR0YEhHcsFK_ITgjdIQ==/com.xilaifeng.app-xKZMRRMwpZGk2e2Zvd3hyA== to /data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==; Retain data and using new
+12-11 18:40:28.652   504   552 D CompatibilityChangeReporter: Compat change id reported: 135549675; UID 10169; state: ENABLED
+12-11 18:40:28.666   336   336 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 18:40:28.666   336   336 E Layer   : [Bounds for - com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity#0] No local sync point found
+12-11 18:40:28.668   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.683   504   561 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ], android.os.BinderProxy@4248946)
+12-11 18:40:28.687   292   292 I Zygote  : Process 14251 exited due to signal 9 (Killed)
+12-11 18:40:28.687   504   598 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10169 AdministratorUids: [] RequestorUid: 10169 RequestorPackageName: com.xilaifeng.app] ] (release request)
+12-11 18:40:28.691   504   552 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-11 18:40:28.691   504   552 D PackageManager: Clear ephemeral installer activity
+--------- beginning of kernel
+12-11 18:40:28.674     0     0 I binder  : undelivered transaction 3458744, process died.
+12-11 18:40:28.692   418   557 D installd: Mismatched cache GID/mode at /data/data/com.xilaifeng.app/code_cache: found 10169/448 but expected 20169/1529
+12-11 18:40:28.694   504   538 I libprocessgroup: Successfully killed process cgroup uid 10169 pid 14251 in 44ms
+12-11 18:40:28.694   418   557 D installd: Detected label change from u:object_r:app_data_file:s0 to u:object_r:app_data_file:s0:c169,c256,c512,c768 at /data/user_de/0/com.xilaifeng.app/cache; running recursive restorecon
+12-11 18:40:28.700   504   552 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/base.apk pkg=com.xilaifeng.app isa=x86 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/oat classLoaderContext=PCL[]{}
+12-11 18:40:28.701   418   557 V installd: DexInv: --- BEGIN '/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/base.apk' ---
+12-11 18:40:28.701   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.703   843   843 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 18:40:28.703   843   843 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 18:40:28.703   664   664 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-11 18:40:28.708   504   527 W ActivityManager: setHasOverlayUi called on unknown pid: 14251
+12-11 18:40:28.717   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.718   664   664 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@596d227 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-11 18:40:28.723   504   561 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-11 18:40:28.723   504   561 W RemoteAppPredictionService: could not bind to Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } using flags 67108865
+12-11 18:40:28.733   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.744 14485 14485 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86
+12-11 18:40:28.744 14485 14485 W dex2oat32: Mismatch between dex2oat instruction set features to use (ISA: X86 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86 Feature string: ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) for the command line:
+12-11 18:40:28.744 14485 14485 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --swap-fd=10 --classpath-dir=/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:34 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=install
+12-11 18:40:28.745 14485 14485 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-11 18:40:28.747 14485 14485 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-11 18:40:28.749   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.832   309   428 I chatty  : uid=1000(system) HwBinder:309_2 identical 4 lines
+12-11 18:40:28.868   309   428 W EmuHWC2 : No layers, exit, buffer 0x0
+12-11 18:40:28.901  1505  2022 W ThreadPoolDumper: Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-11 18:40:28.917  1505  1837 W LocationOracle: No location history returned by ContextManager
+12-11 18:40:28.986  1505  1505 I BgTaskExecutorImpl: Starting EXCLUSIVE background task TNG_MINUS_ONE_SYNC.
+12-11 18:40:28.997  1505  2022 I TngMinusOneSync: Syncing TNG:-1
+12-11 18:40:29.003  1505  1836 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/sharedminusonemodule/shared/SharedMinusOneData.pb.tmp
+12-11 18:40:29.042  1132  1942 W GCoreFlp: No location to return for getLastLocation()
+12-11 18:40:29.196 14485 14485 I dex2oat32: dex2oat took 452.792ms (319.454ms cpu) (threads: 4) arena alloc=4112B (4112B) java alloc=326KB (333848B) native alloc=1045KB (1070208B) free=1483KB (1519008B)
+12-11 18:40:29.205   418   557 V installd: DexInv: --- END '/data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/base.apk' (success) ---
+12-11 18:40:29.224   418   557 E installd: Couldn't opendir /data/app/vmdl276230725.tmp: No such file or directory
+12-11 18:40:29.224   418   557 E installd: Failed to delete /data/app/vmdl276230725.tmp: No such file or directory
+12-11 18:40:29.225  4989  5783 I abb     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:29.228   504   552 I ActivityManager: Force stopping com.xilaifeng.app appid=10169 user=0: pkg removed
+12-11 18:40:29.259  1443  1443 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_REMOVED
+12-11 18:40:29.262  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 18:40:29.262   642   642 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-11 18:40:29.269   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 18:40:29.272   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 18:40:29.293   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 18:40:29.294   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 18:40:29.341  1540  1603 I gle.android.gm: Waiting for a blocking GC ProfileSaver
+12-11 18:40:29.355  1443  1443 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.xilaifeng.app. Reason: package android.intent.action.PACKAGE_ADDED
+12-11 18:40:29.366   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 18:40:29.371   642   642 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-11 18:40:29.371   642   642 D AvrcpMediaPlayerList: Name of package changed: com.xilaifeng.app
+12-11 18:40:29.373  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 18:40:29.378  1540 14517 W SQLiteLog: (28) double-quoted string literal: "com.xilaifeng.app"
+12-11 18:40:29.392  1540  1567 I gle.android.gm: Background concurrent copying GC freed 3379(204KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 10MB/20MB, paused 3.006ms total 150.545ms
+12-11 18:40:29.392  1540  1603 I gle.android.gm: WaitForGcToComplete blocked ProfileSaver on HeapTrim for 50.766ms
+12-11 18:40:29.404   504   504 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AUQ
+12-11 18:40:29.407   504   527 D EventSequenceValidator: inc AccIntentStartedEvents to 2
+12-11 18:40:29.412   395   395 I perfetto: ing_service_impl.cc:758 Configured tracing session 56, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-11 18:40:29.413   504  3769 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity} from uid 0
+12-11 18:40:29.413   391   391 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=56)
+12-11 18:40:29.422   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-11 18:40:29.424   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-11 18:40:29.425   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 18:40:29.425   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 18:40:29.426   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 18:40:29.427   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 18:40:29.427   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-11 18:40:29.429   504   504 V BackupManagerConstants: getFullBackupIntervalMilliseconds(...) returns 86400000
+12-11 18:40:29.431   504   504 V BackupManagerConstants: getFullBackupRequiredNetworkType(...) returns 2
+12-11 18:40:29.431   504   504 V BackupManagerConstants: getFullBackupRequireCharging(...) returns true
+12-11 18:40:29.433   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-11 18:40:29.436   391   391 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-11 18:40:29.424     0     0 W perfetto: enabled ftrace
+12-11 18:40:29.455   504   577 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-11 18:40:29.497 14288 14525 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 18:40:29.505   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 18:40:29.513   843   843 D CarrierSvcBindHelper: No carrier app for: 0
+12-11 18:40:29.515  1318  1318 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) }
+12-11 18:40:29.516   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-11 18:40:29.518   504   504 W Looper  : Slow dispatch took 109ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@c23c8ad m=0
+12-11 18:40:29.521   504   527 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10169; state: DISABLED
+12-11 18:40:29.539   504   514 I system_server: Background concurrent copying GC freed 129884(6587KB) AllocSpace objects, 31(2004KB) LOS objects, 49% free, 16MB/32MB, paused 2.119ms total 298.667ms
+12-11 18:40:29.542   843   843 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-11 18:40:29.545   504   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10169; state: ENABLED
+12-11 18:40:29.557   504   515 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.AlarmManagerService$2
+12-11 18:40:29.557   504   515 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-11 18:40:29.572   292   292 D Zygote  : Forked child process 14532
+12-11 18:40:29.578   504   537 W ActivityManager: Slow operation: 58ms so far, now at startProcess: returned from zygote!
+12-11 18:40:29.578   504   537 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating battery stats
+12-11 18:40:29.578   504   537 W ActivityManager: Slow operation: 58ms so far, now at startProcess: building log message
+12-11 18:40:29.578   504   537 I ActivityManager: Start proc 14532:com.xilaifeng.app/u0a169 for pre-top-activity {com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity}
+12-11 18:40:29.578   504   537 W ActivityManager: Slow operation: 58ms so far, now at startProcess: starting to update pids map
+12-11 18:40:29.588   504   537 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+12-11 18:40:29.590  3407  6361 I PermissionControllerServiceImpl: Updating user sensitive for uid 10169
+12-11 18:40:29.591   504   536 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.xilaifeng.app flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-11 18:40:29.599 14288 14333 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-11 18:40:29.614 14532 14532 W m.xilaifeng.ap: Unexpected CPU variant for X86 using defaults: x86
+12-11 18:40:29.615 14532 14532 I ndk_translation: Initialized NDK translation (armv7l), version 0.2.2
+12-11 18:40:29.618   504   525 W Looper  : Slow dispatch took 153ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=53
+12-11 18:40:29.641  1132 13798 E WakeLock: GCM_HB_ALARM release without a matched acquire!
+12-11 18:40:29.676   843   861 I m.android.phon: Background young concurrent copying GC freed 32347(2181KB) AllocSpace objects, 0(0B) LOS objects, 36% free, 3349KB/5267KB, paused 6.113ms total 17.655ms
+12-11 18:40:29.705   504   524 W Looper  : Slow dispatch took 114ms android.fg h=com.android.server.AppStateTracker$MyHandler c=null m=0
+12-11 18:40:29.726  1132 14540 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-11 18:40:29.728  1540 14512 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-11 18:40:29.728  1540 14512 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-11 18:40:29.731  1540 14516 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.xilaifeng.app flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-11 18:40:29.733   504   906 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-11 18:40:29.744   504   518 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@3bb8c1d
+12-11 18:40:29.749  1540  1790 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-11 18:40:29.778  1540 14516 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://fg71PdGWNkv4S_8Hm3DjIx-qsLErBVHrOJkhik0ImZblIhJPw_rlFEA7JlTYJOJXaaX9AleLzgekPsm4AziEvw==@com.xilaifeng.app/ was not found. Marking affiliation data as stale...
+12-11 18:40:29.866  4677  4683 I adbd    : jdwp connection from 14532
+12-11 18:40:29.944 14532 14532 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 18:40:29.944 14532 14532 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 18:40:29.946  1540  2442 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-11 18:40:30.062   504  3769 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10117; state: DISABLED
+12-11 18:40:30.062   504   537 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10117; state: ENABLED
+12-11 18:40:30.077  1540  8915 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 18:40:30.078   292   292 D Zygote  : Forked child process 14564
+12-11 18:40:30.093 14564 14564 W id.gms.unstabl: Unexpected CPU variant for X86 using defaults: x86
+12-11 18:40:30.096   504   537 I ActivityManager: Start proc 14564:com.google.android.gms.unstable/u0a117 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-11 18:40:30.115  4677  4683 I adbd    : jdwp connection from 14564
+12-11 18:40:30.126 14564 14564 I id.gms.unstabl: The ClassLoaderContext is a special shared library.
+12-11 18:40:30.128 14564 14564 I chatty  : uid=10117 com.google.android.gms.unstable identical 1 line
+12-11 18:40:30.132 14564 14564 I id.gms.unstabl: The ClassLoaderContext is a special shared library.
+12-11 18:40:30.132 14564 14564 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/priv-app/PrebuiltGmsCore/lib/x86:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86:/product/lib:/system/product/lib
+12-11 18:40:30.144 14564 14564 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 18:40:30.145 14564 14564 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-11 18:40:30.242  1540  2168 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30 [CONTEXT service_id=21 ]
+12-11 18:40:30.243  1540  8915 I Icing   : Usage reports ok 1, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 18:40:30.310 14564 14564 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-11 18:40:30.324 14564 14564 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-11 18:40:30.330  1540  8915 W Icing   : No valid account for uploading user actions [CONTEXT service_id=21 ]
+12-11 18:40:30.334 14564 14564 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-11 18:40:30.334 14564 14564 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-11 18:40:30.340 14564 14564 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-11 18:40:30.352 14532 14532 I Mono    : JNI_OnLoad called
+12-11 18:40:30.358 14564 14564 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-11 18:40:30.366  1540  8915 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0 [CONTEXT service_id=21 ]
+12-11 18:40:30.380 14564 14564 I Safeboot: Checking safeboot...
+12-11 18:40:30.380 14564 14564 I Safeboot: Not entering safeboot; wrong process.
+12-11 18:40:30.467   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 18:40:30.467 14532 14532 I Gralloc4: mapper 4.x is not supported
+12-11 18:40:30.468 14532 14532 D HostConnection: createUnique: call
+12-11 18:40:30.521 14532 14532 D HostConnection: HostConnection::get() New Host Connection established 0xf74abf20, tid 14532
+12-11 18:40:30.528 14532 14532 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 18:40:30.618   504   535 W system_server: Failed to determine oat file name for dex location /data/app/~~_cTadNKuGa30ke23MOONVQ==/com.xilaifeng.app-SfEh9Kf78esX75l3gR-gng==/base.apk: Dalvik cache directory does not exist
+12-11 18:40:30.619   504   535 D ArtManagerInternalImpl: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-11 18:40:30.620   504   527 D EventSequenceValidator: dec AccIntentStartedEvents to 1
+12-11 18:40:30.704  1505 14492 I PBSessionCacheImpl: Deleted sessionId[6620857003632075] from persistence.
+12-11 18:40:30.704 14564 14564 W bdhq    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-11 18:40:30.759   504   535 I ActivityTaskManager: Displayed com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +1s212ms
+12-11 18:40:30.769  1505  2022 W SearchServiceCore: Abort, client detached.
+12-11 18:40:30.877 14564 14564 I TetheringManager: registerTetheringEventCallback:com.google.android.gms
+12-11 18:40:31.001 14532 14590 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-11 18:40:31.257  1540 13995 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 18:40:31.275   843   861 I m.android.phon: Background concurrent copying GC freed 32561(2329KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2652KB/5305KB, paused 25.820ms total 81.628ms
+12-11 18:40:31.349 14564 14583 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-11 18:40:31.350 14564 14583 E libc    : Access denied finding property "service.adb.tls.port"
+12-11 18:40:31.412  1540 13995 I Icing   : Indexing done com.google.android.gms-apps [CONTEXT service_id=21 ]
+12-11 18:40:31.412  1540 13995 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms [CONTEXT service_id=21 ]
+12-11 18:40:31.428  1540 13995 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication [CONTEXT service_id=21 ]
+12-11 18:40:31.344 14564 14564 W Binder:14564_2: type=1400 audit(0.0:349): avc: denied { read } for name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=7738 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-11 18:40:31.344 14564 14564 W Binder:14564_2: type=1400 audit(0.0:350): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=7598 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-11 18:40:31.547 14532 14590 I Unity   : SystemInfo CPU = x86 SSE3 SSE4.1 SSE4.2 AVX AVX2, Cores = 0, Memory = 2985mb
+12-11 18:40:31.557 14532 14590 I Unity   : SystemInfo ARM big.LITTLE configuration: 0 big (mask: 0x0), 0 little (mask: 0x0)
+12-11 18:40:31.579 14532 14590 I Unity   : ApplicationInfo com.xilaifeng.app version 1.8.12
+12-11 18:40:31.585 14532 14590 I Unity   : Built from '2022.3/respin/2022.3.62f2-4af31df585-v2' branch, Version '2022.3.62f3 (96770f904ca7)', Build type 'Release', Scripting Backend 'mono', CPU 'armeabi-v7a', Stripping 'Disabled'
+12-11 18:40:31.950   504  5192 D WifiNl80211Manager: Scan result ready event
+12-11 18:40:31.950   504  5192 D WifiNative: Scan result ready event
+12-11 18:40:31.958   407   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 18:40:31.958   407   451 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 18:40:31.959   504  5192 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:31.977   504  1378 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:32.827  1132 14212 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-11 18:40:32.827  1132 14212 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):2)
+12-11 18:40:32.827  1132 14212 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:33.131 14532 14590 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 18:40:33.182 14532 14590 I chatty  : uid=10169(com.xilaifeng.app) UnityMain identical 14 lines
+12-11 18:40:33.182 14532 14590 E libprocessgroup: set_timerslack_ns write failed: Operation not permitted
+12-11 18:40:33.340  1132 14212 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-11 18:40:33.340  1132 14212 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):2)
+12-11 18:40:33.340  1132 14212 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:33.363 14532 14590 I Unity   : Company Name: xilaifeng
+12-11 18:40:33.363 14532 14590 I Unity   : Product Name: 喜相逢
+12-11 18:40:33.374 14532 14590 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-11 18:40:33.375 14532 14590 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-11 18:40:33.376 14532 14590 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-11 18:40:33.395 14532 14590 D HostConnection: HostConnection::get() New Host Connection established 0xf7491a40, tid 14590
+12-11 18:40:33.402 14532 14590 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 18:40:33.404   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-11 18:40:33.405 14532 14590 E EGL_emulation: [getAttribValue] Bad attribute idx
+12-11 18:40:33.405 14532 14590 D EGL_emulation: eglGetConfigAttrib: bad attrib 0x1
+12-11 18:40:33.405 14532 14590 E EGL_emulation: tid 14590: eglGetConfigAttrib(1140): error 0x3004 (EGL_BAD_ATTRIBUTE)
+12-11 18:40:33.426  1132  1911 W GLSUser : [AppCertManager] Failed to get security token.
+12-11 18:40:33.426  1132  1911 W GLSUser : java.io.IOException: Invalid scope
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at adac.b(:com.google.android.gms@201817022@20.18.17 (040700-311416286):23)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at adac.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):18)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at adac.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):11)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at huk.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):16)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at hui.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):41)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at hud.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at hug.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):10)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at fzn.call(:com.google.android.gms@201817022@20.18.17 (040700-311416286):5)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at sji.b(:com.google.android.gms@201817022@20.18.17 (040700-311416286):12)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at sji.run(:com.google.android.gms@201817022@20.18.17 (040700-311416286):7)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at spj.run(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:33.426  1132  1911 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-11 18:40:33.471 14532 14590 D EGL_emulation: eglCreateContext: 0xf7491ff0: maj 3 min 1 rcv 4
+12-11 18:40:33.493 14532 14590 D EGL_emulation: eglMakeCurrent: 0xf7491ff0: ver 3 1 (tinfo 0xf77f6030) (first time)
+12-11 18:40:33.526 14532 14590 D Unity   :  GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU
+12-11 18:40:33.527 14532 14590 D Unity   : _YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1
+12-11 18:40:33.573 14532 14636 I SwappyDisplayManager: Starting looper thread
+12-11 18:40:33.850   504  1378 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:33.852   504  1378 I chatty  : uid=1000(system) Binder:504_E identical 2 lines
+12-11 18:40:33.852   504  1378 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:33.879   407  5703 D AudioFlinger: Client defaulted notificationFrames to 682 for frameCount 2048
+12-11 18:40:33.880   407  5703 D AF::TrackHandle: OpPlayAudio: track:110 usage:1 not muted
+12-11 18:40:33.886 14532 14640 W AudioTrack: Use of stream types is deprecated for operations other than volume control
+12-11 18:40:33.886 14532 14640 W AudioTrack: See the documentation of AudioTrack() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+12-11 18:40:33.887   407  5703 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 18:40:33.888   407  5703 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-11 18:40:33.890   504  5192 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:34.001  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 18:40:34.001  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 18:40:34.416   391   391 I perfetto: probes_producer.cc:329  Producer stop (id=56)
+12-11 18:40:34.418   391   391 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-11 18:40:34.419   395   395 I perfetto: ng_service_impl.cc:1948 Tracing session 56 ended, total sessions:0
+12-11 18:40:34.407     0     0 W perfetto: disabled ftrace
+12-11 18:40:34.457   420 14528 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.xilaifeng.app/10812/com.unity3d.player.UnityPlayerActivity/raw_traces/1797014434456248000.perfetto_trace.pb
+12-11 18:40:34.934  1132  1911 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-11 18:40:34.934  1132  1911 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):2)
+12-11 18:40:34.934  1132  1911 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:35.732  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():180 call()
+12-11 18:40:35.732  1171  1251 I PeriodicStatsRunner: PeriodicStatsRunner.call():184 No submit PeriodicStats since input started.
+12-11 18:40:35.880  1132  1911 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-11 18:40:35.880  1132  1911 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):2)
+12-11 18:40:35.880  1132  1911 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:36.082  1132  1911 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-11 18:40:36.082  1132  1911 W GLSUser : java.io.IOException: Invalid device key response.
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at huk.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):46)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at hui.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):41)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at hud.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at hug.a(:com.google.android.gms@201817022@20.18.17 (040700-311416286):10)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at fzn.call(:com.google.android.gms@201817022@20.18.17 (040700-311416286):5)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at sji.b(:com.google.android.gms@201817022@20.18.17 (040700-311416286):12)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at sji.run(:com.google.android.gms@201817022@20.18.17 (040700-311416286):7)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at spj.run(:com.google.android.gms@201817022@20.18.17 (040700-311416286):0)
+12-11 18:40:36.082  1132  1911 W GLSUser : 	at java.lang.Thread.run(Thread.java:923)
+12-11 18:40:36.270 14532 14590 I MONO    : Getting locale
+12-11 18:40:36.273 14532 14590 I Mono    : Locale en-US
+12-11 18:40:36.856   504   906 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:37.069  1288  1308 W ocess.gservice: Reducing the number of considered missed Gc histogram windows from 228 to 100
+12-11 18:40:37.333 14532 14590 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-11 18:40:37.666 14532 14637 D HostConnection: HostConnection::get() New Host Connection established 0xf74a07d0, tid 14637
+12-11 18:40:37.673 14532 14637 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 18:40:37.757   336   970 E SurfaceFlinger: setDesiredDisplayConfigSpecs: failed to call setDesiredDisplayConfigSpecs: -22
+12-11 18:40:37.757   504   527 E SurfaceFlinger: setDesiredDisplayConfigSpecs failed to transact: -22
+12-11 18:40:37.956   504   535 I ActivityTaskManager: Fully drawn com.xilaifeng.app/com.unity3d.player.UnityPlayerActivity: +8s549ms
+12-11 18:40:39.742 14532 14590 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10169; state: ENABLED
+12-11 18:40:39.751   504   906 W SensorService: sensor 00000000 already enabled in connection 0xf7545970 (ignoring)
+12-11 18:40:40.257   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 18:40:43.363 14532 14590 I Unity   : 18:40:42.894-1: Init lua state cost: 1.950162
+12-11 18:40:47.589 14532 14590 I Unity   : 18:40:47.586-1: Register lua type cost time: 4.146581
+12-11 18:40:48.194   640   640 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+12-11 18:40:49.684   178   178 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-11 18:40:49.685 14650 14650 I Gralloc4: mapper 4.x is not supported
+12-11 18:40:49.690 14650 14650 D HostConnection: createUnique: call
+12-11 18:40:49.690 14650 14650 D HostConnection: HostConnection::get() New Host Connection established 0xee2400f0, tid 14650
+12-11 18:40:49.694 14650 14650 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 18:40:49.789 14654 14656 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-11 18:40:49.791  1443  3985 I MediaProvider: Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-dual-image.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 18:40:49.788  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:351): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
+12-11 18:40:49.800  1443  3985 W ModernMediaScanner: Failed to visit /sdcard/xxf-dual-image.png: java.nio.file.AccessDeniedException: /sdcard/xxf-dual-image.png
+12-11 18:40:49.801  1443  3985 I MediaProvider: Scanned internal due to REASON_DEMAND, found 0 items in 2ms, 0 inserts 0 updates 0 deletes
+12-11 18:40:49.802  1443  3985 I MediaProvider: End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/xxf-dual-image.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaService }
+12-11 18:40:49.796  1443  1443 W com.google.android.providers.media.module: type=1400 audit(0.0:352): avc: denied { read } for comm=4173796E635461736B202331 name="primary" dev="tmpfs" ino=22081 scontext=u:r:mediaprovider_app:s0:c163,c256,c512,c768 tcontext=u:object_r:mnt_pass_through_file:s0 tclass=lnk_file permissive=0 app=com.google.android.providers.media.module
