@@ -118,21 +118,46 @@ public static class XxfAndroidBuild
     {
         try
         {
+            // 反射设置（不同 Unity 版本属性名大小写可能不同，忽略大小写匹配）
             Type settingsType = Type.GetType("UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
-            if (settingsType == null)
+            if (settingsType != null)
             {
-                return;
-            }
-            System.Reflection.PropertyInfo info = settingsType.GetProperty(property, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-            if (info != null && info.CanWrite)
-            {
-                info.SetValue(null, value);
+                System.Reflection.PropertyInfo info = settingsType.GetProperty(
+                    property,
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.IgnoreCase);
+                if (info != null && info.CanWrite)
+                {
+                    info.SetValue(null, value);
+                }
             }
         }
         catch (Exception ex)
         {
-            // 环境变量里的 JDK/SDK 版本不被 Unity 接受时不要中断打包，回落到 Unity 偏好设置里的路径
-            Debug.LogWarning("[XXF] 设置 Android 工具路径失败(" + property + ")：" + ex.Message);
+            Debug.LogWarning("[XXF] 反射设置 Android 工具路径失败(" + property + ")：" + ex.Message);
+        }
+
+        // 同时写 EditorPrefs，确保即使反射属性名对不上也能生效，并关闭“使用 Unity 自带”开关
+        try
+        {
+            switch (property.ToLowerInvariant())
+            {
+                case "jdkrootpath":
+                    EditorPrefs.SetString("JdkPath", value);
+                    EditorPrefs.SetInt("JdkUseEmbedded", 0);
+                    break;
+                case "sdkrootpath":
+                    EditorPrefs.SetString("AndroidSdkRoot", value);
+                    EditorPrefs.SetInt("AndroidSdkUseEmbedded", 0);
+                    break;
+                case "ndkrootpath":
+                    EditorPrefs.SetString("AndroidNdkRoot", value);
+                    EditorPrefs.SetInt("AndroidNdkUseEmbedded", 0);
+                    break;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[XXF] EditorPrefs 设置 Android 工具路径失败(" + property + ")：" + ex.Message);
         }
     }
 

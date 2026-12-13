@@ -172,6 +172,8 @@ jobs:
           # 安卓 SDK 工具（sdkmanager）要求 JDK 17，否则报 "requires JDK 17 or later"
           export JAVA_HOME="${JAVA_HOME_17_ARM64}"
           export PATH="$JAVA_HOME/bin:$PATH"
+          # 双保险：Unity 调起的 cmdline-tools 仍可能走系统默认 JDK，直接跳过版本检查
+          export SKIP_JDK_VERSION_CHECK=1
           java -version
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
