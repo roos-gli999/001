@@ -49,26 +49,18 @@ jobs:
           echo "UNITY_BIN=$UNITY_BIN"
           "$UNITY_BIN" -version || true
           echo "UNITY_BIN=$UNITY_BIN" >> "$GITHUB_ENV"
+          # 兼容按 Hub 目录结构查找编辑器的工具
+          sudo mkdir -p "/Applications/Unity/Hub/Editor"
+          sudo ln -sfn /Applications/Unity "/Applications/Unity/Hub/Editor/${UNITY_VERSION}"
+          ls -d "/Applications/Unity/Hub/Editor/${UNITY_VERSION}/Unity.app"
 
       - name: Activate license
-        run: |
-          set -e
-          # game-ci/unity-activate 不支持 darwin，这里直接用 Unity 账号激活 Personal 许可证
-          "$UNITY_BIN" -batchmode -nographics -quit \
-            -logFile "$GITHUB_WORKSPACE/activate.log" \
-            -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" || true
-          tail -n 120 "$GITHUB_WORKSPACE/activate.log" || true
-          LIC="/Library/Application Support/Unity/Unity_lic.ulf"
-          if [ ! -f "$LIC" ]; then
-            echo "账号激活未生成许可证，尝试使用 UNITY_LICENSE"
-            sudo mkdir -p "/Library/Application Support/Unity"
-            printf '%s' "$UNITY_LICENSE" | sudo tee "$LIC" > /dev/null
-          fi
-          ls -l "$LIC"
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        uses: buildalon/activate-unity-license@v3
+        with:
+          license: personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+          return-license: never
 
       - name: Build iOS Xcode project
         run: |
