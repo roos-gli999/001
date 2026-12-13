@@ -83,9 +83,23 @@ jobs:
             build
           APP=$(find build -name "*.app" -type d | head -1)
           echo "APP=$APP"
+          APP_DIR="$(dirname "$APP")"
+          if [ "$(basename "$APP")" != "XXF.app" ]; then
+            mv "$APP" "$APP_DIR/XXF.app"
+            APP="$APP_DIR/XXF.app"
+          fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 喜相逢" "$APP/Info.plist" || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName 喜相逢" "$APP/Info.plist" || true
+          echo "=== Info.plist ==="
+          plutil -p "$APP/Info.plist"
+          echo "=== 可执行文件架构 ==="
+          lipo -info "$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")"
+          echo "=== 签名检查（应无签名） ==="
+          codesign -dv "$APP" 2>&1 || true
           mkdir -p Payload
           cp -r "$APP" Payload/
           zip -qry "$GITHUB_WORKSPACE/XXF-ios-${APP_VERSION}-unsigned.ipa" Payload
+          unzip -l "$GITHUB_WORKSPACE/XXF-ios-${APP_VERSION}-unsigned.ipa" | head -n 15
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4

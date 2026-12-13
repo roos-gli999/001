@@ -82,6 +82,7 @@ public static class XxfAndroidBuild
         Directory.CreateDirectory(output);
 
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.xilaifeng.app");
         PlayerSettings.iOS.targetOSVersionString = "12.0";
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
         PlayerSettings.iOS.locationUsageDescription = "用于匹配附近玩家与本地网络对局";
