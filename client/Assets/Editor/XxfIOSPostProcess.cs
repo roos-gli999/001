@@ -1,0 +1,197 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEditor.iOS.Xcode;
+using UnityEngine;
+
+// iOS 导出 Xcode 工程后，注入微信 SDK 需要的工程配置：
+// 1. 系统库/框架 + Other Linker Flags -ObjC
+// 2. Info.plist: CFBundleURLTypes(wx<AppID>) + LSApplicationQueriesSchemes(weixin/weixinULAPI)
+// 3. 若配置了 universal link，生成 entitlements 并配置 Associated Domains
+// AppID / universal link 从环境变量 WECHAT_IOS_APPID / WECHAT_IOS_UNIVERSAL_LINK 读取，
+// 未配置时不改动 plist（iOS 降级为本地模拟登录，不影响出包）。
+public static class XxfIOSPostProcess
+{
+    [PostProcessBuild(1000)]
+    public static void OnPostProcessBuild(BuildTarget target, string path)
+    {
+        if (target != BuildTarget.iOS)
+        {
+            return;
+        }
+
+        string appId = Environment.GetEnvironmentVariable("WECHAT_IOS_APPID");
+        string universalLink = Environment.GetEnvironmentVariable("WECHAT_IOS_UNIVERSAL_LINK");
+        bool hasWechat = !string.IsNullOrEmpty(appId);
+
+        if (!hasWechat)
+        {
+            Debug.Log("[XXF-iOS] 未设置 WECHAT_IOS_APPID，跳过微信工程注入（iOS 将走本地模拟登录）");
+        }
+
+        ConfigureXcodeProject(path, hasWechat, appId, universalLink);
+        ConfigureInfoPlist(path, hasWechat, appId);
+        if (hasWechat && !string.IsNullOrEmpty(universalLink))
+        {
+            ConfigureEntitlements(path, universalLink);
+        }
+    }
+
+    private static void ConfigureXcodeProject(string path, bool hasWechat, string appId, string universalLink)
+    {
+        string projPath = PBXProject.GetPBXProjectPath(path);
+        PBXProject proj = new PBXProject();
+        proj.ReadFromFile(projPath);
+
+        string mainTarget = proj.GetUnityMainTargetGuid();
+        string frameworkTarget = proj.GetUnityFrameworkTargetGuid();
+
+        if (!hasWechat)
+        {
+            return;
+        }
+
+        // 微信 SDK 依赖的系统框架与库
+        string[] frameworks = {
+            "SystemConfiguration.framework",
+            "CoreTelephony.framework",
+            "WebKit.framework",
+            "QuartzCore.framework",
+            "Security.framework",
+            "CoreGraphics.framework",
+            "Foundation.framework",
+            "UIKit.framework"
+        };
+        foreach (string fw in frameworks)
+        {
+            proj.AddFrameworkToProject(frameworkTarget, fw, false);
+        }
+        string[] libs = { "libc++.tbd", "libz.tbd", "libsqlite3.tbd" };
+        foreach (string lib in libs)
+        {
+            proj.AddFileToBuild(frameworkTarget, proj.AddFile("usr/lib/" + lib, lib, PBXSourceTree.Sdk));
+        }
+
+        // 微信 SDK 的 category 需要 -ObjC 才会被链接进去
+        proj.AddBuildProperty(frameworkTarget, "OTHER_LDFLAGS", "-ObjC");
+
+        // 让桥接能找到 WXApi.h（Plugins/iOS 下的头文件会被拷到这里）
+        proj.AddBuildProperty(frameworkTarget, "HEADER_SEARCH_PATHS", "$(SRCROOT)/Libraries/Plugins/iOS");
+
+        proj.WriteToFile(projPath);
+        Debug.Log("[XXF-iOS] Xcode 工程已注入微信依赖: appId=" + appId + " universalLink=" + (universalLink ?? ""));
+    }
+
+    private static void ConfigureInfoPlist(string path, bool hasWechat, string appId)
+    {
+        string plistPath = Path.Combine(path, "Info.plist");
+        if (!File.Exists(plistPath) || !hasWechat)
+        {
+            return;
+        }
+        PlistDocument plist = new PlistDocument();
+        plist.ReadFromFile(plistPath);
+        PlistElementDict root = plist.root;
+
+        // CFBundleURLTypes: 追加 weixin 类型，scheme = wx<appId>
+        PlistElementArray urlTypes;
+        if (root.values.ContainsKey("CFBundleURLTypes") && root["CFBundleURLTypes"] is PlistElementArray)
+        {
+            urlTypes = (PlistElementArray)root["CFBundleURLTypes"];
+        }
+        else
+        {
+            urlTypes = root.CreateArray("CFBundleURLTypes");
+        }
+        // 避免重复添加
+        bool exists = false;
+        foreach (PlistElement el in urlTypes.values)
+        {
+            if (el is PlistElementDict d && d.values.ContainsKey("CFBundleURLSchemes"))
+            {
+                var arr = d["CFBundleURLSchemes"] as PlistElementArray;
+                if (arr != null)
+                {
+                    foreach (var s in arr.values)
+                    {
+                        if (s is PlistElementString str && str.value == "wx" + appId)
+                        {
+                            exists = true;
+                        }
+                    }
+                }
+            }
+        }
+        if (!exists)
+        {
+            PlistElementDict wxType = urlTypes.AddDict();
+            wxType.SetString("CFBundleURLName", "weixin");
+            PlistElementArray schemes = wxType.CreateArray("CFBundleURLSchemes");
+            schemes.AddString("wx" + appId);
+        }
+
+        // LSApplicationQueriesSchemes: 追加 weixin / weixinULAPI
+        PlistElementArray queries;
+        if (root.values.ContainsKey("LSApplicationQueriesSchemes") && root["LSApplicationQueriesSchemes"] is PlistElementArray)
+        {
+            queries = (PlistElementArray)root["LSApplicationQueriesSchemes"];
+        }
+        else
+        {
+            queries = root.CreateArray("LSApplicationQueriesSchemes");
+        }
+        AddUniqueString(queries, "weixin");
+        AddUniqueString(queries, "weixinULAPI");
+
+        plist.WriteToFile(plistPath);
+        Debug.Log("[XXF-iOS] Info.plist 已注入微信 scheme=wx" + appId);
+    }
+
+    private static void ConfigureEntitlements(string path, string universalLink)
+    {
+        // 从 universal link 解析域名，例如 https://game.example.com/xxf/ -> game.example.com
+        string host = "";
+        try
+        {
+            host = new Uri(universalLink).Host;
+        }
+        catch
+        {
+            host = universalLink.Replace("https://", "").Replace("http://", "").TrimEnd('/').Split('/')[0];
+        }
+        if (string.IsNullOrEmpty(host))
+        {
+            Debug.LogWarning("[XXF-iOS] 无法解析 universal link 域名: " + universalLink);
+            return;
+        }
+
+        string entPath = Path.Combine(path, "XXF.entitlements");
+        PlistDocument ent = new PlistDocument();
+        PlistElementArray domains = ent.root.CreateArray("com.apple.developer.associated-domains");
+        domains.AddString("applinks:" + host);
+        ent.WriteToFile(entPath);
+
+        string projPath = PBXProject.GetPBXProjectPath(path);
+        PBXProject proj = new PBXProject();
+        proj.ReadFromFile(projPath);
+        string mainTarget = proj.GetUnityMainTargetGuid();
+        proj.AddFile(entPath, "XXF.entitlements");
+        proj.SetBuildProperty(mainTarget, "CODE_SIGN_ENTITLEMENTS", "XXF.entitlements");
+        proj.WriteToFile(projPath);
+        Debug.Log("[XXF-iOS] 已配置 Associated Domains: applinks:" + host);
+    }
+
+    private static void AddUniqueString(PlistElementArray arr, string value)
+    {
+        foreach (PlistElement el in arr.values)
+        {
+            if (el is PlistElementString s && s.value == value)
+            {
+                return;
+            }
+        }
+        arr.AddString(value);
+    }
+}

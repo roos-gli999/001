@@ -270,9 +270,9 @@ func (s *Server) handleWeChatConfig(w http.ResponseWriter, r *http.Request) {
 		"code":    0,
 		"enabled": cfg.Enabled,
 		"apps": map[string]any{
-			"android": map[string]any{"appId": cfg.Android.AppID, "configured": wechat.Configured(cfg.Android)},
-			"ios":     map[string]any{"appId": cfg.IOS.AppID, "configured": wechat.Configured(cfg.IOS)},
-			"web":     map[string]any{"appId": cfg.Web.AppID, "configured": wechat.Configured(cfg.Web)},
+			"android": map[string]any{"appId": cfg.Android.AppID, "universalLink": cfg.Android.UniversalLink, "configured": wechat.Configured(cfg.Android)},
+			"ios":     map[string]any{"appId": cfg.IOS.AppID, "universalLink": cfg.IOS.UniversalLink, "configured": wechat.Configured(cfg.IOS)},
+			"web":     map[string]any{"appId": cfg.Web.AppID, "universalLink": cfg.Web.UniversalLink, "configured": wechat.Configured(cfg.Web)},
 		},
 	})
 }

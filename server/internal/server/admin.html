@@ -173,6 +173,17 @@ function renderWeChat(cfg) {
     sub.appendChild(subLegend);
     sub.appendChild(field("AppID", app.appId || "", "wechat." + key + ".appId"));
     sub.appendChild(secretField("AppSecret", app.secret || "", "wechat." + key + ".secret"));
+    if (key === "ios") {
+      const ul = field("Universal Link", app.universalLink || "", "wechat.ios.universalLink");
+      const ulHint = document.createElement("div");
+      ulHint.className = "hint";
+      ulHint.style.fontSize = "12px";
+      ulHint.style.color = "#8a8a8a";
+      ulHint.style.marginTop = "4px";
+      ulHint.textContent = "iOS 专用：微信授权回跳的通用链接（https 开头，如 https://game.example.com/xxf/）。需同时在 Xcode 配置 Associated Domains，并在该域名托管 apple-app-site-association。留空则本包不注入微信 scheme，iOS 走本地模拟登录。";
+      ul.appendChild(ulHint);
+      sub.appendChild(ul);
+    }
     grid.appendChild(sub);
   });
   box.appendChild(grid);

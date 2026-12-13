@@ -89,6 +89,7 @@ func (s *Server) handleAdminWeChat(w http.ResponseWriter, r *http.Request) {
 func trimApp(app model.WeChatApp) model.WeChatApp {
 	app.AppID = strings.TrimSpace(app.AppID)
 	app.Secret = strings.TrimSpace(app.Secret)
+	app.UniversalLink = strings.TrimSpace(app.UniversalLink)
 	return app
 }
 

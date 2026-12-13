@@ -169,11 +169,15 @@ jobs:
         env:
           XXF_APK_OUTPUT: ${{ github.workspace }}/XXF-android-arm64.apk
         run: |
-          # 安卓 SDK 工具（sdkmanager）要求 JDK 17，否则报 "requires JDK 17 or later"
-          export JAVA_HOME="${JAVA_HOME_17_ARM64}"
+          # 安卓 SDK 工具（sdkmanager）要求 JDK 17，否则报 class file version 61.0
+          # 注意：macOS runner 暴露的变量名是小写 JAVA_HOME_17_arm64（bash 大小写敏感，
+          # 写成 JAVA_HOME_17_ARM64 会展开为空，导致 Unity 子进程回落到默认 JDK 11）。
+          # 优先用 macOS 原生 /usr/libexec/java_home 精确定位 JDK 17。
+          JDK17="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
+          if [ -z "$JDK17" ]; then JDK17="${JAVA_HOME_17_arm64:-${JAVA_HOME_17_ARM64}}"; fi
+          export JAVA_HOME="$JDK17"
           export PATH="$JAVA_HOME/bin:$PATH"
-          # 双保险：Unity 调起的 cmdline-tools 仍可能走系统默认 JDK，直接跳过版本检查
-          export SKIP_JDK_VERSION_CHECK=1
+          echo "JAVA_HOME=$JAVA_HOME"
           java -version
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \

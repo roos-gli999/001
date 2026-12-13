@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -150,9 +151,51 @@ namespace LuaFramework
 			}
 		}
 
-		private void StartWechatLogin(string appId)
+		[Serializable]
+		private class WechatLoginArgs
 		{
-			Debug.Log("[WeChat] StartWechatLogin begin appId=" + (appId ?? ""));
+			public string appId;
+			public string universalLink;
+		}
+
+#if UNITY_IOS
+		[DllImport("__Internal")]
+		private static extern void xxf_wechat_login(string appId, string universalLink);
+#endif
+
+		// args 约定：Lua 侧传 JSON {appId, universalLink}；兼容旧版本只传 appId 纯字符串。
+		private void StartWechatLogin(string args)
+		{
+			string appId = args ?? "";
+			string universalLink = "";
+			if (!string.IsNullOrEmpty(args))
+			{
+				string trimmed = args.TrimStart();
+				if (trimmed.Length > 0 && trimmed[0] == '{')
+				{
+					WechatLoginArgs parsed = null;
+					try { parsed = JsonUtility.FromJson<WechatLoginArgs>(args); } catch { }
+					if (parsed != null)
+					{
+						appId = parsed.appId ?? "";
+						universalLink = parsed.universalLink ?? "";
+					}
+				}
+			}
+			Debug.Log("[WeChat] StartWechatLogin appId=" + appId);
+
+#if UNITY_IOS
+			try
+			{
+				xxf_wechat_login(appId, universalLink);
+				Debug.Log("[WeChat] iOS xxf_wechat_login called");
+			}
+			catch (Exception ex)
+			{
+				Debug.LogError("[WeChat] iOS 调起微信登录失败: " + ex.ToString());
+				OnWechatAuthResp("{\"errCode\":-100,\"msg\":\"调起微信失败\"}");
+			}
+#elif UNITY_ANDROID
 			try
 			{
 				using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
@@ -160,7 +203,7 @@ namespace LuaFramework
 				using AndroidJavaClass androidJavaClass2 = new AndroidJavaClass("com.xilaifeng.app.WeChatHelper");
 				Debug.Log("[WeChat] currentActivity=" + ((androidJavaObject == null) ? "null" : androidJavaObject.Call<string>("getPackageName", Array.Empty<object>())));
 				// AppID 由服务端管理后台下发，Java 侧动态 registerApp，换 AppID 不用重新打包
-				androidJavaClass2.CallStatic("login", androidJavaObject, appId ?? "");
+				androidJavaClass2.CallStatic("login", androidJavaObject, appId);
 				Debug.Log("[WeChat] WeChatHelper.login called");
 			}
 			catch (Exception ex)
@@ -168,6 +211,9 @@ namespace LuaFramework
 				Debug.LogError("[WeChat] 调起微信登录失败: " + ex.ToString());
 				OnWechatAuthResp("{\"errCode\":-100,\"msg\":\"调起微信失败\"}");
 			}
+#else
+			OnWechatAuthResp("{\"errCode\":-100,\"msg\":\"当前平台不支持微信登录\"}");
+#endif
 		}
 
 		public void OnWechatAuthResp(string json)

@@ -67,6 +67,8 @@ local wechatLoginTimer
 local wechatServerEnabled = false
 -- 服务端下发的当前平台微信 AppID（安卓端会动态 registerApp，换 AppID 不用重新打包）
 local wechatServerAppId = ""
+-- 服务端下发的当前平台微信 Universal Link（iOS 专用，授权回跳域名）
+local wechatServerUniversalLink = ""
 local IsAgree = true
 
 local timer
@@ -1314,6 +1316,7 @@ function LoginPanel.LoadWechatConfig()
     local apps = resp.apps or {}
     local app = apps[this.WechatPlatform()]
     wechatServerAppId = (app ~= nil and app.appId) or ""
+    wechatServerUniversalLink = (app ~= nil and app.universalLink) or ""
     wechatServerEnabled = resp.enabled == true and app ~= nil and app.configured == true
 end
 
@@ -1368,8 +1371,8 @@ function LoginPanel.OnClickWechatLogin(go)
         Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "您还没有同意用户协议哦……"})
         return
     end
-    -- 安卓端已接入微信 SDK 桥接；iOS 端还没移植原生 SDK，先继续走本地模拟登录，避免点了只报错
-    local canUseNativeWechat = wechatServerEnabled == true and luaAppConfig.Platform ~= "ios"
+    -- 安卓 / iOS 均已接入微信 SDK 桥接；服务端未配置当前平台参数时回落到本地模拟登录
+    local canUseNativeWechat = wechatServerEnabled == true
     if luaAppConfig.LocalMode == true and canUseNativeWechat ~= true then
         coroutine.start(this.LocalWechatLogin)
         return
@@ -1382,7 +1385,7 @@ function LoginPanel.OnClickWechatLogin(go)
     Event.Brocast(GameEvent.ShowUI, "RequestingPanel")
     if nativeMgr ~= nil then
         this.StartWechatLoginTimer()
-        nativeMgr:CallNative("WeChat", "Login", wechatServerAppId or "")
+        nativeMgr:CallNative("WeChat", "Login", json.encode({appId = wechatServerAppId or "", universalLink = wechatServerUniversalLink or ""}))
     else
         this.StopWechatLoginTimer()
         wechatLoginning = false

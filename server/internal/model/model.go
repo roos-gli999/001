@@ -48,8 +48,9 @@ func (u User) Public() PublicUser {
 
 // WeChatApp 是一个端（Android/iOS/H5）的微信开放平台应用参数。
 type WeChatApp struct {
-	AppID  string `json:"appId"`
-	Secret string `json:"secret"`
+	AppID        string `json:"appId"`
+	Secret       string `json:"secret"`
+	UniversalLink string `json:"universalLink"` // iOS 专用：微信授权回跳的 universal link（https 域名）
 }
 
 // WeChatConfig 是微信登录配置，管理后台可改，存进数据文件后即时生效。

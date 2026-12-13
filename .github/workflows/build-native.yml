@@ -62,7 +62,15 @@ jobs:
           password: ${{ secrets.UNITY_PASSWORD }}
           return-license: never
 
+      - name: Patch LuaAppConfig platform to ios
+        run: |
+          sed -i '' 's/^M.Platform = "android"$/M.Platform = "ios"/' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
+          grep -n 'M.Platform' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
+
       - name: Build iOS Xcode project
+        env:
+          WECHAT_IOS_APPID: ${{ secrets.WECHAT_IOS_APPID }}
+          WECHAT_IOS_UNIVERSAL_LINK: ${{ secrets.WECHAT_IOS_UNIVERSAL_LINK }}
         run: |
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
