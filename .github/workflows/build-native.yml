@@ -1,0 +1,122 @@
+name: Build Native Packages
+
+# 双端打包：Android APK + iOS 未签名 IPA（参考 baobao 的构建方式）
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "client/Assets/**"
+      - "client/ProjectSettings/**"
+      - "client/Packages/**"
+      - ".github/workflows/**"
+
+env:
+  UNITY_VERSION: 2022.3.62f3
+  APP_VERSION: 1.8.12
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: client/Library
+          key: Library-Android-${{ hashFiles('client/Assets/**', 'client/ProjectSettings/**', 'client/Packages/**') }}
+          restore-keys: Library-Android-
+
+      - name: Build Android
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: client
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: Android
+          androidMinSdkVersion: 22
+          androidTargetSdkVersion: 34
+          allowDirtyBuild: true
+
+      - name: Sign APK (optional)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          UNSIGNED=$(ls build/Android/*.apk | head -1)
+          echo "unsigned: $UNSIGNED"
+          if [ -z "$KS_B64" ]; then
+            echo "未配置 ANDROID_KEYSTORE_BASE64，输出未签名 APK"
+            cp "$UNSIGNED" "XXF-android-${{ env.APP_VERSION }}-unsigned.apk"
+            exit 0
+          fi
+          echo "$KS_B64" | base64 -d > release.jks
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+          "$BT/zipalign" -f -p 4 "$UNSIGNED" aligned.apk
+          "$BT/apksigner" sign --ks release.jks --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
+            --ks-key-alias "$KEY_ALIAS" --v1-signing-enabled true --v2-signing-enabled true \
+            --out "XXF-android-${{ env.APP_VERSION }}-signed.apk" aligned.apk
+          "$BT/apksigner" verify --print-certs "XXF-android-${{ env.APP_VERSION }}-signed.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XXF-android
+          path: XXF-android-*.apk
+          if-no-files-found: error
+
+  ios:
+    name: iOS IPA (unsigned)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: client/Library
+          key: Library-iOS-${{ hashFiles('client/Assets/**', 'client/ProjectSettings/**', 'client/Packages/**') }}
+          restore-keys: Library-iOS-
+
+      - name: Build iOS Xcode project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: client
+          unityVersion: ${{ env.UNITY_VERSION }}
+          targetPlatform: iOS
+          allowDirtyBuild: true
+
+      - name: Package unsigned IPA
+        run: |
+          cd build/iOS
+          xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone \
+            -configuration Release -sdk iphoneos -arch arm64 \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+          APP=$(find build -name "*.app" -type d | head -1)
+          echo "APP=$APP"
+          mkdir -p Payload
+          cp -r "$APP" Payload/
+          zip -qry "$GITHUB_WORKSPACE/XXF-ios-${{ env.APP_VERSION }}-unsigned.ipa" Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: XXF-ios
+          path: XXF-ios-*-unsigned.ipa
+          if-no-files-found: error
