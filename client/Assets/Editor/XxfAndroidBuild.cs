@@ -57,6 +57,35 @@ public static class XxfAndroidBuild
         Debug.Log("XXF_BUILD_SUCCESS=" + output);
     }
 
+    public static void BuildIOS()
+    {
+        const string scene = "Assets/Scenes/SampleScene.unity";
+        string output = Environment.GetEnvironmentVariable("XXF_IOS_OUTPUT");
+        if (string.IsNullOrEmpty(output))
+        {
+            output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "build", "ios"));
+        }
+        Directory.CreateDirectory(output);
+
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+        PlayerSettings.iOS.targetOSVersionString = "12.0";
+        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { scene },
+            locationPathName = output,
+            target = BuildTarget.iOS,
+            options = BuildOptions.None
+        };
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new Exception("iOS build failed: " + report.summary.result + ", errors=" + report.summary.totalErrors);
+        }
+        Debug.Log("XXF_IOS_BUILD_SUCCESS=" + output);
+    }
+
     private static bool editorFlowActive;
     private static bool editorFlowFinished;
     private static bool editorFlowSucceeded;
