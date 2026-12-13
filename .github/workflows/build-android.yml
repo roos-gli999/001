@@ -10,6 +10,9 @@ on:
       - "client/**"
       - ".github/workflows/build-android.yml"
 
+permissions:
+  contents: write
+
 env:
   UNITY_VERSION: 2022.3.62f3
   UNITY_CHANGESET: 96770f904ca7
@@ -21,6 +24,7 @@ jobs:
     name: libtolua arm64-v8a
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Prepare NDK toolchain
         run: |
           set -e
@@ -65,7 +69,7 @@ jobs:
 
       - name: Compile libtolua.so
         run: |
-          set -e
+          set -eo pipefail
           TC="$NDK_TC"
           CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
           ROOT="$PWD/src"
@@ -84,7 +88,7 @@ jobs:
             "$S/lsproto.c" "$S/sproto.c" \
             "$P/binding/lua/pbc-lua.c" "$P"/src/*.c \
             -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
-            -lm -llog -o libtolua.so
+            -lm -llog -o libtolua.so 2>&1 | tee compile.log
           ls -l libtolua.so
 
       - name: Verify exported symbols
@@ -97,6 +101,18 @@ jobs:
                    luaopen_ffi luaopen_jit tolua_pushcfunction; do
             grep -qw "$s" syms.txt || { echo "MISSING $s"; exit 1; }
           done
+
+      - name: Publish compile log
+        if: failure()
+        run: |
+          set -e
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          if [ -f compile.log ]; then cp compile.log build-errors.log; else echo "compile.log not created" > build-errors.log; fi
+          git checkout -B ci-log
+          git add -f build-errors.log
+          git commit -m "ci: arm64 compile log" || true
+          git push -f origin ci-log
 
       - name: Upload libtolua.so
         uses: actions/upload-artifact@v4
