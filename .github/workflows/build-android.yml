@@ -193,3 +193,15 @@ jobs:
           name: unity-android-log
           path: unity-android.log
           if-no-files-found: ignore
+
+      - name: Publish unity log
+        if: failure()
+        run: |
+          set -e
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          if [ -f unity-android.log ]; then tail -n 400 unity-android.log > unity-errors.log; else echo "unity-android.log not created" > unity-errors.log; fi
+          git checkout -B ci-log
+          git add -f unity-errors.log
+          git commit -m "ci: android unity log" || true
+          git push -f origin ci-log
