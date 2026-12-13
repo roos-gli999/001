@@ -169,6 +169,10 @@ jobs:
         env:
           XXF_APK_OUTPUT: ${{ github.workspace }}/XXF-android-arm64.apk
         run: |
+          # 安卓 SDK 工具（sdkmanager）要求 JDK 17，否则报 "requires JDK 17 or later"
+          export JAVA_HOME="${JAVA_HOME_17_ARM64}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
             -projectPath client \
