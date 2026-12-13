@@ -23,17 +23,17 @@ public static class XxfAndroidBuild
         string jdk = Environment.GetEnvironmentVariable("JAVA_HOME");
         if (!string.IsNullOrEmpty(jdk))
         {
-            UnityEditor.Android.AndroidExternalToolsSettings.jdkRootPath = jdk;
+            SetAndroidToolPath("jdkRootPath", jdk);
         }
         string sdk = Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT");
         if (!string.IsNullOrEmpty(sdk))
         {
-            UnityEditor.Android.AndroidExternalToolsSettings.sdkRootPath = sdk;
+            SetAndroidToolPath("sdkRootPath", sdk);
         }
         string ndk = Environment.GetEnvironmentVariable("ANDROID_NDK_ROOT");
         if (!string.IsNullOrEmpty(ndk))
         {
-            UnityEditor.Android.AndroidExternalToolsSettings.ndkRootPath = ndk;
+            SetAndroidToolPath("ndkRootPath", ndk);
         }
 
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.Mono2x);
@@ -55,6 +55,20 @@ public static class XxfAndroidBuild
             throw new Exception("Android build failed: " + report.summary.result + ", errors=" + report.summary.totalErrors);
         }
         Debug.Log("XXF_BUILD_SUCCESS=" + output);
+    }
+
+    private static void SetAndroidToolPath(string property, string value)
+    {
+        Type settingsType = Type.GetType("UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
+        if (settingsType == null)
+        {
+            return;
+        }
+        System.Reflection.PropertyInfo info = settingsType.GetProperty(property, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+        if (info != null && info.CanWrite)
+        {
+            info.SetValue(null, value);
+        }
     }
 
     public static void BuildIOS()
