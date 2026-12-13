@@ -27,6 +27,10 @@ M.ApiBaseUrl = useLocal and ("http://" .. host .. ":9100") or ("https://" .. hos
 M.RegistUrl = M.ApiBaseUrl .. "/api/register"
 M.LoginUrl  = M.ApiBaseUrl .. "/api/login"
 M.WechatLoginUrl = M.ApiBaseUrl .. "/api/wechat/login"
+-- 公开的微信登录配置(是否启用/当前平台是否已配 AppID)，用来决定微信按钮走真实授权还是本地模拟
+M.WechatConfigUrl = M.ApiBaseUrl .. "/api/wechat/config"
+-- 微信登录平台标识：服务端按此选 AppID(android/ios/web)。iOS 打包时改成 "ios"
+M.Platform = "android"
 M.RefreshTokenUrl = M.ApiBaseUrl .. "/api/auth/refresh"
 -- 登录前拉取的运营提示(服务器维护/强更新)，公开无鉴权；两者互斥
 M.NoticeUrl = M.ApiBaseUrl .. "/api/notice"

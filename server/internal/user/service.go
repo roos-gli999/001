@@ -152,6 +152,58 @@ func (s *Service) WeChatLogin(code, nickname, head string, sex int) (model.Publi
 	return result.Public(), nil
 }
 
+// WeChatLoginByOpenID 走真实微信授权：按 openid 建号或复用已有账号，并同步最新昵称/头像。
+func (s *Service) WeChatLoginByOpenID(openid, nickname, head string, sex int) (model.PublicUser, error) {
+	openid = strings.TrimSpace(openid)
+	if openid == "" || len(openid) > 128 {
+		return model.PublicUser{}, ErrInvalidInput
+	}
+	nickname = strings.TrimSpace(nickname)
+	if nickname == "" {
+		nickname = "微信玩家"
+	}
+	if !validNickname(nickname) {
+		nickname = "微信玩家"
+	}
+	if !validHead(head) {
+		head = ""
+	}
+	if !validSex(sex) {
+		sex = 0
+	}
+
+	var result model.User
+	err := s.store.Update(func(state *store.State) error {
+		for _, existing := range state.Users {
+			if existing.WeChatID == openid {
+				existing.NickName = nickname
+				existing.Head = head
+				existing.Sex = sex
+				state.Users[userKey(existing.ID)] = existing
+				result = existing
+				return nil
+			}
+		}
+		state.NextUserID++
+		result = model.User{
+			ID:         state.NextUserID,
+			Username:   "wx_" + openid,
+			WeChatID:   openid,
+			NickName:   nickname,
+			Head:       head,
+			Sex:        sex,
+			InviteCode: state.NextUserID,
+			CreatedAt:  s.now().UTC(),
+		}
+		state.Users[userKey(result.ID)] = result
+		return nil
+	})
+	if err != nil {
+		return model.PublicUser{}, err
+	}
+	return result.Public(), nil
+}
+
 func (s *Service) Get(id int64) (model.PublicUser, error) {
 	var result model.User
 	found := false

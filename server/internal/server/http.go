@@ -17,6 +17,7 @@ import (
 	"xixiangfeng.local/server/internal/rules"
 	"xixiangfeng.local/server/internal/store"
 	"xixiangfeng.local/server/internal/user"
+	"xixiangfeng.local/server/internal/wechat"
 )
 
 type Server struct {
@@ -89,11 +90,13 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/register", allowMethod(http.MethodPost, s.handleRegister))
 	mux.HandleFunc("/api/login", allowMethod(http.MethodPost, s.handleLogin))
 	mux.HandleFunc("/api/wechat/login", allowMethod(http.MethodPost, s.handleWeChatLogin))
+	mux.HandleFunc("/api/wechat/config", allowMethod(http.MethodGet, s.handleWeChatConfig))
 	mux.HandleFunc("/api/auth/refresh", allowMethod(http.MethodPost, s.handleRefresh))
 	mux.HandleFunc("/api/notice", allowMethod(http.MethodGet, s.handleNotice))
 	mux.HandleFunc("/healthz", allowMethod(http.MethodGet, s.handleHealth))
 	mux.HandleFunc("/admin", s.handleAdminPage)
 	mux.HandleFunc("/api/admin/rules", s.handleAdminRules)
+	mux.HandleFunc("/api/admin/wechat", s.handleAdminWeChat)
 	mux.HandleFunc("/ws", s.handleWebSocket)
 	return mux
 }
@@ -124,6 +127,8 @@ type wechatInput struct {
 	Head     string `json:"head"`
 	Avatar   string `json:"avatar"`
 	Sex      int    `json:"sex"`
+	OS       string `json:"os"`
+	Platform string `json:"platform"`
 }
 
 type refreshInput struct {
@@ -228,13 +233,56 @@ func (s *Server) handleWeChatLogin(w http.ResponseWriter, r *http.Request) {
 		input.Head = r.FormValue("head")
 		input.Avatar = r.FormValue("avatar")
 		input.Sex = formInt(r, "sex")
+		input.OS = r.FormValue("os")
+		input.Platform = r.FormValue("platform")
 	}
+
+	cfg := s.wechatConfig()
+	app := cfg.AppFor(firstNonEmpty(input.Platform, input.OS))
+	if cfg.Enabled && wechat.Configured(app) && !strings.HasPrefix(input.Code, "local-") {
+		profile, err := wechat.Exchange(app, input.Code)
+		if err != nil {
+			writeError(w, http.StatusUnauthorized, err.Error())
+			return
+		}
+		account, err := s.users.WeChatLoginByOpenID(profile.OpenID, profile.Nickname, profile.Head, profile.Sex)
+		if err != nil {
+			writeUserError(w, err)
+			return
+		}
+		s.writeTokens(w, r, http.StatusOK, account)
+		return
+	}
+
+	// 未启用微信登录或参数未配置时，保留本地模拟登录，方便内网/模拟器联调。
 	account, err := s.users.WeChatLogin(input.Code, firstNonEmpty(input.NickName, input.Nickname), firstNonEmpty(input.Head, input.Avatar), input.Sex)
 	if err != nil {
 		writeUserError(w, err)
 		return
 	}
 	s.writeTokens(w, r, http.StatusOK, account)
+}
+
+// handleWeChatConfig 把客户端需要的微信参数（不含 secret）下发，用来决定是否显示微信登录。
+func (s *Server) handleWeChatConfig(w http.ResponseWriter, r *http.Request) {
+	cfg := s.wechatConfig()
+	writeJSON(w, http.StatusOK, map[string]any{
+		"code":    0,
+		"enabled": cfg.Enabled,
+		"apps": map[string]any{
+			"android": map[string]any{"appId": cfg.Android.AppID, "configured": wechat.Configured(cfg.Android)},
+			"ios":     map[string]any{"appId": cfg.IOS.AppID, "configured": wechat.Configured(cfg.IOS)},
+			"web":     map[string]any{"appId": cfg.Web.AppID, "configured": wechat.Configured(cfg.Web)},
+		},
+	})
+}
+
+func (s *Server) wechatConfig() model.WeChatConfig {
+	var cfg model.WeChatConfig
+	if s.data != nil {
+		s.data.View(func(state *store.State) { cfg = state.WeChat })
+	}
+	return cfg
 }
 
 func (s *Server) handleRefresh(w http.ResponseWriter, r *http.Request) {

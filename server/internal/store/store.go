@@ -24,6 +24,7 @@ type State struct {
 	Records    map[string][]model.Record `json:"records"`
 	Notice     model.NoticeConfig        `json:"notice"`
 	Rules      rules.Config              `json:"rules"`
+	WeChat     model.WeChatConfig        `json:"wechat"`
 }
 
 type Store struct {

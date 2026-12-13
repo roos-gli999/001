@@ -3,7 +3,9 @@ package server
 import (
 	_ "embed"
 	"net/http"
+	"strings"
 
+	"xixiangfeng.local/server/internal/model"
 	"xixiangfeng.local/server/internal/rules"
 	"xixiangfeng.local/server/internal/store"
 )
@@ -48,6 +50,46 @@ func (s *Server) handleAdminRules(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Allow", http.MethodGet+", "+http.MethodPut)
 		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
 	}
+}
+
+// handleAdminWeChat 读写微信登录配置：GET 返回当前配置，PUT/POST 保存并即时生效。
+func (s *Server) handleAdminWeChat(w http.ResponseWriter, r *http.Request) {
+	if !s.adminAuthorized(r) {
+		writeError(w, http.StatusUnauthorized, "管理密钥无效")
+		return
+	}
+	switch r.Method {
+	case http.MethodGet:
+		writeJSON(w, http.StatusOK, map[string]any{"code": 0, "wechat": s.wechatConfig()})
+	case http.MethodPut, http.MethodPost:
+		var cfg model.WeChatConfig
+		if err := decodeJSON(w, r, &cfg); err != nil {
+			writeError(w, http.StatusBadRequest, "参数格式不正确")
+			return
+		}
+		cfg.Android = trimApp(cfg.Android)
+		cfg.IOS = trimApp(cfg.IOS)
+		cfg.Web = trimApp(cfg.Web)
+		if s.data != nil {
+			if err := s.data.Update(func(state *store.State) error {
+				state.WeChat = cfg
+				return nil
+			}); err != nil {
+				writeError(w, http.StatusInternalServerError, "保存配置失败")
+				return
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"code": 0, "wechat": cfg})
+	default:
+		w.Header().Set("Allow", http.MethodGet+", "+http.MethodPut)
+		writeError(w, http.StatusMethodNotAllowed, "method not allowed")
+	}
+}
+
+func trimApp(app model.WeChatApp) model.WeChatApp {
+	app.AppID = strings.TrimSpace(app.AppID)
+	app.Secret = strings.TrimSpace(app.Secret)
+	return app
 }
 
 func (s *Server) adminAuthorized(r *http.Request) bool {

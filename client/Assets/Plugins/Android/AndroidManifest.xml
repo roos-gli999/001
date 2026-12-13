@@ -27,5 +27,12 @@
             <meta-data android:name="unityplayer.UnityActivity" android:value="true" />
             <meta-data android:name="notch_support" android:value="true" />
         </activity>
+        <!-- 微信授权回调：包名必须是 applicationId + ".wxapi"，类名必须是 WXEntryActivity -->
+        <activity
+            android:name="com.xilaifeng.app.wxapi.WXEntryActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

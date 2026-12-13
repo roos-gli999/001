@@ -12,7 +12,7 @@ namespace LuaFramework
 			Debug.Log($"[Native] {className}.{methodName}({args})");
 			if (className == "WeChat" && methodName == "Login")
 			{
-				StartWechatLogin();
+				StartWechatLogin(args);
 			}
 			else if (className == "Lighting" && methodName == "Setup")
 			{
@@ -150,16 +150,17 @@ namespace LuaFramework
 			}
 		}
 
-		private void StartWechatLogin()
+		private void StartWechatLogin(string appId)
 		{
-			Debug.Log("[WeChat] StartWechatLogin begin");
+			Debug.Log("[WeChat] StartWechatLogin begin appId=" + (appId ?? ""));
 			try
 			{
 				using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
 				using AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
 				using AndroidJavaClass androidJavaClass2 = new AndroidJavaClass("com.xilaifeng.app.WeChatHelper");
 				Debug.Log("[WeChat] currentActivity=" + ((androidJavaObject == null) ? "null" : androidJavaObject.Call<string>("getPackageName", Array.Empty<object>())));
-				androidJavaClass2.CallStatic("login", androidJavaObject);
+				// AppID 由服务端管理后台下发，Java 侧动态 registerApp，换 AppID 不用重新打包
+				androidJavaClass2.CallStatic("login", androidJavaObject, appId ?? "");
 				Debug.Log("[WeChat] WeChatHelper.login called");
 			}
 			catch (Exception ex)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>牌桌参数管理后台</title>
+<title>游戏管理后台</title>
 <style>
   :root { color-scheme: dark; --bg:#141821; --card:#1d232e; --line:#2c3442; --text:#e8edf5; --muted:#8f9bad; --accent:#3ea6ff; --ok:#38c172; --err:#e35555; }
   * { box-sizing: border-box; }
@@ -26,11 +26,13 @@
   .row:last-child { border-bottom:0; }
   .row span.label { color:var(--muted); }
   .hint { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+  fieldset.wide { grid-column:1 / -1; }
+  .wx-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
 </style>
 </head>
 <body>
 <header>
-  <h1>牌桌参数管理后台</h1>
+  <h1>游戏管理后台</h1>
   <div class="auth">
     <input id="token" type="password" placeholder="管理密钥" autocomplete="current-password">
     <button id="load" class="ghost">读取配置</button>
@@ -40,7 +42,9 @@
 </header>
 <main id="form"></main>
 <script>
-const API = "/api/admin/rules";
+const RULES_API = "/api/admin/rules";
+const WECHAT_API = "/api/admin/wechat";
+const PLATFORMS = [["android", "安卓（Android）"], ["ios", "iOS"], ["web", "H5 / Web"]];
 const LABELS = {
   xiapai: "吓牌", baozi: "豹子", paodekuai: "跑得快", mahjong: "麻将", shisanshui: "十三水",
   code: "标识", name: "名称", maxPlayer: "最大人数", startNum: "开局人数", cardNum: "每人牌数",
@@ -61,6 +65,7 @@ const form = document.getElementById("form");
 const status = document.getElementById("status");
 const tokenInput = document.getElementById("token");
 let model = null;
+let wechat = null;
 
 function label(key) { return LABELS[key] || key; }
 function isNumberMap(value) { return value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(v => typeof v === "number"); }
@@ -99,6 +104,25 @@ function field(labelText, value, path, readonly) {
   return row;
 }
 
+function secretField(labelText, value, path) {
+  const row = document.createElement("div");
+  row.className = "row";
+  const name = document.createElement("span");
+  name.className = "label";
+  name.textContent = labelText;
+  row.appendChild(name);
+  const input = document.createElement("input");
+  input.type = "password";
+  input.value = value == null ? "" : value;
+  input.dataset.path = path;
+  input.dataset.type = "text";
+  input.autocomplete = "new-password";
+  input.placeholder = "未填写则不校验";
+  row.appendChild(input);
+  return row;
+}
+
+
 function renderFields(target, object, path, skip) {
   Object.keys(object).forEach(key => {
     if (skip && skip.includes(key)) return;
@@ -128,12 +152,40 @@ function renderGroup(object, path) {
   return box;
 }
 
+function renderWeChat(cfg) {
+  const box = document.createElement("fieldset");
+  box.className = "wide";
+  const legend = document.createElement("legend");
+  legend.textContent = "微信登录设置";
+  box.appendChild(legend);
+  const hint = document.createElement("div");
+  hint.className = "hint";
+  hint.textContent = "AppID / AppSecret 取自微信开放平台对应应用；保存后立即生效，客户端重新打开登录页即可用微信登录。留空的平台不会启用微信登录。";
+  box.appendChild(hint);
+  box.appendChild(field("启用微信登录", !!cfg.enabled, "wechat.enabled"));
+  const grid = document.createElement("div");
+  grid.className = "wx-grid";
+  PLATFORMS.forEach(([key, name]) => {
+    const app = cfg[key] || {};
+    const sub = document.createElement("fieldset");
+    const subLegend = document.createElement("legend");
+    subLegend.textContent = name;
+    sub.appendChild(subLegend);
+    sub.appendChild(field("AppID", app.appId || "", "wechat." + key + ".appId"));
+    sub.appendChild(secretField("AppSecret", app.secret || "", "wechat." + key + ".secret"));
+    grid.appendChild(sub);
+  });
+  box.appendChild(grid);
+  return box;
+}
+
 function render() {
   form.innerHTML = "";
   const games = model.games || {};
   GAMES.forEach(code => {
     if (games[code]) form.appendChild(renderGroup(games[code], "games." + code));
   });
+  if (wechat) form.appendChild(renderWeChat(wechat));
 }
 
 function setPath(object, path, value) {
@@ -143,14 +195,17 @@ function setPath(object, path, value) {
   cursor[keys[keys.length - 1]] = value;
 }
 
-function collect() {
-  const next = JSON.parse(JSON.stringify(model));
+function collect(prefix, source) {
+  const next = JSON.parse(JSON.stringify(source));
   document.querySelectorAll("[data-path]").forEach(input => {
+    const path = input.dataset.path;
+    const isWeChat = path.startsWith("wechat.");
+    if (prefix === "wechat." ? !isWeChat : isWeChat) return;
     const type = input.dataset.type;
     let value = input.value;
     if (type === "number") value = Number(input.value || 0);
     if (type === "bool") value = input.checked;
-    setPath(next, input.dataset.path, value);
+    setPath(next, prefix === "wechat." ? path.slice("wechat.".length) : path, value);
   });
   return next;
 }
@@ -160,9 +215,9 @@ function say(text, kind) {
   status.className = kind || "";
 }
 
-async function request(method, body) {
+async function request(method, endpoint, body) {
   const token = tokenInput.value.trim();
-  const response = await fetch(API, {
+  const response = await fetch(endpoint, {
     method,
     headers: { "Content-Type": "application/json", "X-Admin-Token": token },
     body: body ? JSON.stringify(body) : undefined
@@ -175,8 +230,12 @@ async function request(method, body) {
 document.getElementById("load").onclick = async () => {
   try {
     say("读取中…");
-    const data = await request("GET");
-    model = data.rules;
+    const [rulesData, wechatData] = await Promise.all([
+      request("GET", RULES_API),
+      request("GET", WECHAT_API)
+    ]);
+    model = rulesData.rules;
+    wechat = wechatData.wechat;
     render();
     say("已读取当前配置，修改后点「保存并生效」。", "ok");
     localStorage.setItem("xxf-admin-token", tokenInput.value.trim());
@@ -189,10 +248,14 @@ document.getElementById("save").onclick = async () => {
   if (!model) { say("请先读取配置。", "err"); return; }
   try {
     say("保存中…");
-    const data = await request("PUT", collect());
-    model = data.rules;
+    const [rulesData, wechatData] = await Promise.all([
+      request("PUT", RULES_API, collect("", model)),
+      request("PUT", WECHAT_API, collect("wechat.", wechat || { enabled: false, android: {}, ios: {}, web: {} }))
+    ]);
+    model = rulesData.rules;
+    wechat = wechatData.wechat;
     render();
-    say("已保存，下一局开始即按新参数结算。", "ok");
+    say("已保存并生效：玩法参数下一局开始按新参数结算，微信登录立即生效。", "ok");
   } catch (error) {
     say("保存失败：" + error.message, "err");
   }

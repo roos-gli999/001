@@ -62,6 +62,11 @@ local saveType
 
 local wechatLoginning
 local wechatLoginTimer
+-- 服务端（管理后台「微信登录设置」）是否已开启微信登录并配好当前平台的 AppID/Secret。
+-- 未配置时保留本地模拟登录，方便开放平台应用还没下来时联调。
+local wechatServerEnabled = false
+-- 服务端下发的当前平台微信 AppID（安卓端会动态 registerApp，换 AppID 不用重新打包）
+local wechatServerAppId = ""
 local IsAgree = true
 
 local timer
@@ -294,6 +299,7 @@ function LoginPanel.InitPanel()
     LuaHelper.SetActive(inputLoginAccount, luaAppConfig.LocalMode == true)
     LuaHelper.SetActive(inputLoginPassword, luaAppConfig.LocalMode == true)
     LuaHelper.SetActive(btnWechatLogin, true)
+    coroutine.start(this.LoadWechatConfig)
     LuaHelper.SetActive(btnXianLiaoLogin, false)
     LuaHelper.SetActive(btnPhoneLogin, false)
     LuaHelper.SetActive(btnLoginRegist, luaAppConfig.LocalMode == true)
@@ -1290,12 +1296,35 @@ function LoginPanel.AccountLogin()
     this.ApplyTokenLogin(resp)
 end
 
+function LoginPanel.WechatPlatform()
+    return luaAppConfig.Platform or "android"
+end
+
+-- 读取服务端公开的微信登录配置（不含 secret），决定微信按钮走真实授权还是本地模拟。
+function LoginPanel.LoadWechatConfig()
+    local www = WWW(luaAppConfig.WechatConfigUrl)
+    coroutine.www(www)
+    if www == nil or www.text == nil or www.text == "" then
+        return
+    end
+    local ok, resp = pcall(function() return json.decode(www.text) end)
+    if not ok or resp == nil then
+        return
+    end
+    local apps = resp.apps or {}
+    local app = apps[this.WechatPlatform()]
+    wechatServerAppId = (app ~= nil and app.appId) or ""
+    wechatServerEnabled = resp.enabled == true and app ~= nil and app.configured == true
+end
+
 function LoginPanel.LocalWechatLogin()
     local form = WWWForm()
     form:AddField("code", "local-demo")
     form:AddField("nickName", "本地玩家")
     form:AddField("head", "animal1")
     form:AddField("sex", "0")
+    form:AddField("os", this.WechatPlatform())
+    form:AddField("platform", this.WechatPlatform())
     local www = WWW(luaAppConfig.WechatLoginUrl, form)
     Event.Brocast(GameEvent.ShowUI, "RequestingPanel")
     coroutine.www(www)
@@ -1339,7 +1368,9 @@ function LoginPanel.OnClickWechatLogin(go)
         Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "您还没有同意用户协议哦……"})
         return
     end
-    if luaAppConfig.LocalMode == true then
+    -- 安卓端已接入微信 SDK 桥接；iOS 端还没移植原生 SDK，先继续走本地模拟登录，避免点了只报错
+    local canUseNativeWechat = wechatServerEnabled == true and luaAppConfig.Platform ~= "ios"
+    if luaAppConfig.LocalMode == true and canUseNativeWechat ~= true then
         coroutine.start(this.LocalWechatLogin)
         return
     end
@@ -1351,7 +1382,7 @@ function LoginPanel.OnClickWechatLogin(go)
     Event.Brocast(GameEvent.ShowUI, "RequestingPanel")
     if nativeMgr ~= nil then
         this.StartWechatLoginTimer()
-        nativeMgr:CallNative("WeChat", "Login", "")
+        nativeMgr:CallNative("WeChat", "Login", wechatServerAppId or "")
     else
         this.StopWechatLoginTimer()
         wechatLoginning = false
@@ -1406,6 +1437,8 @@ function LoginPanel.WechatLoginCoroutine(code)
     while retryCount <= maxRetries do
         local form = LuaFormData()
         form:AddField("code", code)
+        form:AddField("os", this.WechatPlatform())
+        form:AddField("platform", this.WechatPlatform())
         www = LuaHttpRequest(luaAppConfig.WechatLoginUrl, form)
         coroutine.www(www)
 

@@ -1,6 +1,9 @@
 package model
 
-import "time"
+import (
+	"strings"
+	"time"
+)
 
 type User struct {
 	ID           int64     `json:"id"`
@@ -40,6 +43,32 @@ func (u User) Public() PublicUser {
 		RoomCard:   u.RoomCard,
 		Gold:       u.Gold,
 		InviteCode: u.InviteCode,
+	}
+}
+
+// WeChatApp 是一个端（Android/iOS/H5）的微信开放平台应用参数。
+type WeChatApp struct {
+	AppID  string `json:"appId"`
+	Secret string `json:"secret"`
+}
+
+// WeChatConfig 是微信登录配置，管理后台可改，存进数据文件后即时生效。
+type WeChatConfig struct {
+	Enabled bool      `json:"enabled"`
+	Android WeChatApp `json:"android"`
+	IOS     WeChatApp `json:"ios"`
+	Web     WeChatApp `json:"web"`
+}
+
+// AppFor 按客户端平台取对应参数，未知平台回落到 H5 配置。
+func (c WeChatConfig) AppFor(platform string) WeChatApp {
+	switch strings.ToLower(strings.TrimSpace(platform)) {
+	case "android":
+		return c.Android
+	case "ios":
+		return c.IOS
+	default:
+		return c.Web
 	}
 }
 
