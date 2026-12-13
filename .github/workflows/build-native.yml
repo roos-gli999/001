@@ -30,11 +30,25 @@ jobs:
       - name: Install Unity Editor and iOS module
         run: |
           set -e
+          # Apple Silicon runner 运行 Intel 版 Unity 需要 Rosetta
+          sudo softwareupdate --install-rosetta --agree-to-license || true
           curl -fsSL -o unity.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorInstaller/Unity-${UNITY_VERSION}.pkg"
           sudo installer -pkg unity.pkg -target /
           curl -fsSL -o ios.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorTargetInstaller/UnitySetup-iOS-Support-for-Editor-${UNITY_VERSION}.pkg"
           sudo installer -pkg ios.pkg -target /
-          ls -d "/Applications/Unity/Hub/Editor/${UNITY_VERSION}/Unity.app"
+          echo "=== 查找 Unity.app ==="
+          ls -la /Applications || true
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' 2>/dev/null | head -n 1)"
+          if [ -z "$UNITY_APP" ]; then
+            echo "Unity.app 未找到，打印目录结构"
+            find /Applications -maxdepth 5 -type d 2>/dev/null | head -n 80
+            exit 1
+          fi
+          UNITY_BIN="$UNITY_APP/Contents/MacOS/Unity"
+          echo "UNITY_APP=$UNITY_APP"
+          echo "UNITY_BIN=$UNITY_BIN"
+          "$UNITY_BIN" -version || true
+          echo "UNITY_BIN=$UNITY_BIN" >> "$GITHUB_ENV"
 
       - name: Activate license
         uses: game-ci/unity-activate@v2
@@ -45,13 +59,14 @@ jobs:
 
       - name: Build iOS Xcode project
         run: |
-          UNITY="/Applications/Unity/Hub/Editor/${UNITY_VERSION}/Unity.app/Contents/MacOS/Unity"
-          "$UNITY" -batchmode -nographics -quit \
+          echo "使用 Unity: $UNITY_BIN"
+          "$UNITY_BIN" -batchmode -nographics -quit \
             -projectPath client \
             -executeMethod XxfAndroidBuild.BuildIOS \
             -logFile "$GITHUB_WORKSPACE/unity-ios.log" \
             || { echo "=== Unity 日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-ios.log"; exit 1; }
           grep -q "XXF_IOS_BUILD_SUCCESS" "$GITHUB_WORKSPACE/unity-ios.log"
+          ls -la build/ios
 
       - name: Package unsigned IPA
         run: |
