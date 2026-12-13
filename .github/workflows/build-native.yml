@@ -51,7 +51,20 @@ jobs:
           echo "UNITY_BIN=$UNITY_BIN" >> "$GITHUB_ENV"
 
       - name: Activate license
-        uses: game-ci/unity-activate@v2
+        run: |
+          set -e
+          # game-ci/unity-activate 不支持 darwin，这里直接用 Unity 账号激活 Personal 许可证
+          "$UNITY_BIN" -batchmode -nographics -quit \
+            -logFile "$GITHUB_WORKSPACE/activate.log" \
+            -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" || true
+          tail -n 120 "$GITHUB_WORKSPACE/activate.log" || true
+          LIC="/Library/Application Support/Unity/Unity_lic.ulf"
+          if [ ! -f "$LIC" ]; then
+            echo "账号激活未生成许可证，尝试使用 UNITY_LICENSE"
+            sudo mkdir -p "/Library/Application Support/Unity"
+            printf '%s' "$UNITY_LICENSE" | sudo tee "$LIC" > /dev/null
+          fi
+          ls -l "$LIC"
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
