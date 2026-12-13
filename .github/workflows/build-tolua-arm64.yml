@@ -32,11 +32,13 @@ jobs:
           set -e
           mkdir -p src && cd src
           curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
-          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/refs/heads/master
+          # sproto 固定到兼容 Lua 5.1/LuaJIT 的版本（新版 lsproto.c 只支持 5.3+）
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz
           tar xzf sproto.tar.gz
           tar xzf pbc.tar.gz
+          mv sproto-cf99* sproto-master
           ls -d */
 
       - name: Build LuaJIT (arm64)
