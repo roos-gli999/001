@@ -1,0 +1,115 @@
+name: Build tolua arm64
+
+# 为 MuMu(Arm64 转译，无 armeabi-v7a) 构建 arm64-v8a 版 libtolua.so
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-tolua-arm64.yml"
+
+env:
+  ANDROID_API: 21
+
+jobs:
+  build:
+    name: libtolua arm64-v8a
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare NDK toolchain
+        run: |
+          set -e
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
+            NDK=$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -1)
+          fi
+          echo "NDK=$NDK"
+          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "NDK_TC=$TC" >> "$GITHUB_ENV"
+
+      - name: Fetch sources
+        run: |
+          set -e
+          mkdir -p src && cd src
+          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/refs/heads/master
+          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
+          tar xzf tolua.tar.gz
+          tar xzf sproto.tar.gz
+          tar xzf pbc.tar.gz
+          ls -d */
+
+      - name: Build LuaJIT (arm64)
+        run: |
+          set -e
+          TC="$NDK_TC"
+          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
+          cd src/tolua_runtime-master/luajit-2.1
+          make -j"$(nproc)" \
+            HOST_CC="gcc -m64" \
+            CROSS="$TC/aarch64-linux-android-" \
+            STATIC_CC="$CC" \
+            DYNAMIC_CC="$CC -fPIC" \
+            TARGET_LD="$CC" \
+            TARGET_AR="$TC/llvm-ar rcus" \
+            TARGET_STRIP="$TC/llvm-strip" \
+            TARGET_SYS=Linux \
+            TARGET_FLAGS="-fPIC" \
+            amalg
+          ls -l src/libluajit.a
+
+      - name: Compile libtolua.so
+        run: |
+          set -e
+          TC="$NDK_TC"
+          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
+          ROOT="$PWD/src"
+          T="$ROOT/tolua_runtime-master"
+          S="$ROOT/sproto-master"
+          P="$ROOT/pbc-master"
+
+          $CC -shared -fPIC -O2 -std=gnu99 -DANDROID \
+            -I "$T/luajit-2.1/src" \
+            -I "$T" \
+            -I "$S" \
+            -I "$P" \
+            -I "$P/binding/lua" \
+            "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
+            "$T/cjson/strbuf.c" "$T/cjson/lua_cjson.c" "$T/cjson/fpconv.c" \
+            "$T/luasocket/auxiliar.c" "$T/luasocket/buffer.c" "$T/luasocket/except.c" \
+            "$T/luasocket/inet.c" "$T/luasocket/io.c" "$T/luasocket/luasocket.c" \
+            "$T/luasocket/mime.c" "$T/luasocket/options.c" "$T/luasocket/select.c" \
+            "$T/luasocket/tcp.c" "$T/luasocket/timeout.c" "$T/luasocket/udp.c" \
+            "$T/luasocket/usocket.c" \
+            "$S/lsproto.c" "$S/sproto.c" \
+            "$P/binding/lua/pbc-lua.c" "$P"/src/*.c \
+            -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
+            -lm -llog \
+            -o libtolua.so
+          ls -l libtolua.so
+          file libtolua.so || true
+
+      - name: Verify exported symbols
+        run: |
+          set -e
+          TC="$NDK_TC"
+          NM="$TC/llvm-nm"
+          "$NM" -D --defined-only libtolua.so > syms.txt
+          for s in luaL_newstate luaopen_pb luaopen_cjson luaopen_cjson_safe luaopen_lpeg \
+                   luaopen_bit luaopen_socket_core luaopen_sproto_core luaopen_protobuf_c \
+                   luaopen_ffi luaopen_jit tolua_pushcfunction; do
+            if ! grep -qw "$s" syms.txt; then
+              echo "MISSING $s"
+              exit 1
+            fi
+            echo "OK $s"
+          done
+          echo "=== luaopen_* ==="
+          grep -o 'luaopen_[A-Za-z0-9_]*' syms.txt | sort -u
+
+      - name: Upload libtolua.so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libtolua-arm64
+          path: libtolua.so
+          if-no-files-found: error
