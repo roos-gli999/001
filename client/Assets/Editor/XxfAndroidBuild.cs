@@ -57,17 +57,82 @@ public static class XxfAndroidBuild
         Debug.Log("XXF_BUILD_SUCCESS=" + output);
     }
 
+    // arm64 出包：MuMu 等只支持 arm64-v8a 的模拟器/设备用（需先放好 arm64 版 libtolua.so）
+    public static void BuildArm64()
+    {
+        const string scene = "Assets/Scenes/SampleScene.unity";
+        string output = Environment.GetEnvironmentVariable("XXF_APK_OUTPUT");
+        if (string.IsNullOrEmpty(output))
+        {
+            output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "build", "xixiangfeng-arm64.apk"));
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+
+        ApplyAndroidToolPaths();
+
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
+        PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
+        EditorUserBuildSettings.buildAppBundle = false;
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { scene },
+            locationPathName = output,
+            target = BuildTarget.Android,
+            options = BuildOptions.None
+        };
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new Exception("Android arm64 build failed: " + report.summary.result + ", errors=" + report.summary.totalErrors);
+        }
+        Debug.Log("XXF_BUILD_SUCCESS=" + output);
+    }
+
+    private static void ApplyAndroidToolPaths()
+    {
+        string jdk = Environment.GetEnvironmentVariable("JAVA_HOME");
+        if (!string.IsNullOrEmpty(jdk))
+        {
+            SetAndroidToolPath("jdkRootPath", jdk);
+        }
+        string sdk = Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT");
+        if (string.IsNullOrEmpty(sdk))
+        {
+            sdk = Environment.GetEnvironmentVariable("ANDROID_HOME");
+        }
+        if (!string.IsNullOrEmpty(sdk))
+        {
+            SetAndroidToolPath("sdkRootPath", sdk);
+        }
+        string ndk = Environment.GetEnvironmentVariable("ANDROID_NDK_ROOT");
+        if (!string.IsNullOrEmpty(ndk))
+        {
+            SetAndroidToolPath("ndkRootPath", ndk);
+        }
+    }
+
     private static void SetAndroidToolPath(string property, string value)
     {
-        Type settingsType = Type.GetType("UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
-        if (settingsType == null)
+        try
         {
-            return;
+            Type settingsType = Type.GetType("UnityEditor.Android.AndroidExternalToolsSettings, UnityEditor.Android.Extensions");
+            if (settingsType == null)
+            {
+                return;
+            }
+            System.Reflection.PropertyInfo info = settingsType.GetProperty(property, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            if (info != null && info.CanWrite)
+            {
+                info.SetValue(null, value);
+            }
         }
-        System.Reflection.PropertyInfo info = settingsType.GetProperty(property, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-        if (info != null && info.CanWrite)
+        catch (Exception ex)
         {
-            info.SetValue(null, value);
+            // 环境变量里的 JDK/SDK 版本不被 Unity 接受时不要中断打包，回落到 Unity 偏好设置里的路径
+            Debug.LogWarning("[XXF] 设置 Android 工具路径失败(" + property + ")：" + ex.Message);
         }
     }
 

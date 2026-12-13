@@ -1,0 +1,176 @@
+name: Build Android APK (arm64)
+
+# 云端出安卓包：先编 arm64 版 libtolua.so（含 sproto/protobuf），再用 Unity IL2CPP+ARM64 打包
+# 适配 MuMu 等只有 arm64-v8a 的模拟器，同时也能装真机
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - ".github/workflows/build-android.yml"
+
+env:
+  UNITY_VERSION: 2022.3.62f3
+  UNITY_CHANGESET: 96770f904ca7
+  ANDROID_API: 21
+  APP_VERSION: 1.8.12
+
+jobs:
+  tolua:
+    name: libtolua arm64-v8a
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare NDK toolchain
+        run: |
+          set -e
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
+            NDK=$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -1)
+          fi
+          echo "NDK=$NDK"
+          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "NDK_TC=$TC" >> "$GITHUB_ENV"
+
+      - name: Fetch sources
+        run: |
+          set -e
+          mkdir -p src && cd src
+          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
+          # sproto 固定到兼容 Lua 5.1/LuaJIT 的版本（新版 lsproto.c 只支持 5.3+）
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
+          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
+          tar xzf tolua.tar.gz
+          tar xzf sproto.tar.gz
+          tar xzf pbc.tar.gz
+          mv sproto-cf99* sproto-master
+
+      - name: Build LuaJIT (arm64)
+        run: |
+          set -e
+          TC="$NDK_TC"
+          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
+          cd src/tolua_runtime-master/luajit-2.1
+          make -j"$(nproc)" \
+            HOST_CC="gcc -m64" \
+            CROSS="$TC/aarch64-linux-android-" \
+            STATIC_CC="$CC" \
+            DYNAMIC_CC="$CC -fPIC" \
+            TARGET_LD="$CC" \
+            TARGET_AR="$TC/llvm-ar rcus" \
+            TARGET_STRIP="$TC/llvm-strip" \
+            TARGET_SYS=Linux \
+            TARGET_FLAGS="-fPIC" \
+            amalg
+
+      - name: Compile libtolua.so
+        run: |
+          set -e
+          TC="$NDK_TC"
+          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
+          ROOT="$PWD/src"
+          T="$ROOT/tolua_runtime-master"
+          S="$ROOT/sproto-master"
+          P="$ROOT/pbc-master"
+          $CC -shared -fPIC -O2 -std=gnu99 -DANDROID \
+            -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
+            "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
+            "$T/cjson/strbuf.c" "$T/cjson/lua_cjson.c" "$T/cjson/fpconv.c" \
+            "$T/luasocket/auxiliar.c" "$T/luasocket/buffer.c" "$T/luasocket/except.c" \
+            "$T/luasocket/inet.c" "$T/luasocket/io.c" "$T/luasocket/luasocket.c" \
+            "$T/luasocket/mime.c" "$T/luasocket/options.c" "$T/luasocket/select.c" \
+            "$T/luasocket/tcp.c" "$T/luasocket/timeout.c" "$T/luasocket/udp.c" \
+            "$T/luasocket/usocket.c" \
+            "$S/lsproto.c" "$S/sproto.c" \
+            "$P/binding/lua/pbc-lua.c" "$P"/src/*.c \
+            -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
+            -lm -llog -o libtolua.so
+          ls -l libtolua.so
+
+      - name: Verify exported symbols
+        run: |
+          set -e
+          NM="$NDK_TC/llvm-nm"
+          "$NM" -D --defined-only libtolua.so > syms.txt
+          for s in luaL_newstate luaopen_pb luaopen_cjson luaopen_cjson_safe luaopen_lpeg \
+                   luaopen_bit luaopen_socket_core luaopen_sproto_core luaopen_protobuf_c \
+                   luaopen_ffi luaopen_jit tolua_pushcfunction; do
+            grep -qw "$s" syms.txt || { echo "MISSING $s"; exit 1; }
+          done
+
+      - name: Upload libtolua.so
+        uses: actions/upload-artifact@v4
+        with:
+          name: libtolua-arm64
+          path: libtolua.so
+          if-no-files-found: error
+
+  android:
+    name: Android APK (IL2CPP arm64)
+    needs: tolua
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Place arm64 libtolua
+        uses: actions/download-artifact@v4
+        with:
+          name: libtolua-arm64
+          path: libtolua
+      - name: Copy lib into Unity plugins
+        run: |
+          set -e
+          mkdir -p client/Assets/Plugins/Android/libs/arm64-v8a
+          cp libtolua/libtolua.so client/Assets/Plugins/Android/libs/arm64-v8a/libtolua.so
+          ls -l client/Assets/Plugins/Android/libs/arm64-v8a/libtolua.so
+
+      - name: Install Unity Editor and Android module
+        run: |
+          set -e
+          sudo softwareupdate --install-rosetta --agree-to-license || true
+          curl -fsSL -o unity.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorInstaller/Unity-${UNITY_VERSION}.pkg"
+          sudo installer -pkg unity.pkg -target /
+          curl -fsSL -o android.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-${UNITY_VERSION}.pkg"
+          sudo installer -pkg android.pkg -target /
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' 2>/dev/null | head -n 1)"
+          test -n "$UNITY_APP"
+          echo "UNITY_BIN=$UNITY_APP/Contents/MacOS/Unity" >> "$GITHUB_ENV"
+          sudo mkdir -p "/Applications/Unity/Hub/Editor"
+          sudo ln -sfn /Applications/Unity "/Applications/Unity/Hub/Editor/${UNITY_VERSION}"
+
+      - name: Activate license
+        uses: buildalon/activate-unity-license@v3
+        with:
+          license: personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+          return-license: never
+
+      - name: Build APK
+        env:
+          XXF_APK_OUTPUT: ${{ github.workspace }}/XXF-android-arm64.apk
+        run: |
+          echo "使用 Unity: $UNITY_BIN"
+          "$UNITY_BIN" -batchmode -nographics -quit \
+            -projectPath client \
+            -executeMethod XxfAndroidBuild.BuildArm64 \
+            -logFile "$GITHUB_WORKSPACE/unity-android.log" \
+            || { echo "=== Unity 日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-android.log"; exit 1; }
+          grep -q "XXF_BUILD_SUCCESS" "$GITHUB_WORKSPACE/unity-android.log"
+          ls -l XXF-android-arm64.apk
+          unzip -l XXF-android-arm64.apk | grep 'lib/arm64-v8a/libtolua.so'
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XXF-android-arm64
+          path: XXF-android-arm64.apk
+          if-no-files-found: error
+
+      - name: Upload Unity log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-android-log
+          path: unity-android.log
+          if-no-files-found: ignore
