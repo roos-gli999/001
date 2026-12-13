@@ -1,6 +1,7 @@
 name: Build tolua arm64
 
 # 为 MuMu(Arm64 转译，无 armeabi-v7a) 构建 arm64-v8a 版 libtolua.so
+# 微信SDK改动后重新触发一次：需要包含 sproto/protobuf 的完整 arm64 库
 on:
   workflow_dispatch:
   push:
