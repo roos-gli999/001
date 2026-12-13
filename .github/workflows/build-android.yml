@@ -48,6 +48,9 @@ jobs:
           tar xzf sproto.tar.gz
           tar xzf pbc.tar.gz
           mv sproto-cf99* sproto-master
+          # LuaJIT 2.1 已自带 lua_tointegerx，去掉 sproto 里重复的静态定义
+          sed -i 's/^#if LUA_VERSION_NUM < 502$/#if LUA_VERSION_NUM < 502 \&\& !defined(LUAJIT_VERSION)/' sproto-master/lsproto.c
+          grep -n "LUAJIT_VERSION" sproto-master/lsproto.c
 
       - name: Build LuaJIT (arm64)
         run: |
@@ -76,7 +79,7 @@ jobs:
           T="$ROOT/tolua_runtime-master"
           S="$ROOT/sproto-master"
           P="$ROOT/pbc-master"
-          $CC -shared -fPIC -O2 -std=gnu99 -DANDROID \
+          $CC -shared -fPIC -O2 -std=gnu99 -DANDROID -DLUAMOD_API=LUALIB_API \
             -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
             "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
             "$T/cjson/strbuf.c" "$T/cjson/lua_cjson.c" "$T/cjson/fpconv.c" \
