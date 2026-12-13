@@ -190,6 +190,18 @@ jobs:
           path: XXF-android-arm64.apk
           if-no-files-found: error
 
+      - name: Publish APK to release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-arm64-latest
+          name: Android arm64 (latest)
+          body: "MuMu / arm64 真机可用包，含微信登录 SDK。"
+          make_latest: true
+          overwrite: true
+          fail_on_unmatched_files: true
+          files: XXF-android-arm64.apk
+
       - name: Upload Unity log
         if: always()
         uses: actions/upload-artifact@v4
