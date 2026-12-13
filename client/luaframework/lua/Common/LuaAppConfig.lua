@@ -16,14 +16,14 @@ M.OpenIphoneLogin = false  -- 关闭手机登陆，使用账号登陆
 --   会误判成本地环境去连 127.0.0.1,导致真机点登录无反应(连的是手机自己,根本到不了服务器)。
 --   Application.isEditor / Application.platform 在本项目的 wrap 里都没注册,Lua 取不到。
 local useLocal = true
-local LOCAL_HOST  = "127.0.0.1" -- 编辑器调试；Android 模拟器请改回 "10.0.2.2"
+local LOCAL_HOST  = "47.243.106.169" -- 阿里云正式服；编辑器本机调试改回 "127.0.0.1"，安卓模拟器用 "10.0.2.2"
 local host = useLocal and LOCAL_HOST or AppConst.Host
 M.LocalMode = useLocal
 
 M.HallHost = host
-M.HallPort = 8080
+M.HallPort = 9100
 M.HallZone = "xiapai"
-M.ApiBaseUrl = useLocal and ("http://" .. host .. ":8080") or ("https://" .. host)
+M.ApiBaseUrl = useLocal and ("http://" .. host .. ":9100") or ("https://" .. host)
 M.RegistUrl = M.ApiBaseUrl .. "/api/register"
 M.LoginUrl  = M.ApiBaseUrl .. "/api/login"
 M.WechatLoginUrl = M.ApiBaseUrl .. "/api/wechat/login"
