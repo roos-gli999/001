@@ -88,6 +88,9 @@ jobs:
           echo "T=$T"; echo "S=$S"; echo "P=$P"
           test -f "$S/lsproto.c" || { echo "FATAL: 找不到 sproto 源码 ($S)"; ls "$RUNNER_TEMP"; exit 1; }
           test -f "$P/binding/lua/pbc-lua.c" || { echo "FATAL: 找不到 pbc 源码 ($P)"; ls "$RUNNER_TEMP"; exit 1; }
+          # lsproto.c 的 static lua_tointegerx 与 LuaJIT 头里的声明冲突，重命名成本地实现
+          sed -i '' 's/lua_tointegerx/xxf_lua_tointegerx/g' "$S/lsproto.c"
+          grep -c "xxf_lua_tointegerx" "$S/lsproto.c"
           FLAGS="-arch arm64 -isysroot $SDKROOT -miphoneos-version-min=12.0"
           cd "$T/luajit-2.1"
           # 只要静态库。amalg 会顺带链接 libluajit.so，Xcode 26 的 strip 在现代间接符号表上
@@ -117,7 +120,7 @@ jobs:
           OBJS=""
           for f in $SRC_LIST; do
             o="$(echo "$f" | sed "s|$RUNNER_TEMP/||; s|/|_|g; s|\.c$|.o|")"
-            $CC $FLAGS -O2 -std=c99 \
+            $CC $FLAGS -O2 -std=c99 -DLUAMOD_API= \
               -I "$T/luajit-2.1/src" -I "$T" -I "$T/cjson" -I "$T/luasocket" \
               -I "$S" -I "$P" -I "$P/src" -I "$P/binding/lua" \
               -c "$f" -o "$o"

@@ -69,6 +69,11 @@ jobs:
           echo "T=$T"; echo "S=$S"; echo "P=$P"
           test -f "$S/lsproto.c" || { echo "FATAL: 找不到 sproto 源码 ($S)"; ls "$ROOT/src"; exit 1; }
           test -f "$P/binding/lua/pbc-lua.c" || { echo "FATAL: 找不到 pbc 源码 ($P)"; ls "$ROOT/src"; exit 1; }
+          # lsproto.c 自带一个 Lua5.1 的 static lua_tointegerx，与 LuaJIT 头文件里的非 static
+          # 声明冲突（error: static declaration follows non-static declaration）。
+          # 重命名成本地实现：既不冲突，也不依赖 luajit 是否导出该符号。
+          sed -i 's/lua_tointegerx/xxf_lua_tointegerx/g' "$S/lsproto.c"
+          grep -c "xxf_lua_tointegerx" "$S/lsproto.c"
           CFILES="$T/tolua.c $T/int64.c $T/uint64.c $T/pb.c $T/lpeg.c $T/struct.c"
           CFILES="$CFILES $T/cjson/strbuf.c $T/cjson/lua_cjson.c $T/cjson/fpconv.c"
           CFILES="$CFILES $T/luasocket/auxiliar.c $T/luasocket/buffer.c $T/luasocket/except.c"
@@ -78,7 +83,7 @@ jobs:
           CFILES="$CFILES $T/luasocket/usocket.c"
           CFILES="$CFILES $S/lsproto.c $S/sproto.c"
           CFILES="$CFILES $P/binding/lua/pbc-lua.c $P/src/*.c"
-          $CC -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API \
+          $CC -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API -DLUAMOD_API= \
             -I "$T/luajit-2.1/src" -I "$T" -I "$T/cjson" -I "$T/luasocket" \
             -I "$S" -I "$P" -I "$P/src" -I "$P/binding/lua" \
             $CFILES \
