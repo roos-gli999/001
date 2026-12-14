@@ -39,6 +39,7 @@ jobs:
           curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
+          sed -i '/^static int64_t lua_tointegerx/,/^}$/d' sproto-cf99f2c/lsproto.c 2>/dev/null || true
 
           # --- luajit (amalg + target) ---
           cd tolua_runtime-master/luajit-2.1
@@ -47,7 +48,8 @@ jobs:
             CROSS="$TC/aarch64-linux-android-" \
             STATIC_CC="$CC" \
             DYNAMIC_CC="$CC -fPIC" \
-            TARGET_FLAGS="-fPIC"
+            TARGET_FLAGS="-fPIC" \
+            amalg
           test -f src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
 
           # --- tolua 主库 ---
