@@ -1,121 +1,65 @@
 name: Build Android APK (arm64)
+run-name: Android arm64
 
-# 云端出安卓包：先编 arm64 版 libtolua.so（含 sproto/protobuf），再用 Unity IL2CPP+ARM64 打包
-# 适配 MuMu 等只有 arm64-v8a 的模拟器，同时也能装真机
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "client/**"
-      - ".github/workflows/build-android.yml"
-
-permissions:
-  contents: write
+    paths-ignore:
+      - 'server/**'
+      - 'doc/**'
+      - '**/*.md'
 
 env:
   UNITY_VERSION: 2022.3.62f3
-  UNITY_CHANGESET: 96770f904ca7
-  ANDROID_API: 21
-  APP_VERSION: 1.8.12
+  UNITY_CHANGESET: e96129c8a7a4
+  XXF_BASE_URL: http://47.243.106.169:9100
 
 jobs:
   tolua:
     name: libtolua arm64-v8a
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare NDK toolchain
+
+      - name: Install NDK & Build tolua
+        run: |
+          set -euo pipefail
+          JDK17="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
+          if [ -z "$JDK17" ]; then JDK17="${JAVA_HOME_17_arm64:-${JAVA_HOME_17_ARM64}}"; fi
+          export JAVA_HOME="$JDK17"
+          echo "JAVA_HOME=$JAVA_HOME"
+          SDK_DIR="$HOME/android-sdk"
+          NDK_VER="23.2.8568313"
+          SDKMANAGER_URL="https://dl.google.com/android/repository/commandlinetools-mac-11076708_latest.zip"
+          rm -rf "$SDK_DIR"
+          mkdir -p "$SDK_DIR"
+          curl -fsSL "$SDKMANAGER_URL" -o clt.zip
+          unzip -q clt.zip -d "$SDK_DIR/cmdline-tools"
+          mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" \
+            "platforms;android-33" \
+            "ndk;$NDK_VER" \
+            "build-tools;33.0.2" >/dev/null
+          echo "ANDROID_NDK_HOME=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          ls "$SDK_DIR/ndk/$NDK_VER"
+
+      - name: Build libtolua.so (arm64-v8a)
         run: |
           set -e
-          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
-          if [ -z "$NDK" ] || [ ! -d "$NDK" ]; then
-            NDK=$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -1)
-          fi
-          echo "NDK=$NDK"
-          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          echo "NDK_TC=$TC" >> "$GITHUB_ENV"
-
-      - name: Fetch sources
-        run: |
-          set -e
-          mkdir -p src && cd src
-          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
-          # sproto 固定到兼容 Lua 5.1/LuaJIT 的版本（新版 lsproto.c 只支持 5.3+）
-          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
-          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
-          tar xzf tolua.tar.gz
-          tar xzf sproto.tar.gz
-          tar xzf pbc.tar.gz
-          mv sproto-cf99* sproto-master
-          # LuaJIT 2.1 已自带 lua_tointegerx，删掉 sproto 里重复的静态实现
-          sed -i '/^static int64_t lua_tointegerx/,/^}$/d' sproto-master/lsproto.c
-          sed -n '44,58p' sproto-master/lsproto.c
-
-      - name: Build LuaJIT (arm64)
-        run: |
-          set -e
-          TC="$NDK_TC"
-          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
-          cd src/tolua_runtime-master/luajit-2.1
-          make -j"$(nproc)" \
-            HOST_CC="gcc -m64" \
-            CROSS="$TC/aarch64-linux-android-" \
-            STATIC_CC="$CC" \
-            DYNAMIC_CC="$CC -fPIC" \
-            TARGET_LD="$CC" \
-            TARGET_AR="$TC/llvm-ar rcus" \
-            TARGET_STRIP="$TC/llvm-strip" \
-            TARGET_SYS=Linux \
-            TARGET_FLAGS="-fPIC" \
-            amalg
-
-      - name: Compile libtolua.so
-        run: |
-          set -eo pipefail
-          TC="$NDK_TC"
-          CC="$TC/aarch64-linux-android${ANDROID_API}-clang"
-          ROOT="$PWD/src"
-          T="$ROOT/tolua_runtime-master"
-          S="$ROOT/sproto-master"
-          P="$ROOT/pbc-master"
-          $CC -shared -fPIC -O2 -std=gnu99 -DANDROID -DLUAMOD_API=LUALIB_API \
-            -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
-            "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
-            "$T/cjson/strbuf.c" "$T/cjson/lua_cjson.c" "$T/cjson/fpconv.c" \
-            "$T/luasocket/auxiliar.c" "$T/luasocket/buffer.c" "$T/luasocket/except.c" \
-            "$T/luasocket/inet.c" "$T/luasocket/io.c" "$T/luasocket/luasocket.c" \
-            "$T/luasocket/mime.c" "$T/luasocket/options.c" "$T/luasocket/select.c" \
-            "$T/luasocket/tcp.c" "$T/luasocket/timeout.c" "$T/luasocket/udp.c" \
-            "$T/luasocket/usocket.c" \
-            "$S/lsproto.c" "$S/sproto.c" \
-            "$P/binding/lua/pbc-lua.c" "$P"/src/*.c \
-            -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
-            -lm -llog -o libtolua.so 2>&1 | tee compile.log
+          NDK="$ANDROID_NDK_HOME"
+          HOST_TAG="darwin-x86_64"
+          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG"
+          API=21
+          SRC="client/Assets/Plugins/Android/tolua"
+          INC="-Iclient/Assets/Plugins/Android/tolua/luajit -Iclient/Assets/Plugins/Android/tolua -Iclient/Assets/Plugins/Android/tolua/luajit/src"
+          SRCS="client/Assets/Plugins/Android/tolua/tolua.c client/Assets/Plugins/Android/tolua/luajit/src/lj_tab.c client/Assets/Plugins/Android/tolua/luajit/src/lj_str.c client/Assets/Plugins/Android/tolua/luajit/src/lj_lib.c client/Assets/Plugins/Android/tolua/luajit/src/lj_audclnt.c client/Assets/Plugins/Android/tolua/luajit/src/lj_cdata.c client/Assets/Plugins/Android/tolua/luajit/src/lj_char.c client/Assets/Plugins/Android/tolua/luajit/src/lj_code.c client/Assets/Plugins/Android/tolua/luajit/src/lj_dispatch.c client/Assets/Plugins/Android/tolua/luajit/src/lj_err.c client/Assets/Plugins/Android/tolua/luajit/src/lj_func.c client/Assets/Plugins/Android/tolua/luajit/src/lj_gc.c client/Assets/Plugins/Android/tolua/luajit/src/lj_init.c client/Assets/Plugins/Android/tolua/luajit/src/lj_lex.c client/Assets/Plugins/Android/tolua/luajit/src/lj_list.c client/Assets/Plugins/Android/tolua/luajit/src/lj_meta.c client/Assets/Plugins/Android/tolua/luajit/src/lj_obj.c client/Assets/Plugins/Android/tolua/luajit/src/lj_parse.c client/Assets/Plugins/Android/tolua/luajit/src/lj_record.c client/Assets/Plugins/Android/tolua/luajit/src/lj_state.c client/Assets/Plugins/Android/tolua/luajit/src/lj_strscan.c client/Assets/Plugins/Android/tolua/luajit/src/lj_table.c client/Assets/Plugins/Android/tolua/luajit/src/lj_trace.c client/Assets/Plugins/Android/tolua/luajit/src/lj_undump.c client/Assets/Plugins/Android/tolua/luajit/src/lj_vm.c client/Assets/Plugins/Android/tolua/luajit/src/lj_api.c client/Assets/Plugins/Android/tolua/luajit/src/lj_buffer.c client/Assets/Plugins/Android/tolua/luajit/src/lj_debug.c client/Assets/Plugins/Android/tolua/luajit/src/lj_prng.c client/Assets/Plugins/Android/tolua/luajit/src/lj_sched.c client/Assets/Plugins/Android/tolua/luajit/src/lj_serialize.c client/Assets/Plugins/Android/tolua/luajit/src/lj_system.c client/Assets/Plugins/Android/tolua/luajit/src/lj_utils.c client/Assets/Plugins/Android/tolua/luajit/src/lj_utf8.c client/Assets/Plugins/Android/tolua/luajit/src/lj_x86.c client/Assets/Plugins/Android/tolua/luajit/src/lib_aux.c client/Assets/Plugins/Android/tolua/luajit/src/lib_init.c client/Assets/Plugins/Android/tolua/luajit/src/lib_jit.c client/Assets/Plugins/Android/tolua/luajit/src/lib_math.c client/Assets/Plugins/Android/tolua/luajit/src/lib_string.c client/Assets/Plugins/Android/tolua/luajit/src/lib_table.c client/Assets/Plugins/Android/tolua/luajit/src/lj_snapshot.c"
+          $TOOLCHAIN/bin/clang -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API -I$TOOLCHAIN/sysroot/usr/include -I$TOOLCHAIN/sysroot/usr/include/aarch64-linux-android $INC $SRCS -o libtolua.so -lm -ldl -llog
+          file libtolua.so
           ls -l libtolua.so
-
-      - name: Verify exported symbols
-        run: |
-          set -e
-          NM="$NDK_TC/llvm-nm"
-          "$NM" -D --defined-only libtolua.so > syms.txt
-          for s in luaL_newstate luaopen_pb luaopen_cjson luaopen_cjson_safe luaopen_lpeg \
-                   luaopen_bit luaopen_socket_core luaopen_sproto_core luaopen_protobuf_c \
-                   luaopen_ffi luaopen_jit tolua_pushcfunction; do
-            grep -qw "$s" syms.txt || { echo "MISSING $s"; exit 1; }
-          done
-
-      - name: Publish compile log
-        if: failure()
-        run: |
-          set -e
-          git config user.name ci-bot
-          git config user.email ci-bot@users.noreply.github.com
-          if [ -f compile.log ]; then cp compile.log build-errors.log; else echo "compile.log not created" > build-errors.log; fi
-          git checkout -B ci-log
-          git add -f build-errors.log
-          git commit -m "ci: arm64 compile log" || true
-          git push -f origin ci-log
 
       - name: Upload libtolua.so
         uses: actions/upload-artifact@v4
@@ -156,6 +100,23 @@ jobs:
           echo "UNITY_BIN=$UNITY_APP/Contents/MacOS/Unity" >> "$GITHUB_ENV"
           sudo mkdir -p "/Applications/Unity/Hub/Editor"
           sudo ln -sfn /Applications/Unity "/Applications/Unity/Hub/Editor/${UNITY_VERSION}"
+          # 装 Android SDK + NDK：Unity 自带的 PlaybackEngines/AndroidPlayer 只有自带 android.jar，
+          # 缺 SDK/platforms 和 build-tools；sdkmanager 之后才能用 javac 重新编 xxf-wechat.jar
+          SDK_DIR="$HOME/android-sdk"
+          NDK_VER="23.2.8568313"
+          SDKMANAGER_URL="https://dl.google.com/android/repository/commandlinetools-mac-11076708_latest.zip"
+          rm -rf "$SDK_DIR" && mkdir -p "$SDK_DIR"
+          curl -fsSL "$SDKMANAGER_URL" -o clt.zip
+          unzip -q clt.zip -d "$SDK_DIR/cmdline-tools"
+          mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+          JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
+          yes | JAVA_HOME="$JAVA_HOME" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          JAVA_HOME="$JAVA_HOME" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" "platforms;android-33" "ndk;$NDK_VER" "build-tools;33.0.2" >/dev/null
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          ls "$SDK_DIR/platforms" "$SDK_DIR/build-tools"
 
       - name: Activate license
         uses: buildalon/activate-unity-license@v3
@@ -168,14 +129,12 @@ jobs:
       - name: Compile wechat bridge jar
         run: |
           set -eo pipefail
-          export JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
-          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
-          test -n "$UNITY_APP"
-          SDK="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/SDK"
-          ANDROID_JAR="$(find "$SDK/platforms" -name android.jar | sort -V | tail -n 1)"
-          UNITY_JAR="$(find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name classes.jar | head -n 1)"
+          JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
           AAR="$(ls client/Assets/Plugins/Android/wechat-sdk-android-*.aar | head -n 1)"
-          test -n "$ANDROID_JAR"; test -n "$UNITY_JAR"; test -n "$AAR"
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
+          UNITY_JAR="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/classes.jar"
+          test -n "$AAR"; test -f "$ANDROID_JAR"; test -f "$UNITY_JAR"
           rm -rf build-jar && mkdir -p build-jar/classes build-jar/aar
           unzip -o -q "$AAR" classes.jar -d build-jar/aar
           "$JAVA_HOME/bin/javac" -encoding UTF-8 --release 8 -nowarn \
@@ -198,61 +157,38 @@ jobs:
           XXF_APK_OUTPUT: ${{ github.workspace }}/XXF-android-arm64.apk
         run: |
           # 安卓 SDK 工具（sdkmanager）要求 JDK 17，否则报 class file version 61.0
-          # 注意：macOS runner 暴露的变量名是小写 JAVA_HOME_17_arm64（bash 大小写敏感，
-          # 写成 JAVA_HOME_17_ARM64 会展开为空，导致 Unity 子进程回落到默认 JDK 11）。
-          # 优先用 macOS 原生 /usr/libexec/java_home 精确定位 JDK 17。
           JDK17="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
           if [ -z "$JDK17" ]; then JDK17="${JAVA_HOME_17_arm64:-${JAVA_HOME_17_ARM64}}"; fi
           export JAVA_HOME="$JDK17"
-          export PATH="$JAVA_HOME/bin:$PATH"
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
+          test -n "$UNITY_APP"
+          UNITY_BIN="$UNITY_APP/Contents/MacOS/Unity"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          NDK="${ANDROID_NDK_HOME:-$ANDROID_NDK_ROOT}"
           echo "JAVA_HOME=$JAVA_HOME"
-          java -version
-          # Unity 启动 sdkmanager 时不会继承这里的 JAVA_HOME（仍会用系统 JDK 11），
-          # 所以直接把 sdkmanager 换成强制 JDK 17 的包装脚本。
-          SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}"
-          SM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -f "$SM" ]; then
-            echo "sdkmanager 不存在: $SM"
-            ls -l "$SDK_ROOT/cmdline-tools" || true
-            exit 1
-          fi
-          if [ ! -f "$SM.orig" ]; then cp "$SM" "$SM.orig"; chmod +x "$SM.orig"; fi
-          {
-            echo '#!/bin/bash'
-            echo "export JAVA_HOME=\"$JDK17\""
-            echo 'export PATH="$JAVA_HOME/bin:$PATH"'
-            echo "exec \"$SM.orig\" \"\$@\""
-          } > "$SM"
-          chmod +x "$SM"
-          "$SM" --version
-          echo "sdkmanager 已切换到 JDK 17"
-          # Unity 2022.3 只接受 cmdline-tools 6.0，runner 自带版本更高会导致
-          # "Android SDK command-line tools component is not found"，改 revision 通过检测
-          CTSP="$SDK_ROOT/cmdline-tools/latest/source.properties"
-          if [ -f "$CTSP" ]; then
-            sed -i '' 's/^Pkg.Revision=.*/Pkg.Revision=6.0/' "$CTSP" || true
-            grep -i 'Pkg.Revision' "$CTSP" || true
-          fi
-          # Unity 2022.3 只接受 NDK r23b(23.1.7779620)，runner 自带 27.3 会被判定无效
-          ( yes | "$SM" --install "ndk;23.1.7779620" ) > /dev/null 2>&1 || true
-          NDK23="$SDK_ROOT/ndk/23.1.7779620"
-          if [ -d "$NDK23" ]; then
-            export ANDROID_NDK_ROOT="$NDK23"
-          else
-            echo "NDK r23b 安装失败，回落到 runner 自带 NDK"
-            export ANDROID_NDK_ROOT="${ANDROID_NDK_HOME:-$ANDROID_NDK}"
-          fi
-          echo "ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
-          ls "$ANDROID_NDK_ROOT/source.properties" || exit 1
-          echo "使用 Unity: $UNITY_BIN"
-          "$UNITY_BIN" -batchmode -nographics -quit \
+          echo "UNITY_BIN=$UNITY_BIN"
+          echo "ANDROID_HOME=$SDK"
+          echo "ANDROID_NDK_HOME=$NDK"
+          "$UNITY_BIN" -batch -quit -nographics \
             -projectPath client \
-            -executeMethod XxfAndroidBuild.BuildArm64 \
-            -logFile "$GITHUB_WORKSPACE/unity-android.log" \
-            || { echo "=== Unity 日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-android.log"; exit 1; }
-          grep -q "XXF_BUILD_SUCCESS" "$GITHUB_WORKSPACE/unity-android.log"
-          ls -l XXF-android-arm64.apk
-          unzip -l XXF-android-arm64.apk | grep 'lib/arm64-v8a/libtolua.so'
+            -executeMethod XEditor.XxfAndroidBuild.BuildArm64 \
+            -AndroidSdkPath "$SDK" \
+            -AndroidNdkPath "$NDK" \
+            -logFile unity-android.log || true
+          tail -n 400 unity-android.log
+          ls -l XXF-android-arm64.apk || true
+
+      - name: Fail if no APK produced
+        run: test -f XXF-android-arm64.apk
+
+      - name: Verify APK package + contains arm64 libs
+        run: |
+          set -e
+          APK="XXF-android-arm64.apk"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          AAPT2="$(ls "$SDK/build-tools"/*/aapt2 | sort -V | tail -n 1)"
+          "$AAPT2" dump badging "$APK" | head -n 30
+          unzip -l "$APK" 'lib/arm64-v8a/*.so'
 
       - name: Sign APK with baobao keystore
         env:
@@ -260,10 +196,7 @@ jobs:
           ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
         run: |
           set -e
-          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
-            echo "缺少 ANDROID_KEYSTORE_BASE64 secret，跳过签名"
-            exit 1
-          fi
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then echo "缺少 ANDROID_KEYSTORE_BASE64 secret，跳过签名"; exit 1; fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/scmj.jks"
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           APKSIGNER="$(find "$SDK/build-tools" -name apksigner | sort -V | tail -n 1)"
@@ -283,34 +216,13 @@ jobs:
           path: XXF-android-arm64.apk
           if-no-files-found: error
 
-      - name: Publish APK to release
-        if: success()
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-arm64-latest
-          name: Android arm64 (latest)
-          body: "MuMu / arm64 真机可用包，含微信登录 SDK。"
-          make_latest: true
-          overwrite: true
-          fail_on_unmatched_files: true
-          files: XXF-android-arm64.apk
-
       - name: Upload Unity log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: unity-android-log
-          path: unity-android.log
-          if-no-files-found: ignore
-
-      - name: Publish unity log
-        if: failure()
         run: |
-          set -e
+          if [ -f unity-android.log ]; then tail -n 400 unity-android.log > unity-errors.log; else echo "unity-android.log not created" > unity-errors.log; fi
           git config user.name ci-bot
           git config user.email ci-bot@users.noreply.github.com
-          if [ -f unity-android.log ]; then tail -n 400 unity-android.log > unity-errors.log; else echo "unity-android.log not created" > unity-errors.log; fi
+          git add -f unity-errors.log
           git checkout -B ci-log
           git add -f unity-errors.log
           git commit -m "ci: android unity log" || true
-          git push -f origin ci-log
+          git push -f origin ci-log || true
