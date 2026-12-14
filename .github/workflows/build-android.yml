@@ -17,70 +17,43 @@ env:
 jobs:
   tolua:
     name: libtolua arm64-v8a
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install NDK & Build tolua
-        run: |
-          set -euo pipefail
-          JDK17="$(/usr/libexec/java_home -v 17 2>/dev/null || true)"
-          if [ -z "$JDK17" ]; then JDK17="${JAVA_HOME_17_arm64:-${JAVA_HOME_17_ARM64}}"; fi
-          export JAVA_HOME="$JDK17"
-          echo "JAVA_HOME=$JAVA_HOME"
-          SDK_DIR="$HOME/android-sdk"
-          NDK_VER="23.2.8568313"
-          SDKMANAGER_URL="https://dl.google.com/android/repository/commandlinetools-mac-11076708_latest.zip"
-          rm -rf "$SDK_DIR"
-          mkdir -p "$SDK_DIR"
-          curl -fsSL "$SDKMANAGER_URL" -o clt.zip
-          unzip -q clt.zip -d "$SDK_DIR/cmdline-tools"
-          mv "$SDK_DIR/cmdline-tools/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
-            "platform-tools" \
-            "platforms;android-33" \
-            "ndk;$NDK_VER" \
-            "build-tools;33.0.2" >/dev/null
-          echo "ANDROID_NDK_HOME=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
-          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
-          ls "$SDK_DIR/ndk/$NDK_VER"
 
       - name: Build libtolua.so (arm64-v8a)
         run: |
           set -euo pipefail
-          # --- NDK ---
-          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}"
-          HOST_TAG="darwin-x86_64"
-          TC="$NDK/toolchains/llvm/prebuilt/$HOST_TAG"
+          # ubuntu-latest 预装 Android SDK + NDK，直接用
+          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK:-/usr/local/lib/android/sdk/ndk/30.0.16248370}}"
+          TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
           API=21
           echo "NDK=$NDK"
-          ls "$TC"
+          echo "TC=$TC"
+          ls "$TC/aarch64-linux-android${API}-clang"
 
-          # --- 拉源码（repo 里不带，按 topameng/tolua_runtime 原样取）---
+          # --- 拉源码 ---
           rm -rf src && mkdir -p src && cd src
           curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
           curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
-          ls tolua_runtime-master
 
-          # --- luajit (用 Makefile，否则 lj_vm.S 这类 asm 不会生成) ---
+          # --- luajit ---
           CC="$TC/aarch64-linux-android${API}-clang"
           cd tolua_runtime-master/luajit-2.1
-          make -j"$(sysctl -n hw.ncpu 2>/dev/null || echo 4)" \
-            HOST_CC="clang" \
+          make -j"$(nproc 2>/dev/null || echo 4)" \
+            HOST_CC="gcc" \
             STATIC_CC="$CC" \
             DYNAMIC_CC="$CC -fPIC" \
             TARGET_SYS=Linux \
             TARGET_FLAGS="-static-libgcc -fPIC" \
-            CROSS="$TC/bin/" \
+            CROSS="$TC/" \
             CC="$CC" \
-            AR="llvm-ar" \
-            RANLIB="llvm-ranlib" \
-            STRIP="llvm-strip"
-          ls src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
+            AR="$TC/llvm-ar" \
+            RANLIB="$TC/llvm-ranlib" \
+            STRIP="$TC/llvm-strip"
+          test -f src/libluajit.a
 
           # --- tolua 主库 ---
           ROOT="$GITHUB_WORKSPACE"
@@ -93,8 +66,7 @@ jobs:
             "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
             -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
             -lm -llog -o libtolua.so
-          file libtolua.so
-          ls -l libtolua.so
+          test -f libtolua.so && ls -l libtolua.so
 
       - name: Upload libtolua.so
         uses: actions/upload-artifact@v4
