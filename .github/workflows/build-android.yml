@@ -139,35 +139,53 @@ jobs:
           set -e
           JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
           echo "JAVA_HOME=$JAVA_HOME"
-          echo "ls client/Assets/Plugins/Android/:"
-          ls client/Assets/Plugins/Android/ || echo "目录不存在！"
           AAR="$(ls client/Assets/Plugins/Android/wechat-sdk-android-*.aar 2>/dev/null | head -n 1 || true)"
-          echo "AAR=$AAR"
           ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
-          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
-          echo "UNITY_APP=$UNITY_APP"
-          echo "=== AndroidPlayer 下所有 jar ==="
-          find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name '*.jar' 2>/dev/null || true
-          UNITY_JAR="$(find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name 'classes.jar' 2>/dev/null | head -n 1)"
-          echo "UNITY_JAR(found)=$UNITY_JAR"
-          echo "ANDROID_JAR=$ANDROID_JAR  exists=$(test -f $ANDROID_JAR && echo yes || echo NO)"
-          echo "UNITY_JAR=$UNITY_JAR  exists=$(test -f $UNITY_JAR && echo yes || echo NO)"
-          echo "AAR exists=$(test -f $AAR && echo yes || echo NO)"
-          echo "Java sources: $(find client/AndroidPluginsSrc -name '*.java' 2>/dev/null)"
+          echo "AAR=$AAR"
+          echo "ANDROID_JAR=$ANDROID_JAR  exists=$(test -f "$ANDROID_JAR" && echo yes || echo NO)"
           test -n "$AAR" || { echo "FATAL: 找不到 wechat-sdk .aar"; exit 1; }
           test -f "$ANDROID_JAR" || { echo "FATAL: 找不到 android.jar"; exit 1; }
-          test -f "$UNITY_JAR" || { echo "FATAL: 找不到 Unity classes.jar"; exit 1; }
-          rm -rf build-jar && mkdir -p build-jar/classes build-jar/aar
+
+          rm -rf build-jar && mkdir -p build-jar/classes build-jar/aar build-jar/stub
+
+          # 1) 解出微信 SDK 的 classes.jar
           unzip -o -q "$AAR" classes.jar -d build-jar/aar
-          SRC_FILES="$(find client/AndroidPluginsSrc -name '*.java')"
-          test -n "$SRC_FILES" || { echo "FATAL: 没有 java 源码"; exit 1; }
+
+          # 2) 编译 UnityPlayer 桩（仅作编译期符号，不打进最终 jar）
+          STUB_FILES="$(find client/AndroidPluginsStub -name '*.java')"
+          echo "STUB_FILES=$STUB_FILES"
+          test -n "$STUB_FILES" || { echo "FATAL: 没有 UnityPlayer 桩源码"; exit 1; }
           "$JAVA_HOME/bin/javac" -encoding UTF-8 --release 8 -nowarn \
-            -cp "$ANDROID_JAR:build-jar/aar/classes.jar:$UNITY_JAR" \
+            -cp "$ANDROID_JAR" \
+            -d build-jar/stub \
+            $STUB_FILES
+
+          # 3) 可选：若能找到 Unity 真实 classes.jar 一并加到 classpath；找不到也不影响（桩已覆盖符号）
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' 2>/dev/null | head -n 1)"
+          UNITY_JAR=""
+          if [ -n "$UNITY_APP" ]; then
+            UNITY_JAR="$(find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name 'classes.jar' 2>/dev/null | head -n 1)"
+          fi
+          echo "UNITY_JAR(optional)=${UNITY_JAR:-<not found, using stub>}"
+
+          CP="$ANDROID_JAR:build-jar/aar/classes.jar:build-jar/stub"
+          if [ -n "$UNITY_JAR" ]; then CP="$CP:$UNITY_JAR"; fi
+
+          SRC_FILES="$(find client/AndroidPluginsSrc -name '*.java')"
+          echo "SRC_FILES=$SRC_FILES"
+          test -n "$SRC_FILES" || { echo "FATAL: 没有 java 源码"; exit 1; }
+
+          # 4) 编译桥接源码（输出到 build-jar/classes，不含桩）
+          "$JAVA_HOME/bin/javac" -encoding UTF-8 --release 8 -nowarn \
+            -cp "$CP" \
             -d build-jar/classes \
             $SRC_FILES
+
+          # 5) 只打包桥接类（不含桩；运行时由 Unity 提供真实 UnityPlayer）
           "$JAVA_HOME/bin/jar" cf client/Assets/Plugins/Android/xxf-wechat.jar -C build-jar/classes .
           "$JAVA_HOME/bin/jar" tf client/Assets/Plugins/Android/xxf-wechat.jar | tee jar-entries.txt
           grep -q 'com/baobao/scmj/wxapi/WXEntryActivity.class' jar-entries.txt || { echo "FATAL: jar 里找不到 WXEntryActivity"; exit 1; }
+          if grep -q 'com/unity3d/player/UnityPlayer.class' jar-entries.txt; then echo "FATAL: 桩不应被打进 jar"; exit 1; fi
 
       - name: Upload wechat bridge jar
         uses: actions/upload-artifact@v4
