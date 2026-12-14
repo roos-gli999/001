@@ -146,7 +146,10 @@ jobs:
           ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
           UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
           echo "UNITY_APP=$UNITY_APP"
-          UNITY_JAR="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/classes.jar"
+          echo "=== AndroidPlayer 下所有 jar ==="
+          find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name '*.jar' 2>/dev/null || true
+          UNITY_JAR="$(find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name 'classes.jar' 2>/dev/null | head -n 1)"
+          echo "UNITY_JAR(found)=$UNITY_JAR"
           echo "ANDROID_JAR=$ANDROID_JAR  exists=$(test -f $ANDROID_JAR && echo yes || echo NO)"
           echo "UNITY_JAR=$UNITY_JAR  exists=$(test -f $UNITY_JAR && echo yes || echo NO)"
           echo "AAR exists=$(test -f $AAR && echo yes || echo NO)"
