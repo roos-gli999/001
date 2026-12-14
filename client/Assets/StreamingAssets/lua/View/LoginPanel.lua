@@ -296,73 +296,15 @@ function LoginPanel.InitPanel()
     toggleAgree.onValueChanged:AddListener(this.onValueChangedAgree)
     this.InitVersionText()
 
-    -- 本地复刻版开放原预制体已有的账号登录/注册控件。
-    LuaHelper.SetActive(btnLogin, luaAppConfig.LocalMode == true)
-    LuaHelper.SetActive(inputLoginAccount, luaAppConfig.LocalMode == true)
-    LuaHelper.SetActive(inputLoginPassword, luaAppConfig.LocalMode == true)
+    -- 原预制体里的账号/密码/注册控件没有配套美术与文案（原版线上只用微信登录），这里保持隐藏
+    LuaHelper.SetActive(btnLogin, false)
+    LuaHelper.SetActive(inputLoginAccount, false)
+    LuaHelper.SetActive(inputLoginPassword, false)
+    LuaHelper.SetActive(btnLoginRegist, false)
     LuaHelper.SetActive(btnWechatLogin, true)
     coroutine.start(this.LoadWechatConfig)
     LuaHelper.SetActive(btnXianLiaoLogin, false)
     LuaHelper.SetActive(btnPhoneLogin, false)
-    LuaHelper.SetActive(btnLoginRegist, luaAppConfig.LocalMode == true)
-
-    -- 补全登录界面缺失文案：重建版 prefab 里 Placeholder 与按钮都没有文字，界面只剩纯色块
-    local function xxfFindText(node, childName)
-        if nil == node then return nil end
-        local child = node.transform:Find(childName)
-        if nil == child then return nil end
-        return child:GetComponent("Text")
-    end
-    local accountPlaceholder = xxfFindText(inputLoginAccount, "Placeholder")
-    if nil ~= accountPlaceholder then accountPlaceholder.text = "请输入账号"; accountPlaceholder.color = UnityEngine.Color(1, 1, 1, 0.75); end
-    local passwordPlaceholder = xxfFindText(inputLoginPassword, "Placeholder")
-    if nil ~= passwordPlaceholder then passwordPlaceholder.text = "请输入密码"; passwordPlaceholder.color = UnityEngine.Color(1, 1, 1, 0.75); end
-
-    local function xxfAddButtonLabel(btn, label, fontSize)
-        if nil == btn or nil == accountPlaceholder then return end
-        local existed = btn.transform:Find("Text_Label")
-        if nil ~= existed then
-            local existedText = existed:GetComponent("Text")
-            if nil ~= existedText then existedText.text = label; end
-            return
-        end
-        local go = UnityEngine.Object.Instantiate(accountPlaceholder.gameObject)
-        go.name = "Text_Label"
-        go.transform:SetParent(btn.transform, false)
-        local rect = go:GetComponent("RectTransform")
-        if nil ~= rect then
-            rect.anchorMin = UnityEngine.Vector2(0, 0)
-            rect.anchorMax = UnityEngine.Vector2(1, 1)
-            rect.offsetMin = UnityEngine.Vector2(0, 0)
-            rect.offsetMax = UnityEngine.Vector2(0, 0)
-            rect.localScale = UnityEngine.Vector3(1, 1, 1)
-        end
-        local text = go:GetComponent("Text")
-        if nil ~= text then
-            text.text = label
-            text.color = UnityEngine.Color(1, 1, 1, 1)
-            if fontSize then text.fontSize = fontSize; end
-            -- TextAnchor 未绑定 Lua，居中走 C# 辅助方法
-            LuaHelper.SetTextCenter(text)
-        end
-    end
-    xxfAddButtonLabel(btnLogin, "登  录", 40)
-    xxfAddButtonLabel(btnLoginRegist, "注册账号", 34)
-    -- 账号登录区补齐视觉：原版登录页只有微信登录，账号框与登录按钮没有配套美术
-    local loginButtonImage = btnLogin:GetComponent("Image")
-    if nil ~= loginButtonImage then
-        loginButtonImage.color = UnityEngine.Color(0.3, 0.6, 0.98, 1)
-        uiUtils.UpdateSprite("Function Button-01", loginButtonImage, "atlas/common")
-    end
-    local accountImage = inputLoginAccount:GetComponent("Image")
-    if nil ~= accountImage then accountImage.color = UnityEngine.Color(0.07, 0.1, 0.15, 0.9); end
-    local passwordImage = inputLoginPassword:GetComponent("Image")
-    if nil ~= passwordImage then passwordImage.color = UnityEngine.Color(0.07, 0.1, 0.15, 0.9); end
-    local registImage = btnLoginRegist:GetComponent("Image")
-    if nil ~= registImage then
-        registImage.color = UnityEngine.Color(0.3, 0.6, 0.98, 1)
-        uiUtils.UpdateSprite("Function Button-05", registImage, "atlas/common")
-    end
 
     verificationView = LuaHelper.FindRectTransform(transform,"Verification")
     btnClose = LuaHelper.FindComponent(verificationView,"Button_Close","Button")
