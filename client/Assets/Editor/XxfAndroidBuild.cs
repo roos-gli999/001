@@ -35,8 +35,8 @@ public static class XxfAndroidBuild
                 return;
             }
             PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Application, icon);
-            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Round, icon);
-            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Adaptive, icon);
+            // 不设 Round/Adaptive：baobao 源图是完整方形图标，adaptive 会裁掉外圈 1/3 导致显示不全；
+            // 仅 legacy 各尺寸可保证所有设备显示完整图标。
             PlayerSettings.SetIcon(BuildTargetGroup.iOS, IconKind.Application, icon);
             AssetDatabase.SaveAssets();
             Debug.Log("[XXF] AppIcon 已应用: " + AppIconPath);
