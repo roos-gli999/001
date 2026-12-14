@@ -73,6 +73,7 @@ jobs:
           SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
           CC="$(xcrun --sdk iphoneos -f clang)"
           AR="$(xcrun -f ar)"
+          LIBTOOL="$(xcrun -f libtool)"
           echo "SDKROOT=$SDKROOT"
           cd "$RUNNER_TEMP"
           curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
@@ -104,10 +105,14 @@ jobs:
               -c "$f" -o "${f%.c}.o"
             OBJS="$OBJS ${f%.c}.o"
           done
-          $AR rcus libtolua.a $OBJS "$T/luajit-2.1/src/libluajit.a"
+          # ar 只能归档 .o；把 libluajit.a 直接塞进去会变成嵌套成员
+          # (ranlib: archive member 'libluajit.a' not a mach-o file)，符号不会导出。
+          # macOS 上合并静态库要用 libtool -static。
+          "$LIBTOOL" -static -o libtolua.a $OBJS "$T/luajit-2.1/src/libluajit.a"
           test -f libtolua.a
           echo "=== 校验 luaL_newstate 符号 ==="
-          nm -g libtolua.a | grep -c "T _luaL_newstate" || { echo "FATAL: libtolua.a 缺少 luaL_newstate"; exit 1; }
+          nm -g libtolua.a | grep "T _luaL_newstate" | head -n 3 || true
+          nm -g libtolua.a | grep -q "T _luaL_newstate" || { echo "FATAL: libtolua.a 缺少 luaL_newstate"; exit 1; }
           ls -l libtolua.a
           mkdir -p "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS"
           cp libtolua.a "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
