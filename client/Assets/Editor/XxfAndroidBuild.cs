@@ -10,6 +10,43 @@ using UnityEngine.UI;
 
 public static class XxfAndroidBuild
 {
+    private const string AppIconPath = "Assets/AppIcon/app_icon_1024.png";
+
+    /// <summary>
+    /// 构建前把 baobao 同源 1024 图标应用到 Android(iOS) 的所有图标槽位，
+    /// 避免打出 Unity 默认图标。失败只警告不中断构建。
+    /// </summary>
+    private static void ApplyAppIcon()
+    {
+        try
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(AppIconPath) as TextureImporter;
+            if (importer != null && (!importer.isReadable || importer.textureType != TextureImporterType.Default))
+            {
+                importer.isReadable = true;
+                importer.textureType = TextureImporterType.Default;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
+            }
+            Texture2D icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
+            if (icon == null)
+            {
+                Debug.LogWarning("[XXF] AppIcon 未找到: " + AppIconPath);
+                return;
+            }
+            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Application, icon);
+            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Round, icon);
+            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Adaptive, icon);
+            PlayerSettings.SetIcon(BuildTargetGroup.iOS, IconKind.Application, icon);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[XXF] AppIcon 已应用: " + AppIconPath);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("[XXF] AppIcon 应用失败: " + ex.Message);
+        }
+    }
+
     public static void Build()
     {
         const string scene = "Assets/Scenes/SampleScene.unity";
@@ -38,6 +75,7 @@ public static class XxfAndroidBuild
 
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.Mono2x);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
+        ApplyAppIcon();
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
         EditorUserBuildSettings.buildAppBundle = false;
@@ -73,6 +111,7 @@ public static class XxfAndroidBuild
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.baobao.scmj");
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        ApplyAppIcon();
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
         EditorUserBuildSettings.buildAppBundle = false;
@@ -220,6 +259,7 @@ public static class XxfAndroidBuild
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.baobao.scmj");
         PlayerSettings.iOS.targetOSVersionString = "12.0";
+        ApplyAppIcon();
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
         PlayerSettings.iOS.locationUsageDescription = "用于匹配附近玩家与本地网络对局";
 
