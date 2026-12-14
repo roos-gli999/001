@@ -108,9 +108,44 @@ public static class XxfAndroidBuild
             SetAndroidToolPath("sdkRootPath", sdk);
         }
         string ndk = Environment.GetEnvironmentVariable("ANDROID_NDK_ROOT");
-        if (!string.IsNullOrEmpty(ndk))
+        if (string.IsNullOrEmpty(ndk))
         {
+            ndk = Environment.GetEnvironmentVariable("ANDROID_NDK_HOME");
+        }
+        if (string.IsNullOrEmpty(ndk))
+        {
+            ndk = Environment.GetEnvironmentVariable("ANDROID_NDK");
+        }
+        if (string.IsNullOrEmpty(ndk))
+        {
+            // CI 上 runner 只暴露 NDK 安装目录，退化为按 SDK/ndk/<version> 找最新一个
+            string sdkGuess = Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT");
+            if (string.IsNullOrEmpty(sdkGuess))
+            {
+                sdkGuess = Environment.GetEnvironmentVariable("ANDROID_HOME");
+            }
+            if (!string.IsNullOrEmpty(sdkGuess))
+            {
+                string ndkDir = Path.Combine(sdkGuess, "ndk");
+                if (Directory.Exists(ndkDir))
+                {
+                    string[] candidates = Directory.GetDirectories(ndkDir);
+                    Array.Sort(candidates, StringComparer.Ordinal);
+                    if (candidates.Length > 0)
+                    {
+                        ndk = candidates[candidates.Length - 1];
+                    }
+                }
+            }
+        }
+        if (!string.IsNullOrEmpty(ndk) && Directory.Exists(ndk))
+        {
+            Debug.Log("[XXF] 使用 Android NDK: " + ndk);
             SetAndroidToolPath("ndkRootPath", ndk);
+        }
+        else
+        {
+            Debug.LogWarning("[XXF] 未找到可用的 Android NDK，ndk=" + (ndk ?? "(null)"));
         }
     }
 
@@ -133,7 +168,8 @@ public static class XxfAndroidBuild
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[XXF] 反射设置 Android 工具路径失败(" + property + ")：" + ex.Message);
+            Exception inner = ex is System.Reflection.TargetInvocationException && ex.InnerException != null ? ex.InnerException : ex;
+            Debug.LogWarning("[XXF] 反射设置 Android 工具路径失败(" + property + ")：" + inner.Message);
         }
 
         // 同时写 EditorPrefs，确保即使反射属性名对不上也能生效，并关闭“使用 Unity 自带”开关
