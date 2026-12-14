@@ -165,6 +165,23 @@ jobs:
           grep -q "XXF_IOS_BUILD_SUCCESS" "$GITHUB_WORKSPACE/unity-ios.log"
           ls -la build/ios
 
+      - name: Force AppIcon from baobao source
+        run: |
+          set -e
+          ICONSET="build/ios/Unity-iPhone/Images.xcassets/AppIcon.appiconset"
+          ls -l "$ICONSET" | head -n 30
+          SRC="client/Assets/AppIcon/app_icon_1024.png"
+          n=0
+          for f in "$ICONSET"/Icon-*.png; do
+            [ -f "$f" ] || continue
+            W=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
+            [ -n "$W" ] || continue
+            sips -z "$W" "$W" "$SRC" --out "$f" >/dev/null
+            n=$((n+1))
+          done
+          echo "replaced $n icon files"
+          ls -l "$ICONSET" | head -n 30
+
       - name: Package unsigned IPA
         run: |
           set -e
