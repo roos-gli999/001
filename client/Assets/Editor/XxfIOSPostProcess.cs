@@ -45,15 +45,11 @@ public static class XxfIOSPostProcess
         PBXProject proj = new PBXProject();
         proj.ReadFromFile(projPath);
 
-        string mainTarget = proj.GetUnityMainTargetGuid();
         string frameworkTarget = proj.GetUnityFrameworkTargetGuid();
 
-        if (!hasWechat)
-        {
-            return;
-        }
-
-        // 微信 SDK 依赖的系统框架与库
+        // 注意：libWeChatSDK.a 位于 Assets/Plugins/iOS，Unity 会无条件下把它加进链接，
+        // 因此系统框架 / libc++ / -ObjC 必须无条件注入；否则即使没配 AppID，
+        // 也会因为缺少符号导致链接失败（undefined symbols）。
         string[] frameworks = {
             "SystemConfiguration.framework",
             "CoreTelephony.framework",
@@ -66,22 +62,36 @@ public static class XxfIOSPostProcess
         };
         foreach (string fw in frameworks)
         {
-            proj.AddFrameworkToProject(frameworkTarget, fw, false);
+            if (!proj.ContainsFramework(frameworkTarget, fw))
+            {
+                proj.AddFrameworkToProject(frameworkTarget, fw, false);
+            }
         }
         string[] libs = { "libc++.tbd", "libz.tbd", "libsqlite3.tbd" };
         foreach (string lib in libs)
         {
-            proj.AddFileToBuild(frameworkTarget, proj.AddFile("usr/lib/" + lib, lib, PBXSourceTree.Sdk));
+            if (!proj.ContainsFileByProjectPath(lib))
+            {
+                proj.AddFileToBuild(frameworkTarget, proj.AddFile("usr/lib/" + lib, lib, PBXSourceTree.Sdk));
+            }
         }
 
         // 微信 SDK 的 category 需要 -ObjC 才会被链接进去
-        proj.AddBuildProperty(frameworkTarget, "OTHER_LDFLAGS", "-ObjC");
+        string ldFlags = proj.GetBuildPropertyForAnyConfig(frameworkTarget, "OTHER_LDFLAGS") ?? "";
+        if (!ldFlags.Contains("-ObjC"))
+        {
+            proj.AddBuildProperty(frameworkTarget, "OTHER_LDFLAGS", "-ObjC");
+        }
 
         // 让桥接能找到 WXApi.h（Plugins/iOS 下的头文件会被拷到这里）
-        proj.AddBuildProperty(frameworkTarget, "HEADER_SEARCH_PATHS", "$(SRCROOT)/Libraries/Plugins/iOS");
+        string headers = proj.GetBuildPropertyForAnyConfig(frameworkTarget, "HEADER_SEARCH_PATHS") ?? "";
+        if (!headers.Contains("Libraries/Plugins/iOS"))
+        {
+            proj.AddBuildProperty(frameworkTarget, "HEADER_SEARCH_PATHS", "$(SRCROOT)/Libraries/Plugins/iOS");
+        }
 
         proj.WriteToFile(projPath);
-        Debug.Log("[XXF-iOS] Xcode 工程已注入微信依赖: appId=" + appId + " universalLink=" + (universalLink ?? ""));
+        Debug.Log("[XXF-iOS] 系统库/-ObjC 已注入；appId=" + (hasWechat ? appId : "(未配置)") + " universalLink=" + (universalLink ?? ""));
     }
 
     private static void ConfigureInfoPlist(string path, bool hasWechat, string appId)
