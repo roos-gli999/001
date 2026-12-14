@@ -200,7 +200,7 @@ namespace LuaFramework
 			{
 				using AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
 				using AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity");
-				using AndroidJavaClass androidJavaClass2 = new AndroidJavaClass("com.xilaifeng.app.WeChatHelper");
+				using AndroidJavaClass androidJavaClass2 = new AndroidJavaClass("com.baobao.scmj.WeChatHelper");
 				Debug.Log("[WeChat] currentActivity=" + ((androidJavaObject == null) ? "null" : androidJavaObject.Call<string>("getPackageName", Array.Empty<object>())));
 				// AppID 由服务端管理后台下发，Java 侧动态 registerApp，换 AppID 不用重新打包
 				androidJavaClass2.CallStatic("login", androidJavaObject, appId);

@@ -1,4 +1,4 @@
-package com.xilaifeng.app.wxapi;
+package com.baobao.scmj.wxapi;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -10,7 +10,7 @@ import com.tencent.mm.opensdk.modelbase.BaseResp;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.IWXAPIEventHandler;
-import com.xilaifeng.app.WeChatHelper;
+import com.baobao.scmj.WeChatHelper;
 
 /**
  * 微信授权回调入口。包名必须是 applicationId + ".wxapi"，类名必须是 WXEntryActivity，微信按此约定拉起。

@@ -165,6 +165,34 @@ jobs:
           password: ${{ secrets.UNITY_PASSWORD }}
           return-license: never
 
+      - name: Compile wechat bridge jar
+        run: |
+          set -eo pipefail
+          export JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
+          test -n "$UNITY_APP"
+          SDK="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/SDK"
+          ANDROID_JAR="$(find "$SDK/platforms" -name android.jar | sort -V | tail -n 1)"
+          UNITY_JAR="$(find "$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer" -name classes.jar | head -n 1)"
+          AAR="$(ls client/Assets/Plugins/Android/wechat-sdk-android-*.aar | head -n 1)"
+          test -n "$ANDROID_JAR"; test -n "$UNITY_JAR"; test -n "$AAR"
+          rm -rf build-jar && mkdir -p build-jar/classes build-jar/aar
+          unzip -o -q "$AAR" classes.jar -d build-jar/aar
+          "$JAVA_HOME/bin/javac" -encoding UTF-8 --release 8 -nowarn \
+            -cp "$ANDROID_JAR:build-jar/aar/classes.jar:$UNITY_JAR" \
+            -d build-jar/classes \
+            $(find client/AndroidPluginsSrc -name '*.java')
+          "$JAVA_HOME/bin/jar" cf client/Assets/Plugins/Android/xxf-wechat.jar -C build-jar/classes .
+          "$JAVA_HOME/bin/jar" tf client/Assets/Plugins/Android/xxf-wechat.jar | tee jar-entries.txt
+          grep -q 'com/baobao/scmj/wxapi/WXEntryActivity.class' jar-entries.txt
+
+      - name: Upload wechat bridge jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: xxf-wechat-jar
+          path: client/Assets/Plugins/Android/xxf-wechat.jar
+          if-no-files-found: error
+
       - name: Build APK
         env:
           XXF_APK_OUTPUT: ${{ github.workspace }}/XXF-android-arm64.apk

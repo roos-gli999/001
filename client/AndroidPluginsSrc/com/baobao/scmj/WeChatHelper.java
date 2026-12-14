@@ -1,4 +1,4 @@
-package com.xilaifeng.app;
+package com.baobao.scmj;
 
 import android.app.Activity;
 import android.content.Context;
