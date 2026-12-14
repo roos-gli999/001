@@ -92,6 +92,10 @@ jobs:
           test -f libtolua.so && ls -l libtolua.so
           echo "=== 校验导出符号（缺一个就失败）==="
           NM="$TC/llvm-nm"
+          echo "--- cjson 源码是否参与 ---"
+          ls -l "$T/cjson/" || true
+          echo "--- 实际导出 luaopen 符号 ---"
+          "$NM" -D --defined-only libtolua.so | grep "luaopen" || echo "(none)"
           for sym in luaopen_cjson luaopen_cjson_safe luaopen_mime_core luaopen_socket_core \
                      luaopen_sproto_core luaopen_protobuf_c luaopen_pb luaopen_lpeg; do
             "$NM" -D --defined-only libtolua.so | grep -q " ${sym}$" \
