@@ -211,7 +211,7 @@ jobs:
           echo "UNITY_BIN=$UNITY_BIN"
           echo "ANDROID_HOME=$SDK"
           echo "ANDROID_NDK_HOME=$NDK"
-          "$UNITY_BIN" -batch -quit -nographics \
+          "$UNITY_BIN" -batchmode -quit -nographics \
             -projectPath client \
             -executeMethod XEditor.XxfAndroidBuild.BuildArm64 \
             -AndroidSdkPath "$SDK" \

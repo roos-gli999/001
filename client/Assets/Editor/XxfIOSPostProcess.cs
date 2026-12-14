@@ -1,3 +1,4 @@
+#if UNITY_IOS
 using System;
 using System.IO;
 using UnityEditor;
@@ -206,3 +207,4 @@ public static class XxfIOSPostProcess
         arr.AddString(value);
     }
 }
+#endif
