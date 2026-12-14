@@ -83,8 +83,11 @@ jobs:
           # 不要删 lsproto.c 里的 static lua_tointegerx：LuaJIT(5.1) 没有这个 API，
           # 删了就是未定义符号，sproto 一用就崩。
           T="$RUNNER_TEMP/tolua_runtime-master"
-          S="$RUNNER_TEMP/sproto-cf99f2c"
-          P="$RUNNER_TEMP/pbc-master"
+          S="$(ls -d "$RUNNER_TEMP"/sproto-* | head -n 1)"
+          P="$(ls -d "$RUNNER_TEMP"/pbc-* | head -n 1)"
+          echo "T=$T"; echo "S=$S"; echo "P=$P"
+          test -f "$S/lsproto.c" || { echo "FATAL: 找不到 sproto 源码 ($S)"; ls "$RUNNER_TEMP"; exit 1; }
+          test -f "$P/binding/lua/pbc-lua.c" || { echo "FATAL: 找不到 pbc 源码 ($P)"; ls "$RUNNER_TEMP"; exit 1; }
           FLAGS="-arch arm64 -isysroot $SDKROOT -miphoneos-version-min=12.0"
           cd "$T/luajit-2.1"
           # 只要静态库。amalg 会顺带链接 libluajit.so，Xcode 26 的 strip 在现代间接符号表上

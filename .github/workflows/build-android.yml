@@ -64,8 +64,11 @@ jobs:
           ROOT="$GITHUB_WORKSPACE"
           cd "$ROOT"
           T="$ROOT/src/tolua_runtime-master"
-          S="$ROOT/src/sproto-cf99f2c"
-          P="$ROOT/src/pbc-master"
+          S="$(ls -d "$ROOT"/src/sproto-* | head -n 1)"
+          P="$(ls -d "$ROOT"/src/pbc-* | head -n 1)"
+          echo "T=$T"; echo "S=$S"; echo "P=$P"
+          test -f "$S/lsproto.c" || { echo "FATAL: 找不到 sproto 源码 ($S)"; ls "$ROOT/src"; exit 1; }
+          test -f "$P/binding/lua/pbc-lua.c" || { echo "FATAL: 找不到 pbc 源码 ($P)"; ls "$ROOT/src"; exit 1; }
           CFILES="$T/tolua.c $T/int64.c $T/uint64.c $T/pb.c $T/lpeg.c $T/struct.c"
           CFILES="$CFILES $T/cjson/strbuf.c $T/cjson/lua_cjson.c $T/cjson/fpconv.c"
           CFILES="$CFILES $T/luasocket/auxiliar.c $T/luasocket/buffer.c $T/luasocket/except.c"
