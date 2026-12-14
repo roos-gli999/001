@@ -192,6 +192,11 @@ jobs:
           cp -r "$APP" Payload/
           zip -qry "$GITHUB_WORKSPACE/XXF-ios-${APP_VERSION}-unsigned.ipa" Payload
           unzip -l "$GITHUB_WORKSPACE/XXF-ios-${APP_VERSION}-unsigned.ipa" | head -n 15
+          # 把实际生成的图标抽出来单独上传（几十 KB），用于核对是否真的换成了源图，
+          # 不必为了看一眼颜色去下载 90MB 的 IPA。
+          mkdir -p "$GITHUB_WORKSPACE/icon-samples"
+          cp "$APP"/AppIcon*.png "$GITHUB_WORKSPACE/icon-samples/" 2>/dev/null || true
+          ls -l "$GITHUB_WORKSPACE/icon-samples" || true
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
@@ -199,6 +204,14 @@ jobs:
           name: XXF-ios
           path: XXF-ios-*-unsigned.ipa
           if-no-files-found: error
+
+      - name: Upload icon samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-icons
+          path: icon-samples
+          if-no-files-found: ignore
 
       - name: Upload Unity log
         if: always()

@@ -39,6 +39,9 @@ public static class XxfAndroidBuild
             // 仅 legacy(Application) 各尺寸可保证所有设备显示完整图标。
             ApplyIconForGroup(BuildTargetGroup.Android, icon);
             ApplyIconForGroup(BuildTargetGroup.iOS, icon);
+            // Unity 2022.3 的 iOS 导出还会读 IconKind.Any 这一组；只填 Application 时
+            // 导出的仍是工程里原有的图标（实测颜色与源图不符），这里两组都填。
+            ApplyIconForGroup(BuildTargetGroup.iOS, icon, IconKind.Any);
             AssetDatabase.SaveAssets();
             Debug.Log("[XXF] AppIcon 已应用: " + AppIconPath);
         }
@@ -53,12 +56,12 @@ public static class XxfAndroidBuild
     /// 只传一张只会替换第一个尺寸槽位，其余尺寸仍是 Unity 默认图（如 iPad 图标）。
     /// 这里按实际尺寸数量用同一张源图填满所有槽位，由 Unity 自动缩放。
     /// </summary>
-    private static void ApplyIconForGroup(BuildTargetGroup group, Texture2D icon)
+    private static void ApplyIconForGroup(BuildTargetGroup group, Texture2D icon, IconKind kind = IconKind.Application)
     {
-        int[] sizes = PlayerSettings.GetIconSizesForTargetGroup(group, IconKind.Application);
+        int[] sizes = PlayerSettings.GetIconSizesForTargetGroup(group, kind);
         if (sizes == null || sizes.Length == 0)
         {
-            Debug.LogWarning("[XXF] " + group + " 没有可用的 Application 图标尺寸");
+            Debug.LogWarning("[XXF] " + group + "/" + kind + " 没有可用的图标尺寸");
             return;
         }
         Texture2D[] icons = new Texture2D[sizes.Length];
@@ -66,8 +69,8 @@ public static class XxfAndroidBuild
         {
             icons[i] = icon;
         }
-        PlayerSettings.SetIconsForTargetGroup(group, icons, IconKind.Application);
-        Debug.Log("[XXF] " + group + " 图标已填入 " + sizes.Length + " 个槽位: " + string.Join(",", sizes));
+        PlayerSettings.SetIconsForTargetGroup(group, icons, kind);
+        Debug.Log("[XXF] " + group + "/" + kind + " 图标已填入 " + sizes.Length + " 个槽位: " + string.Join(",", sizes));
     }
 
     /// <summary>
