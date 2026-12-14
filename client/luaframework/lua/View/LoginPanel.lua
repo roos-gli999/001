@@ -296,15 +296,16 @@ function LoginPanel.InitPanel()
     toggleAgree.onValueChanged:AddListener(this.onValueChangedAgree)
     this.InitVersionText()
 
-    -- 本地复刻版开放原预制体已有的账号登录/注册控件。
-    LuaHelper.SetActive(btnLogin, luaAppConfig.LocalMode == true)
-    LuaHelper.SetActive(inputLoginAccount, luaAppConfig.LocalMode == true)
-    LuaHelper.SetActive(inputLoginPassword, luaAppConfig.LocalMode == true)
+    -- 原预制体里的账号/密码/注册控件没有配套美术与文案（原版线上只用微信登录），这里保持隐藏
+    LuaHelper.SetActive(btnLogin, false)
+    LuaHelper.SetActive(inputLoginAccount, false)
+    LuaHelper.SetActive(inputLoginPassword, false)
+    LuaHelper.SetActive(btnLoginRegist, false)
     LuaHelper.SetActive(btnWechatLogin, true)
     coroutine.start(this.LoadWechatConfig)
     LuaHelper.SetActive(btnXianLiaoLogin, false)
     LuaHelper.SetActive(btnPhoneLogin, false)
-    LuaHelper.SetActive(btnLoginRegist, luaAppConfig.LocalMode == true)
+
     verificationView = LuaHelper.FindRectTransform(transform,"Verification")
     btnClose = LuaHelper.FindComponent(verificationView,"Button_Close","Button")
     listener = UIEventListener.Get(btnClose.gameObject)

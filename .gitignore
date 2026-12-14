@@ -41,3 +41,7 @@ verification/*.png
 
 # ---------- 打包产物 ----------
 dist/
+
+# 签名文件不进仓库（用 GitHub Secrets 注入）
+*.jks
+*.keystore

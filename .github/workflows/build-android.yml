@@ -226,6 +226,28 @@ jobs:
           ls -l XXF-android-arm64.apk
           unzip -l XXF-android-arm64.apk | grep 'lib/arm64-v8a/libtolua.so'
 
+      - name: Sign APK with baobao keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+        run: |
+          set -e
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "缺少 ANDROID_KEYSTORE_BASE64 secret，跳过签名"
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/scmj.jks"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          APKSIGNER="$(find "$SDK/build-tools" -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" sign --ks "$RUNNER_TEMP/scmj.jks" \
+            --ks-pass "pass:$ANDROID_KEYSTORE_PASS" --key-pass "pass:$ANDROID_KEYSTORE_PASS" \
+            --out XXF-android-signed.apk XXF-android-arm64.apk
+          mv XXF-android-signed.apk XXF-android-arm64.apk
+          rm -f "$RUNNER_TEMP/scmj.jks"
+          echo "=== 签名校验 ==="
+          "$APKSIGNER" verify --print-certs XXF-android-arm64.apk | head -n 6
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:

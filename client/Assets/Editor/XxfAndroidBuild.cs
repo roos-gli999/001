@@ -71,6 +71,7 @@ public static class XxfAndroidBuild
         ApplyAndroidToolPaths();
 
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.baobao.scmj");
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevel34;
@@ -217,7 +218,7 @@ public static class XxfAndroidBuild
         Directory.CreateDirectory(output);
 
         PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
-        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.xilaifeng.app");
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.baobao.scmj");
         PlayerSettings.iOS.targetOSVersionString = "12.0";
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
         PlayerSettings.iOS.locationUsageDescription = "用于匹配附近玩家与本地网络对局";
