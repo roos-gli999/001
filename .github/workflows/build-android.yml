@@ -24,15 +24,14 @@ jobs:
       - name: Build libtolua.so (arm64-v8a)
         run: |
           set -euo pipefail
-          # ubuntu-latest 预装 Android SDK + NDK 27，直接用
-          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK:-/usr/local/lib/android/sdk/ndk}}"
+          # 跟 b67eff7 成功那次完全一样的参数
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME:-$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -1)}"
           TC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
           API=21
-          export PATH="$TC:$PATH"
+          CC="$TC/aarch64-linux-android${API}-clang"
           echo "NDK=$NDK"
           echo "TC=$TC"
-          ls "$TC/aarch64-linux-android${API}-clang"
-          which llvm-ar llvm-ranlib llvm-strip
+          ls "$CC"
 
           # --- 拉源码 ---
           rm -rf src && mkdir -p src && cd src
@@ -41,19 +40,15 @@ jobs:
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
 
-          # --- luajit: CROSS 是前缀不是目录！PATH 已包含 clang 位置 ---
-          CC="aarch64-linux-android${API}-clang"
+          # --- luajit (amalg + target) ---
           cd tolua_runtime-master/luajit-2.1
-          make -j"$(nproc 2>/dev/null || echo 4)" \
-            HOST_CC="gcc" \
+          make -j"$(nproc)" \
+            HOST_CC="gcc -m64" \
+            CROSS="$TC/aarch64-linux-android-" \
             STATIC_CC="$CC" \
             DYNAMIC_CC="$CC -fPIC" \
-            TARGET_SYS=Linux \
-            CROSS="aarch64-linux-android${API}-" \
-            AR="llvm-ar" \
-            RANLIB="llvm-ranlib" \
-            STRIP="llvm-strip"
-          test -f src/libluajit.a
+            TARGET_FLAGS="-fPIC"
+          test -f src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
 
           # --- tolua 主库 ---
           ROOT="$GITHUB_WORKSPACE"
