@@ -80,7 +80,8 @@ jobs:
           curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
-          sed -i '' '/^static int64_t lua_tointegerx/,/^}$/d' sproto-cf99f2c/lsproto.c 2>/dev/null || true
+          # 不要删 lsproto.c 里的 static lua_tointegerx：LuaJIT(5.1) 没有这个 API，
+          # 删了就是未定义符号，sproto 一用就崩。
           T="$RUNNER_TEMP/tolua_runtime-master"
           S="$RUNNER_TEMP/sproto-cf99f2c"
           P="$RUNNER_TEMP/pbc-master"
@@ -98,21 +99,40 @@ jobs:
             TARGET_STRIP="true"
           test -f src/libluajit.a || { echo "FATAL: libluajit.a 未生成"; ls src | head -20; exit 1; }
           cd "$T"
+          # 源码清单与官方 Android.mk 一致，并补 cjson / luasocket / sproto / pbc：
+          # 原版 baobao libtolua.so 里这 6 个 luaopen_* 都存在，缺一个 iOS 静态链接就会
+          # 报 Undefined symbols，Android 则是运行期崩溃。
+          SRC_LIST="$T/tolua.c $T/int64.c $T/uint64.c $T/pb.c $T/lpeg.c $T/struct.c"
+          SRC_LIST="$SRC_LIST $T/cjson/strbuf.c $T/cjson/lua_cjson.c $T/cjson/fpconv.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/auxiliar.c $T/luasocket/buffer.c $T/luasocket/except.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/inet.c $T/luasocket/io.c $T/luasocket/luasocket.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/mime.c $T/luasocket/options.c $T/luasocket/select.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/tcp.c $T/luasocket/timeout.c $T/luasocket/udp.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/usocket.c"
+          SRC_LIST="$SRC_LIST $S/lsproto.c $S/sproto.c"
+          SRC_LIST="$SRC_LIST $P/binding/lua/pbc-lua.c $P/src/*.c"
           OBJS=""
-          for f in tolua.c int64.c uint64.c pb.c lpeg.c struct.c; do
+          for f in $SRC_LIST; do
+            o="$(echo "$f" | sed "s|$RUNNER_TEMP/||; s|/|_|g; s|\.c$|.o|")"
             $CC $FLAGS -O2 -std=c99 \
-              -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
-              -c "$f" -o "${f%.c}.o"
-            OBJS="$OBJS ${f%.c}.o"
+              -I "$T/luajit-2.1/src" -I "$T" -I "$T/cjson" -I "$T/luasocket" \
+              -I "$S" -I "$P" -I "$P/src" -I "$P/binding/lua" \
+              -c "$f" -o "$o"
+            OBJS="$OBJS $o"
           done
           # ar 只能归档 .o；把 libluajit.a 直接塞进去会变成嵌套成员
           # (ranlib: archive member 'libluajit.a' not a mach-o file)，符号不会导出。
           # macOS 上合并静态库要用 libtool -static。
           "$LIBTOOL" -static -o libtolua.a $OBJS "$T/luajit-2.1/src/libluajit.a"
           test -f libtolua.a
-          echo "=== 校验 luaL_newstate 符号 ==="
+          echo "=== 校验 luaL_newstate 与全部 luaopen 符号（缺一个就失败）==="
           nm -g libtolua.a | grep "T _luaL_newstate" | head -n 3 || true
           nm -g libtolua.a | grep -q "T _luaL_newstate" || { echo "FATAL: libtolua.a 缺少 luaL_newstate"; exit 1; }
+          for sym in luaopen_cjson luaopen_cjson_safe luaopen_mime_core luaopen_socket_core \
+                     luaopen_sproto_core luaopen_protobuf_c luaopen_pb luaopen_lpeg; do
+            nm -g libtolua.a | grep -q "T _${sym}" || { echo "FATAL: libtolua.a 缺少 $sym"; exit 1; }
+            echo "  OK $sym"
+          done
           ls -l libtolua.a
           mkdir -p "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS"
           cp libtolua.a "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"

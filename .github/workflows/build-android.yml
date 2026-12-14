@@ -39,7 +39,8 @@ jobs:
           curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
           curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
           tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
-          sed -i '/^static int64_t lua_tointegerx/,/^}$/d' sproto-cf99f2c/lsproto.c 2>/dev/null || true
+          # 不要删 lsproto.c 里的 static lua_tointegerx：那是 Lua 5.1 兼容实现，
+          # 删了 sproto 内部调用会变成未定义符号（Android 能链但运行时崩）。
 
           # --- luajit (amalg + target) ---
           cd tolua_runtime-master/luajit-2.1
@@ -57,17 +58,38 @@ jobs:
           test -f src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
 
           # --- tolua 主库 ---
+          # 源码清单按官方 Android.mk，并补上 cjson / luasocket / sproto / pbc：
+          # 原版 baobao libtolua.so 里确实存在 luaopen_cjson / _cjson_safe / _mime_core /
+          # _socket_core / _sproto_core / _protobuf_c，缺任何一个 Lua 一调用就会崩。
           ROOT="$GITHUB_WORKSPACE"
           cd "$ROOT"
           T="$ROOT/src/tolua_runtime-master"
           S="$ROOT/src/sproto-cf99f2c"
           P="$ROOT/src/pbc-master"
+          CFILES="$T/tolua.c $T/int64.c $T/uint64.c $T/pb.c $T/lpeg.c $T/struct.c"
+          CFILES="$CFILES $T/cjson/strbuf.c $T/cjson/lua_cjson.c $T/cjson/fpconv.c"
+          CFILES="$CFILES $T/luasocket/auxiliar.c $T/luasocket/buffer.c $T/luasocket/except.c"
+          CFILES="$CFILES $T/luasocket/inet.c $T/luasocket/io.c $T/luasocket/luasocket.c"
+          CFILES="$CFILES $T/luasocket/mime.c $T/luasocket/options.c $T/luasocket/select.c"
+          CFILES="$CFILES $T/luasocket/tcp.c $T/luasocket/timeout.c $T/luasocket/udp.c"
+          CFILES="$CFILES $T/luasocket/usocket.c"
+          CFILES="$CFILES $S/lsproto.c $S/sproto.c"
+          CFILES="$CFILES $P/binding/lua/pbc-lua.c $P/src/*.c"
           $CC -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API \
-            -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
-            "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
+            -I "$T/luajit-2.1/src" -I "$T" -I "$T/cjson" -I "$T/luasocket" \
+            -I "$S" -I "$P" -I "$P/src" -I "$P/binding/lua" \
+            $CFILES \
             -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
             -lm -llog -o libtolua.so
           test -f libtolua.so && ls -l libtolua.so
+          echo "=== 校验导出符号（缺一个就失败）==="
+          NM="$TC/llvm-nm"
+          for sym in luaopen_cjson luaopen_cjson_safe luaopen_mime_core luaopen_socket_core \
+                     luaopen_sproto_core luaopen_protobuf_c luaopen_pb luaopen_lpeg; do
+            "$NM" -D --defined-only libtolua.so | grep -q " ${sym}$" \
+              || { echo "FATAL: libtolua.so 缺少导出符号 $sym"; "$NM" -D --defined-only libtolua.so | head -30; exit 1; }
+            echo "  OK $sym"
+          done
 
       - name: Upload libtolua.so
         uses: actions/upload-artifact@v4
