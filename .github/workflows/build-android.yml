@@ -179,6 +179,25 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           echo "JAVA_HOME=$JAVA_HOME"
           java -version
+          # Unity 启动 sdkmanager 时不会继承这里的 JAVA_HOME（仍会用系统 JDK 11），
+          # 所以直接把 sdkmanager 换成强制 JDK 17 的包装脚本。
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}"
+          SM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -f "$SM" ]; then
+            echo "sdkmanager 不存在: $SM"
+            ls -l "$SDK_ROOT/cmdline-tools" || true
+            exit 1
+          fi
+          if [ ! -f "$SM.orig" ]; then cp "$SM" "$SM.orig"; chmod +x "$SM.orig"; fi
+          {
+            echo '#!/bin/bash'
+            echo "export JAVA_HOME=\"$JDK17\""
+            echo 'export PATH="$JAVA_HOME/bin:$PATH"'
+            echo "exec \"$SM.orig\" \"\$@\""
+          } > "$SM"
+          chmod +x "$SM"
+          "$SM" --version
+          echo "sdkmanager 已切换到 JDK 17"
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
             -projectPath client \
