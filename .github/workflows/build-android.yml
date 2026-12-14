@@ -136,22 +136,35 @@ jobs:
 
       - name: Compile wechat bridge jar
         run: |
-          set -eo pipefail
+          set -e
           JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
-          AAR="$(ls client/Assets/Plugins/Android/wechat-sdk-android-*.aar | head -n 1)"
+          echo "JAVA_HOME=$JAVA_HOME"
+          echo "ls client/Assets/Plugins/Android/:"
+          ls client/Assets/Plugins/Android/ || echo "目录不存在！"
+          AAR="$(ls client/Assets/Plugins/Android/wechat-sdk-android-*.aar 2>/dev/null | head -n 1 || true)"
+          echo "AAR=$AAR"
           ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
           UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' | head -n 1)"
+          echo "UNITY_APP=$UNITY_APP"
           UNITY_JAR="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/classes.jar"
-          test -n "$AAR"; test -f "$ANDROID_JAR"; test -f "$UNITY_JAR"
+          echo "ANDROID_JAR=$ANDROID_JAR  exists=$(test -f $ANDROID_JAR && echo yes || echo NO)"
+          echo "UNITY_JAR=$UNITY_JAR  exists=$(test -f $UNITY_JAR && echo yes || echo NO)"
+          echo "AAR exists=$(test -f $AAR && echo yes || echo NO)"
+          echo "Java sources: $(find client/AndroidPluginsSrc -name '*.java' 2>/dev/null)"
+          test -n "$AAR" || { echo "FATAL: 找不到 wechat-sdk .aar"; exit 1; }
+          test -f "$ANDROID_JAR" || { echo "FATAL: 找不到 android.jar"; exit 1; }
+          test -f "$UNITY_JAR" || { echo "FATAL: 找不到 Unity classes.jar"; exit 1; }
           rm -rf build-jar && mkdir -p build-jar/classes build-jar/aar
           unzip -o -q "$AAR" classes.jar -d build-jar/aar
+          SRC_FILES="$(find client/AndroidPluginsSrc -name '*.java')"
+          test -n "$SRC_FILES" || { echo "FATAL: 没有 java 源码"; exit 1; }
           "$JAVA_HOME/bin/javac" -encoding UTF-8 --release 8 -nowarn \
             -cp "$ANDROID_JAR:build-jar/aar/classes.jar:$UNITY_JAR" \
             -d build-jar/classes \
-            $(find client/AndroidPluginsSrc -name '*.java')
+            $SRC_FILES
           "$JAVA_HOME/bin/jar" cf client/Assets/Plugins/Android/xxf-wechat.jar -C build-jar/classes .
           "$JAVA_HOME/bin/jar" tf client/Assets/Plugins/Android/xxf-wechat.jar | tee jar-entries.txt
-          grep -q 'com/baobao/scmj/wxapi/WXEntryActivity.class' jar-entries.txt
+          grep -q 'com/baobao/scmj/wxapi/WXEntryActivity.class' jar-entries.txt || { echo "FATAL: jar 里找不到 WXEntryActivity"; exit 1; }
 
       - name: Upload wechat bridge jar
         uses: actions/upload-artifact@v4
