@@ -106,7 +106,7 @@ public static class XxfIOSPostProcess
         plist.ReadFromFile(plistPath);
         PlistElementDict root = plist.root;
 
-        // CFBundleURLTypes: 追加 weixin 类型，scheme = wx<appId>
+        // CFBundleURLTypes: 追加 weixin 类型，scheme 就是微信 AppID 本身（AppID 已自带 wx 前缀）
         PlistElementArray urlTypes;
         if (root.values.ContainsKey("CFBundleURLTypes") && root["CFBundleURLTypes"] is PlistElementArray)
         {
@@ -127,7 +127,7 @@ public static class XxfIOSPostProcess
                 {
                     foreach (var s in arr.values)
                     {
-                        if (s is PlistElementString str && str.value == "wx" + appId)
+                        if (s is PlistElementString str && str.value == appId)
                         {
                             exists = true;
                         }
@@ -140,7 +140,7 @@ public static class XxfIOSPostProcess
             PlistElementDict wxType = urlTypes.AddDict();
             wxType.SetString("CFBundleURLName", "weixin");
             PlistElementArray schemes = wxType.CreateArray("CFBundleURLSchemes");
-            schemes.AddString("wx" + appId);
+            schemes.AddString(appId);
         }
 
         // LSApplicationQueriesSchemes: 追加 weixin / weixinULAPI
@@ -157,7 +157,7 @@ public static class XxfIOSPostProcess
         AddUniqueString(queries, "weixinULAPI");
 
         plist.WriteToFile(plistPath);
-        Debug.Log("[XXF-iOS] Info.plist 已注入微信 scheme=wx" + appId);
+        Debug.Log("[XXF-iOS] Info.plist 已注入微信 scheme=" + appId);
     }
 
     private static void ConfigureEntitlements(string path, string universalLink)
