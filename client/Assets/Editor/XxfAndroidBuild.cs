@@ -158,8 +158,7 @@ public static class XxfAndroidBuild
 
         ApplyAndroidToolPaths();
 
-        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
-        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.baobao.scmj");
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.baobao.scmj");
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         ApplyAppIcon();
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel22;
@@ -183,11 +182,9 @@ public static class XxfAndroidBuild
 
     private static void ApplyAndroidToolPaths()
     {
-        string jdk = Environment.GetEnvironmentVariable("JAVA_HOME");
-        if (!string.IsNullOrEmpty(jdk))
-        {
-            SetAndroidToolPath("jdkRootPath", jdk);
-        }
+        // 不设置 jdkRootPath：Unity 2022.3 只接受 JDK 11，遇到 CI 的 JDK 17 会直接报
+        // "Incompatible Java version '17'"，且回退写 EditorPrefs 会把 JDK 17 记进配置。
+        // 保持 Unity 自带的 JDK 11，同时用 /jdkRootPath/ 之外的 sdkRootPath 指定 SDK。
         string sdk = Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT");
         if (string.IsNullOrEmpty(sdk))
         {

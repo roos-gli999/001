@@ -73,7 +73,6 @@ jobs:
           SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
           CC="$(xcrun --sdk iphoneos -f clang)"
           AR="$(xcrun -f ar)"
-          STRIP="$(xcrun -f strip)"
           echo "SDKROOT=$SDKROOT"
           cd "$RUNNER_TEMP"
           curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
@@ -86,13 +85,16 @@ jobs:
           P="$RUNNER_TEMP/pbc-master"
           FLAGS="-arch arm64 -isysroot $SDKROOT -miphoneos-version-min=12.0"
           cd "$T/luajit-2.1"
+          # 只要静态库。amalg 会顺带链接 libluajit.so，Xcode 26 的 strip 在现代间接符号表上
+          # 必然报 "symbols referenced by indirect symbol table entries can't be stripped"，
+          # 令 make amalg 整体失败；TARGET_STRIP 置为 true 跳过这次无意义的 strip。
           make -j"$(sysctl -n hw.ncpu)" amalg \
             HOST_CC="clang -m64" \
             TARGET_SYS=iOS \
             CC="$CC" \
             TARGET_FLAGS="$FLAGS" \
             TARGET_AR="$AR rcus" \
-            TARGET_STRIP="$STRIP"
+            TARGET_STRIP="true"
           test -f src/libluajit.a || { echo "FATAL: libluajit.a 未生成"; ls src | head -20; exit 1; }
           cd "$T"
           OBJS=""
