@@ -79,10 +79,8 @@ jobs:
             CC="$CC" \
             AR="llvm-ar" \
             RANLIB="llvm-ranlib" \
-            STRIP="llvm-strip" \
-            NDK=$NDK \
-            file || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
-          ls src/libluajit.a
+            STRIP="llvm-strip"
+          ls src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
 
           # --- tolua 主库 ---
           ROOT="$GITHUB_WORKSPACE"
