@@ -134,6 +134,11 @@ jobs:
           echo "=== 校验 luaL_newstate 与全部 luaopen 符号（缺一个就失败）==="
           nm -g libtolua.a | grep "T _luaL_newstate" | head -n 3 || true
           nm -g libtolua.a | grep -q "T _luaL_newstate" || { echo "FATAL: libtolua.a 缺少 luaL_newstate"; exit 1; }
+          echo "--- 归档成员数 ---"
+          ar -t libtolua.a | wc -l
+          ar -t libtolua.a | grep -i "cjson\|socket\|sproto\|pbc" || echo "(no module members)"
+          echo "--- 实际 luaopen 符号 ---"
+          nm -g libtolua.a | grep "luaopen" || echo "(none)"
           for sym in luaopen_cjson luaopen_cjson_safe luaopen_mime_core luaopen_socket_core \
                      luaopen_sproto_core luaopen_protobuf_c luaopen_pb luaopen_lpeg; do
             nm -g libtolua.a | grep -q "T _${sym}" || { echo "FATAL: libtolua.a 缺少 $sym"; exit 1; }
