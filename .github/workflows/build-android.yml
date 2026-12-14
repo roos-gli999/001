@@ -49,15 +49,52 @@ jobs:
 
       - name: Build libtolua.so (arm64-v8a)
         run: |
-          set -e
-          NDK="$ANDROID_NDK_HOME"
+          set -euo pipefail
+          # --- NDK ---
+          NDK="${ANDROID_NDK_HOME:-${ANDROID_NDK_ROOT:-}}"
           HOST_TAG="darwin-x86_64"
-          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/$HOST_TAG"
+          TC="$NDK/toolchains/llvm/prebuilt/$HOST_TAG"
           API=21
-          SRC="client/Assets/Plugins/Android/tolua"
-          INC="-Iclient/Assets/Plugins/Android/tolua/luajit -Iclient/Assets/Plugins/Android/tolua -Iclient/Assets/Plugins/Android/tolua/luajit/src"
-          SRCS="client/Assets/Plugins/Android/tolua/tolua.c client/Assets/Plugins/Android/tolua/luajit/src/lj_tab.c client/Assets/Plugins/Android/tolua/luajit/src/lj_str.c client/Assets/Plugins/Android/tolua/luajit/src/lj_lib.c client/Assets/Plugins/Android/tolua/luajit/src/lj_audclnt.c client/Assets/Plugins/Android/tolua/luajit/src/lj_cdata.c client/Assets/Plugins/Android/tolua/luajit/src/lj_char.c client/Assets/Plugins/Android/tolua/luajit/src/lj_code.c client/Assets/Plugins/Android/tolua/luajit/src/lj_dispatch.c client/Assets/Plugins/Android/tolua/luajit/src/lj_err.c client/Assets/Plugins/Android/tolua/luajit/src/lj_func.c client/Assets/Plugins/Android/tolua/luajit/src/lj_gc.c client/Assets/Plugins/Android/tolua/luajit/src/lj_init.c client/Assets/Plugins/Android/tolua/luajit/src/lj_lex.c client/Assets/Plugins/Android/tolua/luajit/src/lj_list.c client/Assets/Plugins/Android/tolua/luajit/src/lj_meta.c client/Assets/Plugins/Android/tolua/luajit/src/lj_obj.c client/Assets/Plugins/Android/tolua/luajit/src/lj_parse.c client/Assets/Plugins/Android/tolua/luajit/src/lj_record.c client/Assets/Plugins/Android/tolua/luajit/src/lj_state.c client/Assets/Plugins/Android/tolua/luajit/src/lj_strscan.c client/Assets/Plugins/Android/tolua/luajit/src/lj_table.c client/Assets/Plugins/Android/tolua/luajit/src/lj_trace.c client/Assets/Plugins/Android/tolua/luajit/src/lj_undump.c client/Assets/Plugins/Android/tolua/luajit/src/lj_vm.c client/Assets/Plugins/Android/tolua/luajit/src/lj_api.c client/Assets/Plugins/Android/tolua/luajit/src/lj_buffer.c client/Assets/Plugins/Android/tolua/luajit/src/lj_debug.c client/Assets/Plugins/Android/tolua/luajit/src/lj_prng.c client/Assets/Plugins/Android/tolua/luajit/src/lj_sched.c client/Assets/Plugins/Android/tolua/luajit/src/lj_serialize.c client/Assets/Plugins/Android/tolua/luajit/src/lj_system.c client/Assets/Plugins/Android/tolua/luajit/src/lj_utils.c client/Assets/Plugins/Android/tolua/luajit/src/lj_utf8.c client/Assets/Plugins/Android/tolua/luajit/src/lj_x86.c client/Assets/Plugins/Android/tolua/luajit/src/lib_aux.c client/Assets/Plugins/Android/tolua/luajit/src/lib_init.c client/Assets/Plugins/Android/tolua/luajit/src/lib_jit.c client/Assets/Plugins/Android/tolua/luajit/src/lib_math.c client/Assets/Plugins/Android/tolua/luajit/src/lib_string.c client/Assets/Plugins/Android/tolua/luajit/src/lib_table.c client/Assets/Plugins/Android/tolua/luajit/src/lj_snapshot.c"
-          $TOOLCHAIN/bin/clang -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API -I$TOOLCHAIN/sysroot/usr/include -I$TOOLCHAIN/sysroot/usr/include/aarch64-linux-android $INC $SRCS -o libtolua.so -lm -ldl -llog
+          echo "NDK=$NDK"
+          ls "$TC"
+
+          # --- 拉源码（repo 里不带，按 topameng/tolua_runtime 原样取）---
+          rm -rf src && mkdir -p src && cd src
+          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
+          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
+          tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
+          ls tolua_runtime-master
+
+          # --- luajit (用 Makefile，否则 lj_vm.S 这类 asm 不会生成) ---
+          CC="$TC/aarch64-linux-android${API}-clang"
+          cd tolua_runtime-master/luajit-2.1
+          make -j"$(sysctl -n hw.ncpu 2>/dev/null || echo 4)" \
+            HOST_CC="clang" \
+            STATIC_CC="$CC" \
+            DYNAMIC_CC="$CC -fPIC" \
+            TARGET_SYS=Linux \
+            TARGET_FLAGS="-static-libgcc -fPIC" \
+            CROSS="$TC/bin/" \
+            CC="$CC" \
+            AR="llvm-ar" \
+            RANLIB="llvm-ranlib" \
+            STRIP="llvm-strip" \
+            NDK=$NDK \
+            file || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
+          ls src/libluajit.a
+
+          # --- tolua 主库 ---
+          ROOT="$GITHUB_WORKSPACE"
+          cd "$ROOT"
+          T="$ROOT/src/tolua_runtime-master"
+          S="$ROOT/src/sproto-cf99f2c"
+          P="$ROOT/src/pbc-master"
+          $CC -shared -fPIC -O2 -std=c99 -DANDROID -D__ANDROID_API__=$API \
+            -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
+            "$T/tolua.c" "$T/int64.c" "$T/uint64.c" "$T/pb.c" "$T/lpeg.c" "$T/struct.c" \
+            -Wl,--whole-archive "$T/luajit-2.1/src/libluajit.a" -Wl,--no-whole-archive \
+            -lm -llog -o libtolua.so
           file libtolua.so
           ls -l libtolua.so
 
