@@ -92,14 +92,15 @@ jobs:
           test -f libtolua.so && ls -l libtolua.so
           echo "=== 校验导出符号（缺一个就失败）==="
           NM="$TC/llvm-nm"
-          echo "--- cjson 源码是否参与 ---"
-          ls -l "$T/cjson/" || true
+          # 注意：不能用 nm | grep -q，grep 提前退出会让 nm 收到 SIGPIPE，
+          # 配合 set -o pipefail 会把“符号存在”误判成失败。先落盘再查。
+          "$NM" -D --defined-only libtolua.so > /tmp/tolua-syms.txt || true
           echo "--- 实际导出 luaopen 符号 ---"
-          "$NM" -D --defined-only libtolua.so | grep "luaopen" || echo "(none)"
+          grep "luaopen" /tmp/tolua-syms.txt || echo "(none)"
           for sym in luaopen_cjson luaopen_cjson_safe luaopen_mime_core luaopen_socket_core \
                      luaopen_sproto_core luaopen_protobuf_c luaopen_pb luaopen_lpeg; do
-            "$NM" -D --defined-only libtolua.so | grep -q " ${sym}$" \
-              || { echo "FATAL: libtolua.so 缺少导出符号 $sym"; "$NM" -D --defined-only libtolua.so | head -30; exit 1; }
+            grep -q " ${sym}$" /tmp/tolua-syms.txt \
+              || { echo "FATAL: libtolua.so 缺少导出符号 $sym"; head -30 /tmp/tolua-syms.txt; exit 1; }
             echo "  OK $sym"
           done
 
