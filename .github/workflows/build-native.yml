@@ -75,6 +75,7 @@ jobs:
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
             -projectPath client \
+            -buildTarget iOS \
             -executeMethod XxfAndroidBuild.BuildIOS \
             -logFile "$GITHUB_WORKSPACE/unity-ios.log" \
             || { echo "=== Unity 日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-ios.log"; exit 1; }

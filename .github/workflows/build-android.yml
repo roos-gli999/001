@@ -213,7 +213,8 @@ jobs:
           echo "ANDROID_NDK_HOME=$NDK"
           "$UNITY_BIN" -batchmode -quit -nographics \
             -projectPath client \
-            -executeMethod XEditor.XxfAndroidBuild.BuildArm64 \
+            -buildTarget Android \
+            -executeMethod XxfAndroidBuild.BuildArm64 \
             -AndroidSdkPath "$SDK" \
             -AndroidNdkPath "$NDK" \
             -logFile unity-android.log || true
