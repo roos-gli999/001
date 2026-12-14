@@ -34,10 +34,11 @@ public static class XxfAndroidBuild
                 Debug.LogWarning("[XXF] AppIcon 未找到: " + AppIconPath);
                 return;
             }
-            PlayerSettings.SetIcon(BuildTargetGroup.Android, IconKind.Application, icon);
-            // 不设 Round/Adaptive：baobao 源图是完整方形图标，adaptive 会裁掉外圈 1/3 导致显示不全；
-            // 仅 legacy 各尺寸可保证所有设备显示完整图标。
-            PlayerSettings.SetIcon(BuildTargetGroup.iOS, IconKind.Application, icon);
+            // SetIconsForTargetGroup 只覆盖指定的 IconKind，不碰 Round/Adaptive：
+            // baobao 源图是完整方形图标，adaptive 会裁掉外圈 1/3 导致显示不全；
+            // 仅 legacy(Application) 各尺寸可保证所有设备显示完整图标。
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, new[] { IconKind.Application }, new[] { icon });
+            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.iOS, new[] { IconKind.Application }, new[] { icon });
             AssetDatabase.SaveAssets();
             Debug.Log("[XXF] AppIcon 已应用: " + AppIconPath);
         }
