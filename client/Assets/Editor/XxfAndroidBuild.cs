@@ -70,6 +70,33 @@ public static class XxfAndroidBuild
         Debug.Log("[XXF] " + group + " 图标已填入 " + sizes.Length + " 个槽位: " + string.Join(",", sizes));
     }
 
+    /// <summary>
+    /// iOS 原生静态库必须只参与链接、不嵌入 App/Frameworks。
+    /// libtolua.a 由 CI 在构建前生成，没有受控的 .meta，Unity 默认可能设成
+    /// AddToEmbeddedBinaries=true，把静态库塞进 Frameworks 破坏自签完整性。
+    /// </summary>
+    private static void ConfigureIosNativePlugins()
+    {
+        string[] libs =
+        {
+            "Assets/Plugins/iOS/libtolua.a",
+            "Assets/Plugins/iOS/libWeChatSDK.a"
+        };
+        foreach (string path in libs)
+        {
+            PluginImporter importer = AssetImporter.GetAtPath(path) as PluginImporter;
+            if (importer == null)
+            {
+                Debug.LogWarning("[XXF] iOS 插件未找到: " + path);
+                continue;
+            }
+            importer.SetCompatibleWithPlatform(BuildTarget.iOS, true);
+            importer.SetPlatformData(BuildTarget.iOS, "AddToEmbeddedBinaries", "0");
+            importer.SaveAndReimport();
+            Debug.Log("[XXF] iOS 插件已配置为链接(不嵌入): " + path);
+        }
+    }
+
     public static void Build()
     {
         const string scene = "Assets/Scenes/SampleScene.unity";
@@ -283,6 +310,7 @@ public static class XxfAndroidBuild
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.baobao.scmj");
         PlayerSettings.iOS.targetOSVersionString = "12.0";
         ApplyAppIcon();
+        ConfigureIosNativePlugins();
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
         PlayerSettings.iOS.locationUsageDescription = "用于匹配附近玩家与本地网络对局";
 

@@ -67,6 +67,50 @@ jobs:
           sed -i '' 's/^M.Platform = "android"$/M.Platform = "ios"/' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
           grep -n 'M.Platform' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
 
+      - name: Build libtolua.a for iOS
+        run: |
+          set -euo pipefail
+          SDKROOT="$(xcrun --sdk iphoneos --show-sdk-path)"
+          CC="$(xcrun --sdk iphoneos -f clang)"
+          AR="$(xcrun -f ar)"
+          STRIP="$(xcrun -f strip)"
+          echo "SDKROOT=$SDKROOT"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
+          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
+          tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
+          sed -i '' '/^static int64_t lua_tointegerx/,/^}$/d' sproto-cf99f2c/lsproto.c 2>/dev/null || true
+          T="$RUNNER_TEMP/tolua_runtime-master"
+          S="$RUNNER_TEMP/sproto-cf99f2c"
+          P="$RUNNER_TEMP/pbc-master"
+          FLAGS="-arch arm64 -isysroot $SDKROOT -miphoneos-version-min=12.0"
+          cd "$T/luajit-2.1"
+          make -j"$(sysctl -n hw.ncpu)" amalg \
+            HOST_CC="clang -m64" \
+            TARGET_SYS=iOS \
+            CC="$CC" \
+            TARGET_FLAGS="$FLAGS" \
+            TARGET_AR="$AR rcus" \
+            TARGET_STRIP="$STRIP"
+          test -f src/libluajit.a || { echo "FATAL: libluajit.a 未生成"; ls src | head -20; exit 1; }
+          cd "$T"
+          OBJS=""
+          for f in tolua.c int64.c uint64.c pb.c lpeg.c struct.c; do
+            $CC $FLAGS -O2 -std=c99 \
+              -I "$T/luajit-2.1/src" -I "$T" -I "$S" -I "$P" -I "$P/binding/lua" \
+              -c "$f" -o "${f%.c}.o"
+            OBJS="$OBJS ${f%.c}.o"
+          done
+          $AR rcus libtolua.a $OBJS "$T/luajit-2.1/src/libluajit.a"
+          test -f libtolua.a
+          echo "=== 校验 luaL_newstate 符号 ==="
+          nm -g libtolua.a | grep -c "T _luaL_newstate" || { echo "FATAL: libtolua.a 缺少 luaL_newstate"; exit 1; }
+          ls -l libtolua.a
+          mkdir -p "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS"
+          cp libtolua.a "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
+          ls -l "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
+
       - name: Build iOS Xcode project
         env:
           WECHAT_IOS_APPID: ${{ secrets.WECHAT_IOS_APPID }}
