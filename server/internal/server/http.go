@@ -97,6 +97,14 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/admin", s.handleAdminPage)
 	mux.HandleFunc("/api/admin/rules", s.handleAdminRules)
 	mux.HandleFunc("/api/admin/wechat", s.handleAdminWeChat)
+	mux.HandleFunc("/api/admin/clubs", s.handleAdminClubs)
+	mux.HandleFunc("/api/admin/clubs/detail", s.handleAdminClubDetail)
+	mux.HandleFunc("/api/admin/clubs/member", s.handleAdminClubMember)
+	mux.HandleFunc("/api/admin/clubs/table", s.handleAdminClubTable)
+	mux.HandleFunc("/api/admin/clubs/purge", s.handleAdminClubPurge)
+	mux.HandleFunc("/api/admin/users", s.handleAdminUsers)
+	mux.HandleFunc("/api/admin/records", s.handleAdminRecords)
+	mux.HandleFunc("/api/admin/notice", s.handleAdminNotice)
 	mux.HandleFunc("/ws", s.handleWebSocket)
 	return mux
 }

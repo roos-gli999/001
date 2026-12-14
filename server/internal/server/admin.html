@@ -3,48 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>游戏管理后台</title>
+<title>喜相逢管理后台</title>
 <style>
-  :root { color-scheme: dark; --bg:#141821; --card:#1d232e; --line:#2c3442; --text:#e8edf5; --muted:#8f9bad; --accent:#3ea6ff; --ok:#38c172; --err:#e35555; }
+  :root { color-scheme: dark; --bg:#141821; --card:#1d232e; --line:#2c3442; --text:#e8edf5; --muted:#8f9bad; --accent:#3ea6ff; --ok:#38c172; --err:#e35555; --warn:#e0a800; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 "Microsoft YaHei", system-ui, sans-serif; }
-  header { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:14px 20px; background:rgba(20,24,33,.96); border-bottom:1px solid var(--line); }
+  header { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding:12px 20px; background:rgba(20,24,33,.97); border-bottom:1px solid var(--line); }
   header h1 { margin:0; font-size:16px; font-weight:600; }
   .auth { display:flex; gap:8px; margin-left:auto; align-items:center; }
-  input[type=text], input[type=password], input[type=number] { background:#121722; border:1px solid var(--line); border-radius:6px; color:var(--text); padding:6px 8px; font:inherit; }
-  input[type=number] { width:110px; text-align:right; }
-  input[type=text][data-path="code"] { width:110px; color:var(--muted); }
-  button { background:var(--accent); border:0; border-radius:6px; color:#08111c; font:inherit; font-weight:600; padding:7px 14px; cursor:pointer; }
+  input, select, textarea { background:#121722; border:1px solid var(--line); border-radius:6px; color:var(--text); padding:6px 8px; font:inherit; }
+  textarea { width:100%; min-height:70px; resize:vertical; }
+  button { background:var(--accent); border:0; border-radius:6px; color:#08111c; font:inherit; font-weight:600; padding:6px 12px; cursor:pointer; }
   button.ghost { background:#28313f; color:var(--text); }
-  #status { width:100%; min-height:20px; color:var(--muted); }
+  button.danger { background:#5a2530; color:#ffd7dc; }
+  button.mini { padding:3px 8px; font-size:12px; }
+  #status { color:var(--muted); }
   #status.ok { color:var(--ok); } #status.err { color:var(--err); }
-  main { display:grid; gap:16px; padding:18px 20px 60px; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); }
-  fieldset { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px 16px; margin:0; }
-  fieldset fieldset { background:#181e28; margin-top:10px; }
-  legend { padding:0 6px; font-weight:600; color:var(--accent); }
-  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px dashed #232b38; }
+  .layout { display:flex; min-height:calc(100vh - 58px); }
+  nav { width:168px; flex:0 0 168px; border-right:1px solid var(--line); padding:12px 8px; }
+  .nav-item { padding:9px 12px; border-radius:8px; color:var(--muted); cursor:pointer; margin-bottom:4px; }
+  .nav-item:hover { background:#1b222d; color:var(--text); }
+  .nav-item.active { background:#22303f; color:var(--accent); font-weight:600; }
+  main { flex:1; padding:16px 20px 60px; min-width:0; }
+  .tab { display:none; } .tab.active { display:block; }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .bar .grow { flex:1; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #232b38; font-size:13px; vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; background:#1a212b; white-space:nowrap; }
+  tr:last-child td { border-bottom:0; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .empty { padding:24px; text-align:center; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  .card h3 { margin:0 0 10px; font-size:14px; color:var(--accent); }
+  .grid2 { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed #232b38; }
   .row:last-child { border-bottom:0; }
-  .row span.label { color:var(--muted); }
-  .hint { color:var(--muted); font-size:12px; margin:4px 0 8px; }
-  fieldset.wide { grid-column:1 / -1; }
-  .wx-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .row .label { color:var(--muted); }
+  .hint { color:var(--muted); font-size:12px; margin:4px 0 10px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; background:#26313f; color:var(--muted); font-size:12px; }
+  .tag.owner { background:#3a2f16; color:#f0c96b; }
+  .tag.admin { background:#1d3247; color:#7cc4ff; }
+  .modal-mask { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; align-items:center; justify-content:center; }
+  .modal-mask.show { display:flex; }
+  .modal { width:min(520px,92vw); max-height:88vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+  .modal h3 { margin:0 0 12px; font-size:15px; }
+  .modal .field { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
+  .modal .field label { color:var(--muted); font-size:12px; }
+  .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:10px; color:var(--muted); }
 </style>
 </head>
 <body>
 <header>
-  <h1>游戏管理后台</h1>
+  <h1>喜相逢管理后台</h1>
   <div class="auth">
     <input id="token" type="password" placeholder="管理密钥" autocomplete="current-password">
-    <button id="load" class="ghost">读取配置</button>
-    <button id="save">保存并生效</button>
+    <button id="connect">连接</button>
+    <span id="status">填入管理密钥后点击「连接」。</span>
   </div>
-  <div id="status">填入管理密钥后点击「读取配置」。</div>
 </header>
-<main id="form"></main>
+
+<div class="layout">
+  <nav id="nav">
+    <div class="nav-item active" data-tab="clubs">俱乐部管理</div>
+    <div class="nav-item" data-tab="users">用户管理</div>
+    <div class="nav-item" data-tab="records">战绩查询</div>
+    <div class="nav-item" data-tab="rules">玩法配置</div>
+    <div class="nav-item" data-tab="wechat">微信登录</div>
+    <div class="nav-item" data-tab="notice">系统公告</div>
+  </nav>
+
+  <main>
+    <!-- 俱乐部管理 -->
+    <section class="tab active" id="tab-clubs">
+      <div class="bar">
+        <input id="clubKeyword" placeholder="搜索俱乐部名称 / 会长 / 俱乐部ID" style="width:280px">
+        <button class="ghost" id="clubSearch">搜索</button>
+        <button class="ghost" id="clubRefresh">刷新</button>
+        <span class="grow"></span>
+        <button id="clubCreate">新建俱乐部</button>
+      </div>
+      <div id="clubList"></div>
+    </section>
+
+    <!-- 俱乐部详情 -->
+    <section class="tab" id="tab-clubDetail">
+      <div class="bar">
+        <button class="ghost" id="detailBack">← 返回列表</button>
+        <strong id="detailTitle"></strong>
+        <span class="grow"></span>
+        <button class="ghost" id="detailRefresh">刷新</button>
+        <button class="danger" id="detailPurge">清空俱乐部数据</button>
+      </div>
+      <div class="card" id="detailInfo"></div>
+      <div class="card">
+        <h3>成员（<span id="memberCount">0</span>）</h3>
+        <div class="hint">会长不可踢出；发放房卡/钻石可填负数表示扣减。</div>
+        <div id="memberList"></div>
+      </div>
+      <div class="card">
+        <h3>牌桌配置（<span id="tableCount">0</span>）</h3>
+        <div class="hint">牌桌标识格式：俱乐部ID-玩法-桌号，例如 100001-xiapai-1。未配置的牌桌走全局玩法参数。</div>
+        <div class="bar"><button class="ghost" id="tableAdd">添加/编辑牌桌</button></div>
+        <div id="tableList"></div>
+      </div>
+    </section>
+
+    <!-- 用户管理 -->
+    <section class="tab" id="tab-users">
+      <div class="bar">
+        <input id="userKeyword" placeholder="搜索用户ID / 账号 / 昵称" style="width:280px">
+        <button class="ghost" id="userSearch">搜索</button>
+        <button class="ghost" id="userRefresh">刷新</button>
+      </div>
+      <div id="userList"></div>
+    </section>
+
+    <!-- 战绩查询 -->
+    <section class="tab" id="tab-records">
+      <div class="bar">
+        <input id="recordClubId" placeholder="俱乐部ID（可空）" style="width:150px">
+        <input id="recordUserId" placeholder="用户ID（可空）" style="width:150px">
+        <select id="recordGame">
+          <option value="">全部玩法</option>
+          <option value="xiapai">吓牌</option>
+          <option value="baozi">豹子</option>
+          <option value="paodekuai">跑得快</option>
+          <option value="mahjong">麻将</option>
+          <option value="shisanshui">十三水</option>
+        </select>
+        <button class="ghost" id="recordSearch">查询</button>
+      </div>
+      <div id="recordList"></div>
+    </section>
+
+    <!-- 玩法配置 -->
+    <section class="tab" id="tab-rules">
+      <div class="bar">
+        <button class="ghost" id="rulesLoad">读取配置</button>
+        <button id="rulesSave">保存并生效</button>
+      </div>
+      <div class="hint">玩法参数在下一局开始时生效。</div>
+      <div id="rulesForm"></div>
+    </section>
+
+    <!-- 微信登录 -->
+    <section class="tab" id="tab-wechat">
+      <div class="bar">
+        <button class="ghost" id="wechatLoad">读取配置</button>
+        <button id="wechatSave">保存并生效</button>
+      </div>
+      <div id="wechatForm"></div>
+    </section>
+
+    <!-- 系统公告 -->
+    <section class="tab" id="tab-notice">
+      <div class="bar">
+        <button class="ghost" id="noticeLoad">读取配置</button>
+        <button id="noticeSave">保存并生效</button>
+      </div>
+      <div id="noticeForm"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalBox"></div>
+</div>
+
 <script>
-const RULES_API = "/api/admin/rules";
-const WECHAT_API = "/api/admin/wechat";
+const API = {
+  clubs: "/api/admin/clubs",
+  clubDetail: "/api/admin/clubs/detail",
+  clubMember: "/api/admin/clubs/member",
+  clubTable: "/api/admin/clubs/table",
+  clubPurge: "/api/admin/clubs/purge",
+  users: "/api/admin/users",
+  records: "/api/admin/records",
+  rules: "/api/admin/rules",
+  wechat: "/api/admin/wechat",
+  notice: "/api/admin/notice"
+};
+const statusEl = document.getElementById("status");
+const tokenEl = document.getElementById("token");
 const PLATFORMS = [["android", "安卓（Android）"], ["ios", "iOS"], ["web", "H5 / Web"]];
+const GAMES = ["xiapai", "baozi", "paodekuai", "mahjong", "shisanshui"];
 const LABELS = {
   xiapai: "吓牌", baozi: "豹子", paodekuai: "跑得快", mahjong: "麻将", shisanshui: "十三水",
   code: "标识", name: "名称", maxPlayer: "最大人数", startNum: "开局人数", cardNum: "每人牌数",
@@ -60,219 +204,544 @@ const LABELS = {
   duidui_hu: "对对胡", ping_hu: "平胡", dong_ke: "东风刻", zfb_ke: "箭刻",
   qing_yise: "清一色", hun_yise: "混一色", wu_cai: "无财神", gang_kai: "杠上开花"
 };
-const GAMES = ["xiapai", "baozi", "paodekuai", "mahjong", "shisanshui"];
-const form = document.getElementById("form");
-const status = document.getElementById("status");
-const tokenInput = document.getElementById("token");
-let model = null;
-let wechat = null;
+let rulesModel = null, wechatModel = null, noticeModel = null, currentClubId = 0;
 
-function label(key) { return LABELS[key] || key; }
-function isNumberMap(value) { return value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every(v => typeof v === "number"); }
+function label(k) { return LABELS[k] || k; }
+function say(text, kind) { statusEl.textContent = text; statusEl.className = kind || ""; }
+function esc(v) { return v == null ? "" : String(v); }
+function fmtTime(v) {
+  if (!v) return "-";
+  const d = new Date(v);
+  if (isNaN(d.getTime()) || d.getFullYear() < 1971) return "-";
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
 
-function field(labelText, value, path, readonly) {
+async function request(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: { "Content-Type": "application/json", "X-Admin-Token": tokenEl.value.trim() },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || (data.code !== 0 && data.code !== undefined)) {
+    throw new Error(data.error || data.msg || ("请求失败 " + res.status));
+  }
+  return data;
+}
+
+// ---------- 导航 ----------
+document.querySelectorAll(".nav-item").forEach(item => {
+  item.onclick = () => switchTab(item.dataset.tab);
+});
+function switchTab(name) {
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === name));
+  document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
+}
+document.getElementById("connect").onclick = async () => {
+  try {
+    say("连接中…");
+    localStorage.setItem("xxf-admin-token", tokenEl.value.trim());
+    await Promise.all([loadClubs(), loadRules(), loadWechat(), loadNotice()]);
+    say("已连接，配置已加载。", "ok");
+  } catch (e) { say("连接失败：" + e.message, "err"); }
+};
+
+// ---------- 通用弹窗 ----------
+const mask = document.getElementById("modalMask");
+const modalBox = document.getElementById("modalBox");
+function openModal(html, onMount) {
+  modalBox.innerHTML = html;
+  mask.classList.add("show");
+  if (onMount) onMount();
+}
+function closeModal() { mask.classList.remove("show"); modalBox.innerHTML = ""; }
+mask.onclick = e => { if (e.target === mask) closeModal(); };
+function modalField(id, text, value, type, placeholder) {
+  return '<div class="field"><label>' + text + '</label><input id="' + id + '" type="' + (type || "text") +
+    '" value="' + esc(value) + '" placeholder="' + (placeholder || "") + '"></div>';
+}
+
+// ---------- 俱乐部列表 ----------
+async function loadClubs() {
+  const keyword = document.getElementById("clubKeyword").value.trim();
+  const data = await request("GET", API.clubs + (keyword ? "?keyword=" + encodeURIComponent(keyword) : ""));
+  renderClubs(data.clubs || []);
+}
+function renderClubs(clubs) {
+  const box = document.getElementById("clubList");
+  if (!clubs.length) { box.innerHTML = '<div class="card empty">还没有俱乐部，点右上角「新建俱乐部」。</div>'; return; }
+  let html = '<table><thead><tr><th>ID</th><th>名称</th><th>会长</th><th>成员</th><th>牌桌</th><th>累计抽水</th><th>创建时间</th><th style="width:190px">操作</th></tr></thead><tbody>';
+  clubs.forEach(c => {
+    html += '<tr><td class="num">' + c.id + '</td><td>' + esc(c.name) + '</td><td>' +
+      esc(c.ownerName || "-") + ' <span class="tag">' + c.ownerId + '</span></td><td class="num">' +
+      c.memberCount + '</td><td class="num">' + c.tableCount + '</td><td class="num">' + c.rakeTotal +
+      '</td><td>' + fmtTime(c.createdAt) + '</td><td>' +
+      '<button class="mini ghost" data-act="detail" data-id="' + c.id + '">详情</button> ' +
+      '<button class="mini ghost" data-act="edit" data-id="' + c.id + '" data-name="' + esc(c.name) + '" data-owner="' + c.ownerId + '">编辑</button> ' +
+      '<button class="mini danger" data-act="del" data-id="' + c.id + '" data-name="' + esc(c.name) + '">删除</button>' +
+      '</td></tr>';
+  });
+  box.innerHTML = html + '</tbody></table>';
+  box.querySelectorAll("button[data-act]").forEach(btn => {
+    btn.onclick = () => {
+      const id = Number(btn.dataset.id);
+      if (btn.dataset.act === "detail") openClubDetail(id);
+      if (btn.dataset.act === "edit") openClubEditor(id, btn.dataset.name, Number(btn.dataset.owner));
+      if (btn.dataset.act === "del") deleteClub(id, btn.dataset.name);
+    };
+  });
+}
+function openClubEditor(id, name, ownerId) {
+  const isNew = !id;
+  openModal(
+    '<h3>' + (isNew ? "新建俱乐部" : "编辑俱乐部 #" + id) + '</h3>' +
+    modalField("ceName", "俱乐部名称", name || "", "text", "1~32 个字符") +
+    modalField("ceOwner", "会长用户ID", ownerId || "", "number", "填已存在的用户ID") +
+    '<div class="hint">会长会自动加入俱乐部并拥有会长权限。用户ID可在「用户管理」里搜索。</div>' +
+    '<div class="actions"><button class="ghost" id="ceCancel">取消</button><button id="ceOk">' + (isNew ? "创建" : "保存") + '</button></div>',
+    () => {
+      document.getElementById("ceCancel").onclick = closeModal;
+      document.getElementById("ceOk").onclick = async () => {
+        const payload = {
+          name: document.getElementById("ceName").value.trim(),
+          ownerId: Number(document.getElementById("ceOwner").value || 0)
+        };
+        if (id) payload.id = id;
+        try {
+          await request(id ? "PUT" : "POST", API.clubs, payload);
+          closeModal();
+          say(id ? "俱乐部已更新。" : "俱乐部已创建。", "ok");
+          await loadClubs();
+        } catch (e) { say(e.message, "err"); }
+      };
+    }
+  );
+}
+async function deleteClub(id, name) {
+  if (!confirm("确认删除俱乐部「" + name + "」？成员关系与牌桌会一并移除，操作不可恢复。")) return;
+  try { await request("DELETE", API.clubs + "?id=" + id); say("已删除俱乐部 #" + id, "ok"); await loadClubs(); }
+  catch (e) { say(e.message, "err"); }
+}
+document.getElementById("clubSearch").onclick = () => loadClubs().catch(e => say(e.message, "err"));
+document.getElementById("clubRefresh").onclick = () => loadClubs().catch(e => say(e.message, "err"));
+document.getElementById("clubCreate").onclick = () => openClubEditor(0, "", "");
+
+// ---------- 俱乐部详情 ----------
+async function openClubDetail(id) {
+  currentClubId = id;
+  switchTab("clubDetail");
+  await loadClubDetail();
+}
+async function loadClubDetail() {
+  const data = await request("GET", API.clubDetail + "?id=" + currentClubId);
+  document.getElementById("detailTitle").textContent = "俱乐部 #" + data.club.id + " · " + data.club.name;
+  document.getElementById("detailInfo").innerHTML =
+    '<h3>基础信息</h3>' +
+    '<div class="row"><span class="label">俱乐部ID</span><span>' + data.club.id + '</span></div>' +
+    '<div class="row"><span class="label">会长</span><span>' + esc(data.club.ownerName || "-") + '（' + data.club.ownerId + '）</span></div>' +
+    '<div class="row"><span class="label">成员数</span><span>' + data.club.memberCount + '</span></div>' +
+    '<div class="row"><span class="label">牌桌数</span><span>' + data.club.tableCount + '</span></div>' +
+    '<div class="row"><span class="label">累计抽水</span><span>' + data.club.rakeTotal + '</span></div>' +
+    '<div class="row"><span class="label">创建时间</span><span>' + fmtTime(data.club.createdAt) + '</span></div>';
+  document.getElementById("memberCount").textContent = (data.members || []).length;
+  document.getElementById("tableCount").textContent = (data.tables || []).length;
+  renderMembers(data.members || [], data.club.ownerId);
+  renderTables(data.tables || []);
+}
+function positionTag(p) {
+  if (p === 2) return '<span class="tag owner">会长</span>';
+  if (p === 1) return '<span class="tag admin">管理</span>';
+  return '<span class="tag">成员</span>';
+}
+function renderMembers(members, ownerId) {
+  const box = document.getElementById("memberList");
+  if (!members.length) { box.innerHTML = '<div class="empty">暂无成员</div>'; return; }
+  let html = '<table><thead><tr><th>用户ID</th><th>昵称</th><th>身份</th><th>房卡</th><th>钻石</th><th>余额</th><th>加入时间</th><th style="width:250px">操作</th></tr></thead><tbody>';
+  members.forEach(m => {
+    html += '<tr><td class="num">' + m.userId + '</td><td>' + esc(m.nickName) + '</td><td>' + positionTag(m.position) +
+      '</td><td class="num">' + m.roomCard + '</td><td class="num">' + m.diamond + '</td><td class="num">' + m.gold +
+      '</td><td>' + fmtTime(m.createdAt) + '</td><td>' +
+      '<button class="mini ghost" data-m="card" data-uid="' + m.userId + '">发房卡</button> ' +
+      '<button class="mini ghost" data-m="diamond" data-uid="' + m.userId + '">发钻石</button> ' +
+      (m.userId === ownerId ? "" : '<button class="mini ghost" data-m="admin" data-uid="' + m.userId + '">设管理</button> ' +
+        '<button class="mini danger" data-m="kick" data-uid="' + m.userId + '">踢出</button>') +
+      '</td></tr>';
+  });
+  box.innerHTML = html + '</tbody></table>';
+  box.querySelectorAll("button[data-m]").forEach(btn => {
+    btn.onclick = () => memberAction(btn.dataset.m, Number(btn.dataset.uid));
+  });
+}
+async function memberAction(action, userId) {
+  try {
+    if (action === "kick") {
+      if (!confirm("确认把用户 " + userId + " 踢出俱乐部？")) return;
+      await request("POST", API.clubMember, { clubId: currentClubId, userId, action: "kick" });
+    } else if (action === "admin") {
+      await request("POST", API.clubMember, { clubId: currentClubId, userId, action: "position", position: 1 });
+    } else {
+      const raw = prompt(action === "card" ? "发放房卡数量（负数表示扣减）" : "发放钻石数量（负数表示扣减）", "10");
+      if (raw === null) return;
+      const amount = Number(raw);
+      if (!amount) { say("请输入非 0 的数字", "err"); return; }
+      const payload = { clubId: currentClubId, userId, action: "currency" };
+      payload[action === "card" ? "roomCard" : "diamond"] = amount;
+      await request("POST", API.clubMember, payload);
+    }
+    say("操作成功。", "ok");
+    await loadClubDetail();
+  } catch (e) { say(e.message, "err"); }
+}
+function renderTables(tables) {
+  const box = document.getElementById("tableList");
+  if (!tables.length) { box.innerHTML = '<div class="empty">暂无自定义牌桌，全部走全局玩法参数。</div>'; return; }
+  let html = '<table><thead><tr><th>牌桌标识</th><th>玩法</th><th>房号</th><th>人数</th><th>抽水</th><th>状态</th><th>更新时间</th><th style="width:150px">操作</th></tr></thead><tbody>';
+  tables.forEach(t => {
+    html += '<tr><td>' + esc(t.roomSoleId) + '</td><td>' + label(t.gameCode) + '</td><td>' + esc(t.roomId || "-") +
+      '</td><td class="num">' + t.maxPlayer + '</td><td class="num">' + Math.round((t.rate || 0) * 1000) / 10 + '%</td><td>' +
+      (t.enabled ? "启用" : "停用") + '</td><td>' + fmtTime(t.updatedAt) + '</td><td>' +
+      '<button class="mini ghost" data-t="edit" data-sole="' + esc(t.roomSoleId) + '">编辑</button> ' +
+      '<button class="mini danger" data-t="del" data-sole="' + esc(t.roomSoleId) + '">删除</button></td></tr>';
+  });
+  box.innerHTML = html + '</tbody></table>';
+  box.querySelectorAll("button[data-t]").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.dataset.t === "del") {
+        if (!confirm("确认删除牌桌 " + btn.dataset.sole + "？")) return;
+        request("DELETE", API.clubTable, { clubId: currentClubId, roomSoleId: btn.dataset.sole })
+          .then(() => { say("已删除牌桌", "ok"); loadClubDetail(); })
+          .catch(e => say(e.message, "err"));
+      } else {
+        openTableEditor(tables.find(t => t.roomSoleId === btn.dataset.sole));
+      }
+    };
+  });
+}
+function openTableEditor(table) {
+  const t = table || { roomSoleId: "", roomId: "", gameCode: "xiapai", enabled: true, maxPlayer: 4, rate: 0 };
+  openModal(
+    '<h3>牌桌配置</h3>' +
+    modalField("teSole", "牌桌标识（俱乐部ID-玩法-桌号）", t.roomSoleId, "text", currentClubId + "-xiapai-1") +
+    modalField("teGame", "玩法代码（xiapai/baozi/paodekuai/mahjong/shisanshui）", t.gameCode) +
+    modalField("teRoom", "房号（可空）", t.roomId || "") +
+    modalField("teMax", "最大人数", t.maxPlayer, "number") +
+    modalField("teRate", "抽水比例（0~1，如 0.07）", t.rate, "number") +
+    '<div class="field"><label><input type="checkbox" id="teEnabled" ' + (t.enabled ? "checked" : "") + '> 启用</label></div>' +
+    '<div class="actions"><button class="ghost" id="teCancel">取消</button><button id="teOk">保存</button></div>',
+    () => {
+      document.getElementById("teCancel").onclick = closeModal;
+      document.getElementById("teOk").onclick = async () => {
+        try {
+          await request("POST", API.clubTable, {
+            clubId: currentClubId,
+            roomSoleId: document.getElementById("teSole").value.trim(),
+            gameCode: document.getElementById("teGame").value.trim(),
+            roomId: document.getElementById("teRoom").value.trim(),
+            maxPlayer: Number(document.getElementById("teMax").value || 0),
+            rate: Number(document.getElementById("teRate").value || 0),
+            enabled: document.getElementById("teEnabled").checked
+          });
+          closeModal();
+          say("牌桌已保存。", "ok");
+          await loadClubDetail();
+        } catch (e) { say(e.message, "err"); }
+      };
+    }
+  );
+}
+document.getElementById("tableAdd").onclick = () => openTableEditor(null);
+document.getElementById("detailBack").onclick = () => switchTab("clubs");
+document.getElementById("detailRefresh").onclick = () => loadClubDetail().catch(e => say(e.message, "err"));
+document.getElementById("detailPurge").onclick = async () => {
+  const input = prompt("危险操作：将清空俱乐部 #" + currentClubId + " 的成员、牌桌、战绩与抽水（会长保留）。\n请输入俱乐部ID确认：");
+  if (input === null) return;
+  if (Number(input) !== currentClubId) { say("确认ID不匹配，已取消。", "err"); return; }
+  try { await request("POST", API.clubPurge, { id: currentClubId, confirmId: currentClubId }); say("已清空俱乐部数据。", "ok"); await loadClubDetail(); }
+  catch (e) { say(e.message, "err"); }
+};
+
+// ---------- 用户管理 ----------
+let userPage = 0;
+async function loadUsers() {
+  const keyword = document.getElementById("userKeyword").value.trim();
+  const data = await request("GET", API.users + "?page=" + userPage + (keyword ? "&keyword=" + encodeURIComponent(keyword) : ""));
+  renderUsers(data);
+}
+function renderUsers(data) {
+  const box = document.getElementById("userList");
+  const users = data.users || [];
+  if (!users.length) { box.innerHTML = '<div class="empty">没有匹配的用户</div>'; return; }
+  let html = '<table><thead><tr><th>ID</th><th>账号</th><th>昵称</th><th>房卡</th><th>钻石</th><th>余额</th><th>会长俱乐部</th><th>注册时间</th><th style="width:210px">操作</th></tr></thead><tbody>';
+  users.forEach(u => {
+    html += '<tr><td class="num">' + u.id + '</td><td>' + esc(u.username) + (u.wechatId ? ' <span class="tag">微信</span>' : "") +
+      '</td><td>' + esc(u.nickName) + '</td><td class="num">' + u.roomCard + '</td><td class="num">' + u.diamond +
+      '</td><td class="num">' + u.gold + '</td><td>' + ((u.clubs || []).join(", ") || "-") + '</td><td>' + fmtTime(u.createdAt) +
+      '</td><td><button class="mini ghost" data-u="card" data-id="' + u.id + '">房卡</button> ' +
+      '<button class="mini ghost" data-u="diamond" data-id="' + u.id + '">钻石</button> ' +
+      '<button class="mini ghost" data-u="rename" data-id="' + u.id + '" data-name="' + esc(u.nickName) + '">改名</button> ' +
+      '<button class="mini danger" data-u="del" data-id="' + u.id + '">删除</button></td></tr>';
+  });
+  box.innerHTML = html + '</tbody></table>' +
+    '<div class="pager"><span>共 ' + data.total + ' 条</span><button class="mini ghost" id="userPrev">上一页</button>' +
+    '<span>第 ' + (data.page + 1) + ' 页</span><button class="mini ghost" id="userNext">下一页</button></div>';
+  box.querySelectorAll("button[data-u]").forEach(btn => {
+    btn.onclick = () => userAction(btn.dataset.u, Number(btn.dataset.id), btn.dataset.name);
+  });
+  const prev = document.getElementById("userPrev"), next = document.getElementById("userNext");
+  if (prev) prev.onclick = () => { if (userPage > 0) { userPage--; loadUsers().catch(e => say(e.message, "err")); } };
+  if (next) next.onclick = () => { if ((userPage + 1) * data.pageSize < data.total) { userPage++; loadUsers().catch(e => say(e.message, "err")); } };
+}
+async function userAction(action, id, name) {
+  try {
+    if (action === "del") {
+      if (!confirm("确认删除用户 " + id + "？该用户的战绩与邮件会一并删除。")) return;
+      await request("DELETE", API.users + "?id=" + id);
+    } else if (action === "rename") {
+      const value = prompt("输入新的昵称", name || "");
+      if (value === null || !value.trim()) return;
+      await request("POST", API.users, { id, nickName: value.trim() });
+    } else {
+      const raw = prompt(action === "card" ? "房卡变化量（负数表示扣减）" : "钻石变化量（负数表示扣减）", "10");
+      if (raw === null) return;
+      const amount = Number(raw);
+      if (!amount) { say("请输入非 0 的数字", "err"); return; }
+      const payload = { id };
+      payload[action === "card" ? "roomCard" : "diamond"] = amount;
+      await request("POST", API.users, payload);
+    }
+    say("操作成功。", "ok");
+    await loadUsers();
+  } catch (e) { say(e.message, "err"); }
+}
+document.getElementById("userSearch").onclick = () => { userPage = 0; loadUsers().catch(e => say(e.message, "err")); };
+document.getElementById("userRefresh").onclick = () => loadUsers().catch(e => say(e.message, "err"));
+
+// ---------- 战绩查询 ----------
+async function loadRecords() {
+  const params = [];
+  const club = document.getElementById("recordClubId").value.trim();
+  const user = document.getElementById("recordUserId").value.trim();
+  const game = document.getElementById("recordGame").value;
+  if (club) params.push("clubId=" + encodeURIComponent(club));
+  if (user) params.push("userId=" + encodeURIComponent(user));
+  if (game) params.push("gameCode=" + encodeURIComponent(game));
+  const data = await request("GET", API.records + (params.length ? "?" + params.join("&") : ""));
+  const box = document.getElementById("recordList");
+  const rows = data.records || [];
+  if (!rows.length) { box.innerHTML = '<div class="empty">没有匹配的战绩</div>'; return; }
+  let html = '<table><thead><tr><th>时间</th><th>玩法</th><th>房号</th><th>牌桌标识</th><th>局数</th><th>玩家</th></tr></thead><tbody>';
+  rows.forEach(r => {
+    const players = (r.playerArrInfo || []).map(p => esc(p.playerName) + "(" + p.gameScore + ")").join("、");
+    html += '<tr><td>' + fmtTime(new Date(r.createTime * 1000)) + '</td><td>' + label(r.gameCode) + '</td><td>' +
+      esc(r.roomId) + '</td><td>' + esc(r.roomSoleId) + '</td><td class="num">' + r.baNum + '</td><td>' + players + '</td></tr>';
+  });
+  box.innerHTML = html + '</tbody></table><div class="pager"><span>共 ' + data.total + ' 条</span></div>';
+}
+document.getElementById("recordSearch").onclick = () => loadRecords().catch(e => say(e.message, "err"));
+
+// ---------- 玩法配置 ----------
+function isNumberMap(v) {
+  return v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every(x => typeof x === "number");
+}
+function fieldRow(text, value, path, readonly) {
   const row = document.createElement("div");
   row.className = "row";
   const name = document.createElement("span");
   name.className = "label";
-  name.textContent = labelText;
+  name.textContent = text;
   row.appendChild(name);
   if (typeof value === "boolean") {
     const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = value;
-    box.dataset.path = path;
-    box.dataset.type = "bool";
+    box.type = "checkbox"; box.checked = value; box.dataset.path = path; box.dataset.type = "bool";
     row.appendChild(box);
   } else if (typeof value === "number") {
     const input = document.createElement("input");
-    input.type = "number";
-    input.value = value;
-    input.dataset.path = path;
-    input.dataset.type = "number";
-    input.min = "0";
+    input.type = "number"; input.value = value; input.dataset.path = path; input.dataset.type = "number"; input.min = "0";
     row.appendChild(input);
   } else {
     const input = document.createElement("input");
-    input.type = "text";
-    input.value = value == null ? "" : value;
-    input.dataset.path = path;
-    input.dataset.type = "text";
+    input.type = "text"; input.value = value == null ? "" : value;
+    input.dataset.path = path; input.dataset.type = "text";
     if (readonly) input.readOnly = true;
     row.appendChild(input);
   }
   return row;
 }
-
-function secretField(labelText, value, path) {
-  const row = document.createElement("div");
-  row.className = "row";
-  const name = document.createElement("span");
-  name.className = "label";
-  name.textContent = labelText;
-  row.appendChild(name);
-  const input = document.createElement("input");
-  input.type = "password";
-  input.value = value == null ? "" : value;
-  input.dataset.path = path;
-  input.dataset.type = "text";
-  input.autocomplete = "new-password";
-  input.placeholder = "未填写则不校验";
-  row.appendChild(input);
-  return row;
-}
-
-
-function renderFields(target, object, path, skip) {
-  Object.keys(object).forEach(key => {
-    if (skip && skip.includes(key)) return;
-    const value = object[key];
-    const childPath = path ? path + "." + key : key;
-    if (value && typeof value === "object" && !Array.isArray(value)) {
-      target.appendChild(renderGroup(value, childPath));
-    } else {
-      target.appendChild(field(label(key), value, childPath, key === "code" || key === "name"));
-    }
-  });
-}
-
-function renderGroup(object, path) {
-  const box = document.createElement("fieldset");
-  const legend = document.createElement("legend");
-  const key = path.split(".").pop();
-  legend.textContent = label(key);
-  box.appendChild(legend);
+function renderRulesGroup(object, path) {
+  const boxEl = document.createElement("div");
+  boxEl.className = "card";
+  const title = document.createElement("h3");
+  title.textContent = label(path.split(".").pop());
+  boxEl.appendChild(title);
   if (isNumberMap(object)) {
     const hint = document.createElement("div");
     hint.className = "hint";
     hint.textContent = "数值单位：水数 / 台数，填 0 表示该牌型不计分。";
-    box.appendChild(hint);
+    boxEl.appendChild(hint);
   }
-  renderFields(box, object, path);
-  return box;
+  Object.keys(object).forEach(key => {
+    const value = object[key];
+    const childPath = path + "." + key;
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      boxEl.appendChild(renderRulesGroup(value, childPath));
+    } else {
+      boxEl.appendChild(fieldRow(label(key), value, childPath, key === "code" || key === "name"));
+    }
+  });
+  return boxEl;
 }
+async function loadRules() {
+  const data = await request("GET", API.rules);
+  rulesModel = data.rules;
+  const box = document.getElementById("rulesForm");
+  box.innerHTML = "";
+  const grid = document.createElement("div");
+  grid.className = "grid2";
+  const games = rulesModel.games || {};
+  GAMES.forEach(code => { if (games[code]) grid.appendChild(renderRulesGroup(games[code], "games." + code)); });
+  box.appendChild(grid);
+}
+document.getElementById("rulesLoad").onclick = () => loadRules().then(() => say("已读取玩法配置。", "ok")).catch(e => say(e.message, "err"));
+document.getElementById("rulesSave").onclick = async () => {
+  if (!rulesModel) { say("请先读取配置。", "err"); return; }
+  try {
+    const next = JSON.parse(JSON.stringify(rulesModel));
+    document.querySelectorAll("#rulesForm [data-path]").forEach(input => {
+      const keys = input.dataset.path.split(".");
+      let cursor = next;
+      for (let i = 0; i < keys.length - 1; i++) cursor = cursor[keys[i]];
+      let value = input.value;
+      if (input.dataset.type === "number") value = Number(input.value || 0);
+      if (input.dataset.type === "bool") value = input.checked;
+      cursor[keys[keys.length - 1]] = value;
+    });
+    const data = await request("PUT", API.rules, next);
+    rulesModel = data.rules;
+    await loadRules();
+    say("玩法配置已保存，下一局生效。", "ok");
+  } catch (e) { say(e.message, "err"); }
+};
 
-function renderWeChat(cfg) {
-  const box = document.createElement("fieldset");
-  box.className = "wide";
-  const legend = document.createElement("legend");
-  legend.textContent = "微信登录设置";
-  box.appendChild(legend);
+// ---------- 微信登录 ----------
+async function loadWechat() {
+  const data = await request("GET", API.wechat);
+  wechatModel = data.wechat;
+  const box = document.getElementById("wechatForm");
+  box.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card";
   const hint = document.createElement("div");
   hint.className = "hint";
-  hint.textContent = "AppID / AppSecret 取自微信开放平台对应应用；保存后立即生效，客户端重新打开登录页即可用微信登录。留空的平台不会启用微信登录。";
-  box.appendChild(hint);
-  box.appendChild(field("启用微信登录", !!cfg.enabled, "wechat.enabled"));
+  hint.textContent = "AppID / AppSecret 取自微信开放平台；保存后立即生效。留空的平台不会启用微信登录。";
+  card.appendChild(hint);
+  card.appendChild(fieldRow("启用微信登录", !!wechatModel.enabled, "wechat.enabled"));
   const grid = document.createElement("div");
-  grid.className = "wx-grid";
+  grid.className = "grid2";
   PLATFORMS.forEach(([key, name]) => {
-    const app = cfg[key] || {};
-    const sub = document.createElement("fieldset");
-    const subLegend = document.createElement("legend");
-    subLegend.textContent = name;
-    sub.appendChild(subLegend);
-    sub.appendChild(field("AppID", app.appId || "", "wechat." + key + ".appId"));
-    sub.appendChild(secretField("AppSecret", app.secret || "", "wechat." + key + ".secret"));
+    const app = wechatModel[key] || {};
+    const sub = document.createElement("div");
+    sub.className = "card";
+    const title = document.createElement("h3");
+    title.textContent = name;
+    sub.appendChild(title);
+    sub.appendChild(fieldRow("AppID", app.appId || "", "wechat." + key + ".appId"));
+    const secret = document.createElement("div");
+    secret.className = "row";
+    const sl = document.createElement("span");
+    sl.className = "label";
+    sl.textContent = "AppSecret";
+    secret.appendChild(sl);
+    const si = document.createElement("input");
+    si.type = "password"; si.value = app.secret || "";
+    si.dataset.path = "wechat." + key + ".secret"; si.dataset.type = "text";
+    si.placeholder = "未填写则不校验"; si.autocomplete = "new-password";
+    secret.appendChild(si);
+    sub.appendChild(secret);
     if (key === "ios") {
-      const ul = field("Universal Link", app.universalLink || "", "wechat.ios.universalLink");
-      const ulHint = document.createElement("div");
-      ulHint.className = "hint";
-      ulHint.style.fontSize = "12px";
-      ulHint.style.color = "#8a8a8a";
-      ulHint.style.marginTop = "4px";
-      ulHint.textContent = "iOS 专用：微信授权回跳的通用链接（https 开头，如 https://game.example.com/xxf/）。需同时在 Xcode 配置 Associated Domains，并在该域名托管 apple-app-site-association。留空则本包不注入微信 scheme，iOS 走本地模拟登录。";
-      ul.appendChild(ulHint);
-      sub.appendChild(ul);
+      sub.appendChild(fieldRow("Universal Link", app.universalLink || "", "wechat.ios.universalLink"));
+      const h = document.createElement("div");
+      h.className = "hint";
+      h.textContent = "iOS 专用：微信授权回跳的通用链接（https 开头）。需在 Xcode 配置 Associated Domains，并在该域名托管 apple-app-site-association。";
+      sub.appendChild(h);
     }
     grid.appendChild(sub);
   });
-  box.appendChild(grid);
-  return box;
+  card.appendChild(grid);
+  box.appendChild(card);
 }
-
-function render() {
-  form.innerHTML = "";
-  const games = model.games || {};
-  GAMES.forEach(code => {
-    if (games[code]) form.appendChild(renderGroup(games[code], "games." + code));
-  });
-  if (wechat) form.appendChild(renderWeChat(wechat));
-}
-
-function setPath(object, path, value) {
-  const keys = path.split(".");
-  let cursor = object;
-  for (let i = 0; i < keys.length - 1; i++) cursor = cursor[keys[i]];
-  cursor[keys[keys.length - 1]] = value;
-}
-
-function collect(prefix, source) {
-  const next = JSON.parse(JSON.stringify(source));
-  document.querySelectorAll("[data-path]").forEach(input => {
-    const path = input.dataset.path;
-    const isWeChat = path.startsWith("wechat.");
-    if (prefix === "wechat." ? !isWeChat : isWeChat) return;
-    const type = input.dataset.type;
-    let value = input.value;
-    if (type === "number") value = Number(input.value || 0);
-    if (type === "bool") value = input.checked;
-    setPath(next, prefix === "wechat." ? path.slice("wechat.".length) : path, value);
-  });
-  return next;
-}
-
-function say(text, kind) {
-  status.textContent = text;
-  status.className = kind || "";
-}
-
-async function request(method, endpoint, body) {
-  const token = tokenInput.value.trim();
-  const response = await fetch(endpoint, {
-    method,
-    headers: { "Content-Type": "application/json", "X-Admin-Token": token },
-    body: body ? JSON.stringify(body) : undefined
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || data.code !== 0) throw new Error(data.error || ("请求失败 " + response.status));
-  return data;
-}
-
-document.getElementById("load").onclick = async () => {
+document.getElementById("wechatLoad").onclick = () => loadWechat().then(() => say("已读取微信配置。", "ok")).catch(e => say(e.message, "err"));
+document.getElementById("wechatSave").onclick = async () => {
+  if (!wechatModel) { say("请先读取配置。", "err"); return; }
   try {
-    say("读取中…");
-    const [rulesData, wechatData] = await Promise.all([
-      request("GET", RULES_API),
-      request("GET", WECHAT_API)
-    ]);
-    model = rulesData.rules;
-    wechat = wechatData.wechat;
-    render();
-    say("已读取当前配置，修改后点「保存并生效」。", "ok");
-    localStorage.setItem("xxf-admin-token", tokenInput.value.trim());
-  } catch (error) {
-    say("读取失败：" + error.message, "err");
-  }
+    const next = JSON.parse(JSON.stringify(wechatModel));
+    document.querySelectorAll("#wechatForm [data-path]").forEach(input => {
+      const path = input.dataset.path.replace(/^wechat\./, "");
+      const keys = path.split(".");
+      let cursor = next;
+      for (let i = 0; i < keys.length - 1; i++) cursor = cursor[keys[i]];
+      let value = input.value;
+      if (input.dataset.type === "bool") value = input.checked;
+      cursor[keys[keys.length - 1]] = value;
+    });
+    const data = await request("PUT", API.wechat, next);
+    wechatModel = data.wechat;
+    await loadWechat();
+    say("微信配置已保存并生效。", "ok");
+  } catch (e) { say(e.message, "err"); }
 };
 
-document.getElementById("save").onclick = async () => {
-  if (!model) { say("请先读取配置。", "err"); return; }
+// ---------- 系统公告 ----------
+async function loadNotice() {
+  const data = await request("GET", API.notice);
+  noticeModel = data.notice || {};
+  const box = document.getElementById("noticeForm");
+  box.innerHTML = "";
+  [["maintenance", "维护公告"], ["forceUpdate", "强制更新"]].forEach(([key, title]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h3");
+    h.textContent = title;
+    card.appendChild(h);
+    card.appendChild(fieldRow("启用", !!(noticeModel[key] || {}).enabled, "notice." + key + ".enabled"));
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    const lb = document.createElement("div");
+    lb.className = "hint";
+    lb.textContent = "提示文案（客户端弹窗内容）";
+    const ta = document.createElement("textarea");
+    ta.dataset.path = "notice." + key + ".notice";
+    ta.dataset.type = "text";
+    ta.value = (noticeModel[key] || {}).notice || "";
+    wrap.appendChild(lb); wrap.appendChild(ta);
+    card.appendChild(wrap);
+    box.appendChild(card);
+  });
+}
+document.getElementById("noticeLoad").onclick = () => loadNotice().then(() => say("已读取公告配置。", "ok")).catch(e => say(e.message, "err"));
+document.getElementById("noticeSave").onclick = async () => {
+  if (!noticeModel) { say("请先读取配置。", "err"); return; }
   try {
-    say("保存中…");
-    const [rulesData, wechatData] = await Promise.all([
-      request("PUT", RULES_API, collect("", model)),
-      request("PUT", WECHAT_API, collect("wechat.", wechat || { enabled: false, android: {}, ios: {}, web: {} }))
-    ]);
-    model = rulesData.rules;
-    wechat = wechatData.wechat;
-    render();
-    say("已保存并生效：玩法参数下一局开始按新参数结算，微信登录立即生效。", "ok");
-  } catch (error) {
-    say("保存失败：" + error.message, "err");
-  }
+    const next = JSON.parse(JSON.stringify(noticeModel));
+    document.querySelectorAll("#noticeForm [data-path]").forEach(input => {
+      const path = input.dataset.path.replace(/^notice\./, "");
+      const keys = path.split(".");
+      let cursor = next;
+      for (let i = 0; i < keys.length - 1; i++) cursor = cursor[keys[i]];
+      let value = input.value;
+      if (input.dataset.type === "bool") value = input.checked;
+      cursor[keys[keys.length - 1]] = value;
+    });
+    const data = await request("PUT", API.notice, next);
+    noticeModel = data.notice;
+    await loadNotice();
+    say("公告配置已保存。", "ok");
+  } catch (e) { say(e.message, "err"); }
 };
 
-tokenInput.value = localStorage.getItem("xxf-admin-token") || "";
+// ---------- 初始化 ----------
+tokenEl.value = localStorage.getItem("xxf-admin-token") || "";
+if (tokenEl.value) document.getElementById("connect").click();
 </script>
 </body>
 </html>
