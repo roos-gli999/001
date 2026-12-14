@@ -111,7 +111,8 @@ jobs:
           # 装 Android SDK + NDK：Unity 自带的 PlaybackEngines/AndroidPlayer 只有自带 android.jar，
           # 缺 SDK/platforms 和 build-tools；sdkmanager 之后才能用 javac 重新编 xxf-wechat.jar
           SDK_DIR="$HOME/android-sdk"
-          NDK_VER="23.2.8568313"
+          # Unity 2022.3 只认 NDK r23b = 23.1.7779620；23.2/27.x 都会被判非法
+          NDK_VER="23.1.7779620"
           SDKMANAGER_URL="https://dl.google.com/android/repository/commandlinetools-mac-11076708_latest.zip"
           rm -rf "$SDK_DIR" && mkdir -p "$SDK_DIR"
           curl -fsSL "$SDKMANAGER_URL" -o clt.zip
@@ -120,11 +121,15 @@ jobs:
           JAVA_HOME="$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home)"
           yes | JAVA_HOME="$JAVA_HOME" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           JAVA_HOME="$JAVA_HOME" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" \
-            "platform-tools" "platforms;android-33" "ndk;$NDK_VER" "build-tools;33.0.2" >/dev/null
+            "platform-tools" "platforms;android-33" "platforms;android-34" \
+            "ndk;$NDK_VER" "build-tools;33.0.2" "build-tools;34.0.0" >/dev/null
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
-          ls "$SDK_DIR/platforms" "$SDK_DIR/build-tools"
+          # runner 默认 ANDROID_NDK_ROOT/ANDROID_NDK 指向 NDK 27.x，会盖掉我们的路径，必须一并覆盖
+          echo "ANDROID_NDK_ROOT=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          ls "$SDK_DIR/platforms" "$SDK_DIR/build-tools" "$SDK_DIR/ndk"
 
       - name: Activate license
         uses: buildalon/activate-unity-license@v3
