@@ -132,12 +132,18 @@ jobs:
           # runner 默认 ANDROID_NDK_ROOT/ANDROID_NDK 指向 NDK 27.x，会盖掉我们的路径，必须一并覆盖
           echo "ANDROID_NDK_ROOT=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
           echo "ANDROID_NDK=$SDK_DIR/ndk/$NDK_VER" >> "$GITHUB_ENV"
-          # 预检：Unity 构建时用的是它自带的 JDK 11，这里先按 Unity 的方式跑一次 sdkmanager。
-          # 版本不兼容会在这里 1 秒内失败，避免白等一整轮 Unity 构建。
-          UNITY_JDK_HOME="$UNITY_APP/Contents/PlaybackEngines/AndroidPlayer/OpenJDK/Contents/Home"
-          echo "UNITY_JDK_HOME=$UNITY_JDK_HOME"
-          "$UNITY_JDK_HOME/bin/java" -version
-          JAVA_HOME="$UNITY_JDK_HOME" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --version
+          # 预检：Unity 2022.3 的 Android 工具链固定用 JDK 11，这里先用一个真实的 JDK 11
+          # 跑一次 sdkmanager。若 cmdline-tools 版本不兼容，会在这里 1 秒内失败。
+          JDK11="${JAVA_HOME_11_arm64:-}"
+          if [ -z "$JDK11" ] || [ ! -x "$JDK11/bin/java" ]; then
+            JDK11="$(/usr/libexec/java_home -v 11 2>/dev/null || true)"
+          fi
+          test -x "$JDK11/bin/java" || { echo "FATAL: 机器上没有 JDK 11，Unity 无法运行 sdkmanager"; exit 1; }
+          echo "JDK11=$JDK11"
+          "$JDK11/bin/java" -version
+          JAVA_HOME="$JDK11" "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --version
+          echo "=== Unity 自带 java（仅供排查）==="
+          find /Applications/Unity -maxdepth 9 -type f -name java 2>/dev/null | head -n 5 || true
           ls "$SDK_DIR/platforms" "$SDK_DIR/build-tools" "$SDK_DIR/ndk"
 
       - name: Activate license
