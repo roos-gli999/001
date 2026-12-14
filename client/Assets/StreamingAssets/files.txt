@@ -730,6 +730,8 @@ lua/Network/cmd/1178.lua|4c8c70e47ec6be4c8a1693bf89a3ba29
 lua/Network/cmd/1180.lua|1085f3cfe1fe5305e1e70f83a6ffc87a
 lua/Network/cmd/1181.lua|329a5b5dc8019f04deb3c931b56c3e5b
 lua/Network/cmd/1190.lua|ae93ffef9c563fa427540a6fbb5c7e51
+lua/Network/cmd/1192.lua|c06eb09bedc332e92a67cf94bcf35ea6
+lua/Network/cmd/1193.lua|e092dc66f424063961c444b9361222a5
 lua/Network/cmd/1200.lua|b6dc91c3abf4fc3b21f4844b23f82e4e
 lua/Network/cmd/1300.lua|8265367919ec53140fb6557d3bf6cccb
 lua/Network/cmd/1301.lua|b0d9b637fc8ae5acc9064e970c911dbe
