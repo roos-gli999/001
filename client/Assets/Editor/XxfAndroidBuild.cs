@@ -129,11 +129,20 @@ public static class XxfAndroidBuild
                 string ndkDir = Path.Combine(sdkGuess, "ndk");
                 if (Directory.Exists(ndkDir))
                 {
-                    string[] candidates = Directory.GetDirectories(ndkDir);
-                    Array.Sort(candidates, StringComparer.Ordinal);
-                    if (candidates.Length > 0)
+                    // Unity 2022.3 只认 NDK r23b，优先挑它，其次取任意一个
+                    string exact = Path.Combine(ndkDir, "23.1.7779620");
+                    if (Directory.Exists(exact))
                     {
-                        ndk = candidates[candidates.Length - 1];
+                        ndk = exact;
+                    }
+                    else
+                    {
+                        string[] candidates = Directory.GetDirectories(ndkDir);
+                        Array.Sort(candidates, StringComparer.Ordinal);
+                        if (candidates.Length > 0)
+                        {
+                            ndk = candidates[candidates.Length - 1];
+                        }
                     }
                 }
             }

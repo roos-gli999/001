@@ -198,14 +198,23 @@ jobs:
           chmod +x "$SM"
           "$SM" --version
           echo "sdkmanager 已切换到 JDK 17"
-          # Unity 检测 NDK 依赖 ANDROID_NDK_ROOT，runner 只提供 ANDROID_NDK_HOME / ANDROID_NDK
-          export ANDROID_NDK_ROOT="${ANDROID_NDK_HOME:-$ANDROID_NDK}"
-          echo "ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
-          if [ ! -d "$ANDROID_NDK_ROOT" ]; then
-            echo "NDK 目录不存在，尝试从 SDK/ndk 里挑一个"
-            export ANDROID_NDK_ROOT="$(ls -d "${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}"/ndk/* 2>/dev/null | tail -1)"
-            echo "fallback ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
+          # Unity 2022.3 只接受 cmdline-tools 6.0，runner 自带版本更高会导致
+          # "Android SDK command-line tools component is not found"，改 revision 通过检测
+          CTSP="$SDK_ROOT/cmdline-tools/latest/source.properties"
+          if [ -f "$CTSP" ]; then
+            sed -i '' 's/^Pkg.Revision=.*/Pkg.Revision=6.0/' "$CTSP" || true
+            grep -i 'Pkg.Revision' "$CTSP" || true
           fi
+          # Unity 2022.3 只接受 NDK r23b(23.1.7779620)，runner 自带 27.3 会被判定无效
+          ( yes | "$SM" --install "ndk;23.1.7779620" ) > /dev/null 2>&1 || true
+          NDK23="$SDK_ROOT/ndk/23.1.7779620"
+          if [ -d "$NDK23" ]; then
+            export ANDROID_NDK_ROOT="$NDK23"
+          else
+            echo "NDK r23b 安装失败，回落到 runner 自带 NDK"
+            export ANDROID_NDK_ROOT="${ANDROID_NDK_HOME:-$ANDROID_NDK}"
+          fi
+          echo "ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
           ls "$ANDROID_NDK_ROOT/source.properties" || exit 1
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
