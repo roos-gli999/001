@@ -48,6 +48,10 @@ jobs:
             CROSS="$TC/aarch64-linux-android-" \
             STATIC_CC="$CC" \
             DYNAMIC_CC="$CC -fPIC" \
+            TARGET_LD="$CC" \
+            TARGET_AR="$TC/llvm-ar rcus" \
+            TARGET_STRIP="$TC/llvm-strip" \
+            TARGET_SYS=Linux \
             TARGET_FLAGS="-fPIC" \
             amalg
           test -f src/libluajit.a || { echo "--- luajit build log ---"; ls src/ | head -20; exit 1; }
