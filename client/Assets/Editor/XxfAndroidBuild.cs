@@ -37,8 +37,8 @@ public static class XxfAndroidBuild
             // SetIconsForTargetGroup 只覆盖指定的 IconKind，不碰 Round/Adaptive：
             // baobao 源图是完整方形图标，adaptive 会裁掉外圈 1/3 导致显示不全；
             // 仅 legacy(Application) 各尺寸可保证所有设备显示完整图标。
-            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.Android, new[] { icon }, IconKind.Application);
-            PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.iOS, new[] { icon }, IconKind.Application);
+            ApplyIconForGroup(BuildTargetGroup.Android, icon);
+            ApplyIconForGroup(BuildTargetGroup.iOS, icon);
             AssetDatabase.SaveAssets();
             Debug.Log("[XXF] AppIcon 已应用: " + AppIconPath);
         }
@@ -46,6 +46,28 @@ public static class XxfAndroidBuild
         {
             Debug.LogWarning("[XXF] AppIcon 应用失败: " + ex.Message);
         }
+    }
+
+    /// <summary>
+    /// SetIconsForTargetGroup 要求图标数组长度与 GetIconSizesForTargetGroup 返回的尺寸数量一致，
+    /// 只传一张只会替换第一个尺寸槽位，其余尺寸仍是 Unity 默认图（如 iPad 图标）。
+    /// 这里按实际尺寸数量用同一张源图填满所有槽位，由 Unity 自动缩放。
+    /// </summary>
+    private static void ApplyIconForGroup(BuildTargetGroup group, Texture2D icon)
+    {
+        int[] sizes = PlayerSettings.GetIconSizesForTargetGroup(group, IconKind.Application);
+        if (sizes == null || sizes.Length == 0)
+        {
+            Debug.LogWarning("[XXF] " + group + " 没有可用的 Application 图标尺寸");
+            return;
+        }
+        Texture2D[] icons = new Texture2D[sizes.Length];
+        for (int i = 0; i < icons.Length; i++)
+        {
+            icons[i] = icon;
+        }
+        PlayerSettings.SetIconsForTargetGroup(group, icons, IconKind.Application);
+        Debug.Log("[XXF] " + group + " 图标已填入 " + sizes.Length + " 个槽位: " + string.Join(",", sizes));
     }
 
     public static void Build()
