@@ -314,9 +314,9 @@ function LoginPanel.InitPanel()
         return child:GetComponent("Text")
     end
     local accountPlaceholder = xxfFindText(inputLoginAccount, "Placeholder")
-    if nil ~= accountPlaceholder then accountPlaceholder.text = "请输入账号"; end
+    if nil ~= accountPlaceholder then accountPlaceholder.text = "请输入账号"; accountPlaceholder.color = UnityEngine.Color(1, 1, 1, 0.75); end
     local passwordPlaceholder = xxfFindText(inputLoginPassword, "Placeholder")
-    if nil ~= passwordPlaceholder then passwordPlaceholder.text = "请输入密码"; end
+    if nil ~= passwordPlaceholder then passwordPlaceholder.text = "请输入密码"; passwordPlaceholder.color = UnityEngine.Color(1, 1, 1, 0.75); end
 
     local function xxfAddButtonLabel(btn, label, fontSize)
         if nil == btn or nil == accountPlaceholder then return end
@@ -348,8 +348,21 @@ function LoginPanel.InitPanel()
     end
     xxfAddButtonLabel(btnLogin, "登  录", 40)
     xxfAddButtonLabel(btnLoginRegist, "注册账号", 34)
+    -- 账号登录区补齐视觉：原版登录页只有微信登录，账号框与登录按钮没有配套美术
     local loginButtonImage = btnLogin:GetComponent("Image")
-    if nil ~= loginButtonImage then loginButtonImage.color = UnityEngine.Color(0.25, 0.6, 0.98, 1); end
+    if nil ~= loginButtonImage then
+        loginButtonImage.color = UnityEngine.Color(0.3, 0.6, 0.98, 1)
+        uiUtils.UpdateSprite("Function Button-01", loginButtonImage, "atlas/common")
+    end
+    local accountImage = inputLoginAccount:GetComponent("Image")
+    if nil ~= accountImage then accountImage.color = UnityEngine.Color(0.07, 0.1, 0.15, 0.9); end
+    local passwordImage = inputLoginPassword:GetComponent("Image")
+    if nil ~= passwordImage then passwordImage.color = UnityEngine.Color(0.07, 0.1, 0.15, 0.9); end
+    local registImage = btnLoginRegist:GetComponent("Image")
+    if nil ~= registImage then
+        registImage.color = UnityEngine.Color(0.3, 0.6, 0.98, 1)
+        uiUtils.UpdateSprite("Function Button-05", registImage, "atlas/common")
+    end
 
     verificationView = LuaHelper.FindRectTransform(transform,"Verification")
     btnClose = LuaHelper.FindComponent(verificationView,"Button_Close","Button")
