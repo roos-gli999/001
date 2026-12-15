@@ -195,12 +195,8 @@ end
 -- 走C#桥接 nativeMgr:CallNative("Lighting","Setup") 设置环境光+方向光(只照layer0,不影响2D UI)。
 function JunLiMahjongDeskPanel.EnsureLight()
     local ok, err = pcall(function()
-        local mgr = nativeMgr
-        if mgr == nil and type(GetNativeMgr) == "function" then
-            mgr = GetNativeMgr()
-        end
-        if mgr ~= nil then
-            mgr:CallNative("Lighting", "Setup", "")
+        if nativeMgr ~= nil then
+            nativeMgr:CallNative("Lighting", "Setup", "")
             UnityEditorLog("EnsureLight: 已通过C#桥接设置光照")
         else
             UnityEditorLog("EnsureLight: nativeMgr 为 nil,跳过")
@@ -1108,9 +1104,20 @@ function JunLiMahjongDeskPanel.ShowAllCards(cards) --显示所有人的手牌，
                 end
             end
         end
-        LuaHelper.DOLocalRotate(handCardPos[2].transform,Vector3.New(90,-90,0),0.02)
-        LuaHelper.DOLocalRotate(handCardPos[3].transform,Vector3.New(90,-180,0),0.02)
-        LuaHelper.DOLocalRotate(handCardPos[4].transform,Vector3.New(90,90,0),0.02)
+        -- 【bug修复·探牌对家全变1筒】只翻开【确有牌面数据】的座位。
+        -- 牌背(999)与 1筒(titleID 21)在 CalculateOffSet 里都映射到 UV(0,0):牌背朝下时其牌面默认就停在
+        -- "1筒"格,平时朝下看不见;一旦某座位无牌面数据却仍被翻到正面,那张"未被赋真实牌值"的牌面就露成 1筒。
+        -- 故:有数据的座位才翻正面;无数据的座位保持牌背朝上(宁可看不到对家的牌,也不显示假的 1筒)。
+        local upRot = {Vector3.New(90,-90,0), Vector3.New(90,-180,0), Vector3.New(90,90,0)}
+        local downRot = {Vector3.New(0,-90,0), Vector3.New(0,-180,0), Vector3.New(0,90,0)}
+        for i = 2, 4 do
+            if (nil ~= cards[i]) and (nil ~= next(cards[i])) then
+                LuaHelper.DOLocalRotate(handCardPos[i].transform, upRot[i-1], 0.02)
+            else
+                LuaHelper.DOLocalRotate(handCardPos[i].transform, downRot[i-1], 0.02)
+                UnityEditorLog("[麻将探牌] 座位"..tostring(i).."无牌面数据,保持牌背不翻开(防显示成1筒)")
+            end
+        end
     else
         LuaHelper.DOLocalRotate(handCardPos[2].transform,Vector3.New(0,-90,0),0.02)
         LuaHelper.DOLocalRotate(handCardPos[3].transform,Vector3.New(0,-180,0),0.02)

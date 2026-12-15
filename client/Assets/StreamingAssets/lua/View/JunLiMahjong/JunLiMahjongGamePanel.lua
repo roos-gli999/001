@@ -40,6 +40,7 @@ local cmd_1215 = require "Network.cmd.JunLiMahjong.1215"
 local cmd_1216 = require "Network.cmd.JunLiMahjong.1216"
 local cmd_1217 = require "Network.cmd.JunLiMahjong.1217"
 local cmd_1218 = require "Network.cmd.JunLiMahjong.1218"
+local cmd_1219 = require "Network.cmd.JunLiMahjong.1219"
 local cmd_1221 = require "Network.cmd.JunLiMahjong.1221"
 local cmd_1222 = require "Network.cmd.JunLiMahjong.1222"
 local cmd_1223 = require "Network.cmd.JunLiMahjong.1223"
@@ -190,6 +191,7 @@ function JunLiMahjongGamePanel.OnEnableView()
     Event.AddListener(cmd_1216.cmd,this.Callback_1216)
     Event.AddListener(cmd_1217.cmd,this.Callback_1217)
     Event.AddListener(cmd_1218.cmd,this.Callback_1218)
+    Event.AddListener(cmd_1219.cmd,this.Callback_1219)
     Event.AddListener(cmd_1221.cmd,this.Callback_1221)
     Event.AddListener(cmd_1222.cmd,this.Callback_1222)
     Event.AddListener(cmd_1223.cmd,this.Callback_1223)
@@ -256,6 +258,7 @@ function JunLiMahjongGamePanel.OnDisableView()
     Event.RemoveListener(cmd_1216.cmd,this.Callback_1216)
     Event.RemoveListener(cmd_1217.cmd,this.Callback_1217)
     Event.RemoveListener(cmd_1218.cmd,this.Callback_1218)
+    Event.RemoveListener(cmd_1219.cmd,this.Callback_1219)
     Event.RemoveListener(cmd_1221.cmd,this.Callback_1221)
     Event.RemoveListener(cmd_1222.cmd,this.Callback_1222)
     Event.RemoveListener(cmd_1223.cmd,this.Callback_1223)
@@ -1643,11 +1646,16 @@ function JunLiMahjongGamePanel.OnClickTing(go)
     --tingFun = nil;
     --cmd_1265.request()
 
-    -- 报听(探牌)后立即自动打出刚摸的牌：服务端报听后锁死手牌只能打 lastDrawnKind(刚摸的牌)，
-    -- 否则干等 20 秒被托管超时兜底代打，表现为"点了听却要等倒计时才出牌"。
-    -- 仅当刚摸的牌确为合法弃牌(打掉后即听、在 tingTab 内)才自动打；摸到"成组"的关键牌时，
-    -- 要打的冗余牌未必是刚摸这张，此时不自动打，交由玩家从高亮的可打牌里手动选。
-    if isTing and isWaitPlay and (nil ~= actionByType[2]) and (nil ~= lastMoCard)
+    -- 【bug修复·报听首弃由玩家选】报听瞬间该打哪张由玩家决定,不替他自动打。
+    -- 当有【多种】可打牌都能进听(如 688万:打6听7、打8另听),若自动打出刚摸的 lastMoCard,
+    -- 会把玩家本想留的牌打掉且无法更改(用户反馈:688万想出8听7,点听却自动出了6)。
+    -- 仅当【只有唯一一张】可打牌能进听(没有可选的余地)、且它正好是刚摸的那张时,才自动打省一次点击;
+    -- 其余情况一律不自动打,交由玩家从高亮的可打牌(chuCards 已被 tingFun 解锁)里手动点选。
+    local tingDiscardKinds = 0
+    if nil ~= tingTab then
+        for _ in pairs(tingTab) do tingDiscardKinds = tingDiscardKinds + 1 end
+    end
+    if tingDiscardKinds <= 1 and isTing and isWaitPlay and (nil ~= actionByType[2]) and (nil ~= lastMoCard)
         and (nil ~= tingTab[lastMoCard]) then
         local autoFun = function()
             if isTing and isWaitPlay and (nil ~= actionByType[2]) and (nil ~= lastMoCard)
@@ -1848,9 +1856,15 @@ function JunLiMahjongGamePanel.OnClickSetting(go)
 end
 
 function JunLiMahjongGamePanel.OnClickDissolve(go)
-    -- send msg to server
-    cmd_1241.request()
     Event.Brocast(GameEvent.PlaySFX,10)
+    -- 开局后(服务端 currentBaNo 在每局 StartRound 时自增，≥1 即整场已开局)整场禁止玩家发起解散投票，
+    -- 和对局中点离开一样只给提示。这是客户端唯一发 1241 的入口。
+    local round = tonumber(currentRound) or 0
+    if round > 0 then
+        Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "对局中不能解散"})
+        return
+    end
+    cmd_1241.request()
 end
 
 function JunLiMahjongGamePanel.OnClickReturn(go)
@@ -2850,10 +2864,27 @@ end
 
 function JunLiMahjongGamePanel.Callback_1214(msg)
     UnityEditorLog(string.format("-----s2c----1214msg---->>:%s",getTableString(msg)))
-    if msg.code ~= 0 then 
-        return 
+    if msg.code ~= 0 then
+        return
     end
     this.ReturnMainPanle()
+end
+
+-- 进桌后超时未准备被请出房间(1219):弹单按钮确认框,点"确定"返回俱乐部牌桌列表。
+function JunLiMahjongGamePanel.Callback_1219(msg)
+    UnityEditorLog(string.format("-----s2c----1219msg---->>:%s",getTableString(msg)))
+    local content = msg and msg.msg
+    if content == nil or content == "" then
+        content = "由于长时间未准备，您已被请出房间"
+    end
+    content = content .. "，点击确定回到牌桌列表"
+    -- 只传 funcCommit(不传 funcCancel)→ DialogPanel 自动隐藏取消键,仅显示"确定"。
+    Event.Brocast(GameEvent.ShowUI, "DialogPanel", {
+        content = content,
+        funcCommit = function()
+            this.ReturnMainPanle()
+        end,
+    })
 end
 
 function JunLiMahjongGamePanel.Callback_1215(msg)
@@ -2986,7 +3017,8 @@ function JunLiMahjongGamePanel.Callback_1223(msg)
     moPaiList = {};   --移除花后补的牌
     isBuHua = false;  --当前是否补花状态
     ----------------------------------------------------------------
-    -- 花牌列表已在1251清空；此处不能再清，否则会把先于本消息到达的1260开局花牌抹掉。
+    gameData.huaList = {}
+    this.ShowHuaPaiList()
     --UnityEditorLog("isTing :"..tostring(isTing).."gameData.isTing:"..tostring(gameData.isTing))
     --------------------------------------------------------------------------------------------
     if isTing or gameData.isTing then
@@ -3111,8 +3143,14 @@ function JunLiMahjongGamePanel.Callback_1231(msg)
         Event.Brocast(GameEvent.ShowUI, "TipPanel", {content ="手牌纠错中"});
         cmd_1294.request()
     end
-    if msg.code ~= 0 then 
-        return 
+    if msg.code ~= 0 then
+        -- 拖牌/点牌发出 1231 时已经把 isWaitPlay 关掉，用来挡住同帧双发。
+        -- 报听后打出非刚摸到的牌会被拒绝，且这个拒绝不是手牌不同步，不会拉 1294。
+        -- 不把出牌权还回去的话，玩家要干等托管倒计时。code 1 交给快照重建，这里不抢先打开。
+        if 1 ~= msg.code then
+            isWaitPlay = true
+        end
+        return
     end
     this.HideAllBtns()
 end
@@ -3277,6 +3315,14 @@ function JunLiMahjongGamePanel.Callback_1232(msg)
                     if (nil ~= cardData.Players[i]) and (nil ~= cardData.Players[i].handCard) and (#cardData.Players[i].handCard > 0) then
                         tab[i] = cardData.Players[i].handCard
                     end
+                end
+                -- 【bug3兜底·自己手牌一瞬错位】报听后轮到自己、刚摸的牌还没打出(isWaitPlay)时,那张摸牌是
+                -- 分离显示在摸牌区的。此刻若【别家】出牌(seat~=1)触发整表重排,会把这张分离摸牌瞬间并进自己
+                -- 手牌行,造成"三四五万→三三五万"类一瞬错位(随后自己自动打出即恢复)。报听后自己手牌已锁死,
+                -- 别家出牌根本不改变自己的手牌,故此时【不重排自己(座位1)】,只重排别家,保持自己手牌稳定;
+                -- 自己真正出牌时(seat==1)仍照常重排归位,清理摸牌区残留。
+                if seat ~= 1 and isWaitPlay and (nil ~= lastMoCard) then
+                    tab[1] = nil
                 end
                 Event.Brocast(JunLiMahjongEvent.ShowAllCards, tab)
             end
@@ -3727,11 +3773,15 @@ end
 
 function JunLiMahjongGamePanel.Callback_1251(msg)
     UnityEditorLog(string.format("-----s2c----1251msg---->>:%s",getTableString(msg)))
+    -- 【bug修复·新局对家残留1筒】开新局必须先清掉上一局的报听/探牌标志,再发牌(下方 StartGame)。
+    -- 否则:上一局若有人报听(gameData.isTing=true),而本客户端停留在结算界面没点"继续/回放/列表"
+    --(isTing 的复位在 Callback_1221/1222/1223 里,那是点继续或关结算面板才走的),
+    -- 本局 StartGame 会因 gameData.isTing 仍为 true 把对家手牌翻到正面,露出未赋真实值的牌面 → 全变 1筒。
+    -- 在发牌前统一复位,保证每一新局都从"对家牌背朝上"开始,与是否点继续、是否有人中途进来无关。
+    gameData.isTing = false
+    isTing = false
+    tingFun = nil
     gameData.laizi = nil
-    LuaHelper.SetActive(variable.imageLaiZi,false)
-    -- 必须在1260之前清空上局花牌；1260会先于1253/1223到达并发牌动画结束后统一展示。
-    gameData.huaList = {}
-    this.ShowHuaPaiList()
     LuaHelper.SetActive(variable.imageUnDissolve, false) 
     LuaHelper.SetActive(variable.imageUnReturn,true)
     LuaHelper.SetActive(variable.btnShare,false)

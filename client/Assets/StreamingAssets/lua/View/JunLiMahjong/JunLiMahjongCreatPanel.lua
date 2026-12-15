@@ -1017,6 +1017,7 @@ function JunLiMahjongCreatPanel.SetOpuions()
     -- playType/difen/zhangfen/mapaiNum 等字段)，roomData 拉不到时 GetId 返回 0 也不影响建房，
     -- 故不再弹"创建房间配置不存在"。
     tbl.id = this.GetId(payType,playerNum,round)
+    tbl.baNum = round -- 局数(4/8/16)直接传给深圳Go服务端(其不查7705配置表),服务端据此决定总局数与扣房卡
 
     tbl.gui = true
     if toggleNoGui.isOn == true then
@@ -1182,7 +1183,7 @@ function JunLiMahjongCreatPanel.SetOpuions()
             tbl.isDissolve = 0
         end
 
-        cmd_1155MJ.request(clubId, roomSoleId, tbl.id, tbl.playType, tbl.ma, tbl.difen, tbl.zhangfen, round, tbl.chahua, tbl.tanpai, tbl.sxe, rate/100,tbl.limitEnter,tbl.autoReady,canVoice,tbl.limitEnterFaPai,commissionsMode,commissions,tbl.isDissolve)
+        cmd_1155MJ.request(clubId, roomSoleId, tbl.id, tbl.playType, tbl.ma, tbl.difen, tbl.zhangfen, tbl.chahua, tbl.tanpai, tbl.sxe, rate/100,tbl.limitEnter,tbl.autoReady,canVoice,tbl.limitEnterFaPai,commissionsMode,commissions,tbl.isDissolve,tbl.baNum)
     else
         cmd_1211.request(tbl)
     end

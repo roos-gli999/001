@@ -75,8 +75,9 @@ function JunLiMahjongPlayer:InitData(tbl)
 end
 
 function JunLiMahjongPlayer:Unload()
+    self:StopIOSEffectTimer(nil) -- 停掉所有 iOS 逐帧特效定时器,避免引用已销毁的 transform
     self.trans = nil
-    
+
     self.rawImageHead = nil 
     self.textName = nil 
     self.textScore = nil 
@@ -287,10 +288,104 @@ function JunLiMahjongPlayer:PlaySound(id)
     Event.Brocast(GameEvent.PlaySFX,soundId)
 end
 
+-- iOS 喊牌特效过大修复:iOS 包(Unity2022)打包时把喊牌序列帧按内容【逐帧紧裁】(安卓2019为整帧,
+-- gang/hu/peng/bu/chi=512×512,zimo=646×526,fangpao=746×526),AnimTools 每帧把 Image.sprite 换成紧裁帧,
+-- Image(Simple)把它铺满固定框 → 比安卓放大且盖住牌。关键:每帧紧裁尺寸不同(碰:峰值帧403、定格帧仅148),
+-- 旧版用单一 0.79 只对准了"峰值帧",而玩家实际看到的是定格的那 11 帧(148/512≈0.29)→ 定格碰仍约 2.7 倍过大。
+-- 正解:iOS 运行时【逐帧】把 localScale 设为「该帧紧裁尺寸 / 安卓整帧尺寸」(按 x/y 两轴,顺带修正拉伸变形),
+-- 即可精确还原安卓观感;安卓完全不进此分支。下列系数由解包 ios/android bundle 的 sprite m_Rect 实测算出。
+-- 彻底修复仍是下个大版本在 Unity2022 把图集重导为整帧后重打 iOS bundle(届时可删除本段)。
+local IOS_EFFECT_FRAME_SCALE = {
+    [1] = { -- gang  (安卓整帧 512x512)
+        sx = {0.761,0.879,0.908,0.845,0.677,0.638,0.492,0.293,0.293,0.293,0.293,0.293,0.293,0.293,0.293,0.293,0.293,0.293,0.293},
+        sy = {0.701,0.811,0.873,0.777,0.623,0.586,0.451,0.267,0.267,0.267,0.267,0.267,0.267,0.267,0.267,0.267,0.267,0.267,0.267},
+    },
+    [2] = { -- hu  (安卓整帧 512x512)
+        sx = {0.523,0.574,0.650,0.582,0.488,0.488,0.318,0.242,0.242,0.242,0.242,0.242,0.242,0.242,0.242,0.242,0.242,0.242,0.242},
+        sy = {0.619,0.678,0.767,0.687,0.576,0.576,0.377,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285},
+    },
+    [3] = { -- peng  (安卓整帧 512x512)
+        sx = {0.580,0.693,0.787,0.683,0.633,0.574,0.385,0.385,0.289,0.289,0.289,0.289,0.289,0.289,0.289,0.289,0.289,0.289,0.289},
+        sy = {0.531,0.635,0.722,0.627,0.580,0.527,0.353,0.353,0.265,0.265,0.265,0.265,0.265,0.265,0.265,0.265,0.265,0.265,0.265},
+    },
+    [4] = { -- buhua  (安卓整帧 512x512)
+        sx = {0.543,0.631,0.701,0.631,0.519,0.545,0.363,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285,0.285},
+        sy = {0.642,0.746,0.808,0.746,0.597,0.646,0.429,0.308,0.308,0.308,0.308,0.308,0.308,0.308,0.308,0.308,0.308,0.308,0.308},
+    },
+    [5] = { -- chi  (安卓整帧 512x512)
+        sx = {0.654,0.785,0.887,0.826,0.736,0.691,0.592,0.488,0.301,0.301,0.301,0.301,0.301,0.301,0.301,0.301,0.301,0.301,0.301},
+        sy = {0.471,0.564,0.629,0.594,0.527,0.496,0.426,0.351,0.275,0.275,0.275,0.275,0.275,0.275,0.275,0.275,0.275,0.275,0.275},
+    },
+    [6] = { -- zimo  (安卓整帧 646x526,共用 Hu 的 Image)
+        sx = {0.650,0.791,0.987,0.915,0.833,0.749,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325,0.325},
+        sy = {0.618,0.747,0.943,0.876,0.798,0.705,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258,0.258},
+    },
+    [7] = { -- fangpao  (安卓整帧 746x526)
+        sx = {0.633,0.812,0.940,0.858,0.784,0.710,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374,0.374},
+        sy = {0.447,0.574,0.662,0.599,0.548,0.498,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254,0.254},
+    },
+}
+-- 判定是否 iOS 运行时。注意:本项目 `Application` 是 define.lua 里的 lua shim 表,
+-- 其 `platform` 被硬编码成 RuntimePlatform.Android(wrap 未注册真实 Application.platform),
+-- 用它判 iOS 恒为 false → 旧的 0.79 补偿在 iOS 上从来没生效过。改用真实信号 Util.DataPath:
+-- iOS 沙盒路径形如 /var/mobile/Containers/Data/Application/<GUID>/Documents/...,安卓路径绝不含此段。
+local _isIOSCached = nil
+local function isIOSRuntime()
+    if _isIOSCached ~= nil then return _isIOSCached end
+    local ok, p = pcall(function() return Util.DataPath end)
+    if ok and type(p) == "string"
+        and (string.find(p, "/var/mobile/", 1, true) ~= nil
+          or string.find(p, "Containers/Data/Application", 1, true) ~= nil) then
+        _isIOSCached = true
+    else
+        _isIOSCached = false
+    end
+    return _isIOSCached
+end
+
+-- 停掉所有作用在同一 Image(animComp)上的旧逐帧定时器(hu 与 zimo 共用 animEffectHu,避免互相打架)。
+function JunLiMahjongPlayer:StopIOSEffectTimer(animComp)
+    if self._iosFxTimers == nil then return end
+    for i = #self._iosFxTimers, 1, -1 do
+        local e = self._iosFxTimers[i]
+        if animComp == nil or e.comp == animComp then
+            if e.timer then e.timer:Stop() end
+            table.remove(self._iosFxTimers, i)
+        end
+    end
+end
+
+-- 仅 iOS:对该喊牌特效起一个 19fps 的逐帧定时器,与 AnimTools 同节拍逐帧设置 localScale;安卓直接返回不改。
+-- Timer 用 Time.deltaTime 计时,与 AnimTools 同一驱动 → 缓存命中时严格同步;首次冷加载 AB 时过程帧或有极短
+-- 偏差,但定格帧(9~19 帧为同一尺寸)一定收敛到正确值,也就是玩家看得最久、最在意的那一帧。
+function JunLiMahjongPlayer:FixIOSEffectScale(animComp, effectId)
+    if animComp == nil or not isIOSRuntime() then return end
+    local tbl = IOS_EFFECT_FRAME_SCALE[effectId]
+    if tbl == nil then return end
+    self._iosFxTimers = self._iosFxTimers or {}
+    self:StopIOSEffectTimer(animComp)
+    local tr = animComp.transform
+    local n = #tbl.sx
+    tr.localScale = Vector3.New(tbl.sx[1], tbl.sy[1], 1) -- 立即应用首帧
+    local idx = 1
+    local entry = { comp = animComp }
+    entry.timer = Timer.New(function()
+        idx = idx + 1
+        if idx > n then idx = n end
+        tr.localScale = Vector3.New(tbl.sx[idx], tbl.sy[idx], 1)
+        if idx >= n then
+            self:StopIOSEffectTimer(animComp) -- 到定格帧即停,定格值保持不变
+        end
+    end, 1 / 19, n, false)
+    table.insert(self._iosFxTimers, entry)
+    entry.timer:Start()
+end
+
 function JunLiMahjongPlayer:Effect(EffectId)
     -- UnityEditorLog("JunLiMahjongPlayer:Effect(EffectId)1"..tostring(EffectId))
     if EffectId == 1 then
         LuaHelper.SetActive(self.animEffectGang,true)
+        self:FixIOSEffectScale(self.animEffectGang, 1)
         self.animEffectGang:PlayAnim("atlas/mahjongeffectgang",
             "gang-",
             19,
@@ -301,6 +396,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 2 then
         LuaHelper.SetActive(self.animEffectHu,true)
+        self:FixIOSEffectScale(self.animEffectHu, 2)
         self.animEffectHu:PlayAnim("atlas/mahjongeffecthu",
             "hu-",
             19,
@@ -311,6 +407,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 3 then
         LuaHelper.SetActive(self.animEffectPeng,true)
+        self:FixIOSEffectScale(self.animEffectPeng, 3)
         self.animEffectPeng:PlayAnim("atlas/mahjongeffectpeng",
             "peng-",
             19,
@@ -321,6 +418,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 4 then
         LuaHelper.SetActive(self.animEffectBuHua,true)
+        self:FixIOSEffectScale(self.animEffectBuHua, 4)
         self.animEffectBuHua:PlayAnim("atlas/mahjongeffectbu",
             "bu-",
             19,
@@ -331,6 +429,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 5 then
         LuaHelper.SetActive(self.animEffectChi,true)
+        self:FixIOSEffectScale(self.animEffectChi, 5)
         self.animEffectChi:PlayAnim("atlas/mahjongeffectchi",
             "chi-",
             19,
@@ -341,6 +440,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 6 then
         LuaHelper.SetActive(self.animEffectHu,true)
+        self:FixIOSEffectScale(self.animEffectHu, 6)
         self.animEffectHu:PlayAnim("atlas/mahjongeffectzimo",
             "ZiMo-",
             19,
@@ -351,6 +451,7 @@ function JunLiMahjongPlayer:Effect(EffectId)
             end)
     elseif EffectId == 7 then
         LuaHelper.SetActive(self.animEffectFangPao,true)
+        self:FixIOSEffectScale(self.animEffectFangPao, 7)
         self.animEffectFangPao:PlayAnim("atlas/mahjongeffectfangpaodh",
             "fangpaodh-",
             19,

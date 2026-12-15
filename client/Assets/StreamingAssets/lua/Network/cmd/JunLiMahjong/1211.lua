@@ -33,6 +33,9 @@ function M.request(params_table)
     local sfsObj = Sfs2X.Entities.Data.SFSObject.New();
     if nil ~= params_table then
         sfsObj:PutInt("id",params_table.id);            --配置项的id
+        if nil ~= params_table.baNum then
+            sfsObj:PutInt("baNum",params_table.baNum);  --局数(4/8/16):深圳Go服务端据此定总局数+扣房卡(不查7705配置表)
+        end
         sfsObj:PutUtfString("playType",params_table.playType);      --玩法，三三制:sansan  四八制：siba  八八制:baba
         sfsObj:PutInt("mapaiNum",params_table.ma);    --抓花数量,例如4代表4码，8代表8码
         sfsObj:PutInt("difen",params_table.difen);      --底分，例如m涨n,底分代指m

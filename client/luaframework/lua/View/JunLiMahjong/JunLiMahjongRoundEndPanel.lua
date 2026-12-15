@@ -80,7 +80,7 @@ local huType = {
     [15] = {key = "ziyise" , value = "字一色"},
     [16] = {key = "hunyise" , value = "混一色"},
     [17] = {key = "qingyise" , value = "清一色"},
-    [18] = {key = "duiduihu" , value = "碰碰胡"},
+    [18] = {key = "duiduihu" , value = "对对胡"},
     [19] = {key = "quanqiududiao" , value = "全球独钓"},
     [20] = {key = "qidui" , value = "七对"},
     [21] = {key = "haoqidui" , value = "豪华七对"},
@@ -93,18 +93,6 @@ local huType = {
     [28] = {key = "dagangkaihua" , value = "杠上开花"},
     [29] = {key = "qiangganghu" , value = "抢杠胡"},
     [30] = {key = "pinghu" , value = "平胡"},
-    [31] = {key = "tianhu" , value = "天胡"},
-    [32] = {key = "dihu" , value = "地胡"},
-    [33] = {key = "huapai" , value = "花牌"},
-    [34] = {key = "lianzhuang" , value = "连庄"},
-    [35] = {key = "zhongke" , value = "中刻"},
-    [36] = {key = "fake" , value = "发刻"},
-    [37] = {key = "baike" , value = "白刻"},
-    [38] = {key = "dongke" , value = "东刻"},
-    [39] = {key = "nanke" , value = "南刻"},
-    [40] = {key = "xike" , value = "西刻"},
-    [41] = {key = "beike" , value = "北刻"},
-    [42] = {key = "ditai" , value = "底台"},
 }
 --启动事件--
 function JunLiMahjongRoundEndPanel.Init(obj)
@@ -239,8 +227,6 @@ function JunLiMahjongRoundEndPanel.ShowViewByArgs(argTable)
     if nil ~= gameData.laizi and nil ~= gameData.laizi[1] then
         uiUtils.UpdatePokerSprite(gameData.laizi[1],imageLaiZi,uiUtils.MahjongCards)
         LuaHelper.SetActive(imageLaiZi,true)
-    else
-        LuaHelper.SetActive(imageLaiZi,false)
     end
 
     --UnityEditorLog("gameData.isVideo:"..tostring(gameData.isVideo))
@@ -390,10 +376,17 @@ function JunLiMahjongRoundEndPanel.GetTextDetails1(tbl)
         if nil ~= gameData.ruleInfo.zhangfen then zhangfen = gameData.ruleInfo.zhangfen end
         if nil ~= gameData.ruleInfo.difen then difen = gameData.ruleInfo.difen end
     end
-    -- 漳浦无金：胡分基数=底分×总台数，不再使用钧利的底分+涨分公式。
+    -- 台数总览：X台 Y番 +Z分（台番=总番-暗杠-插花-抓花；Z=底+台番×涨，不含暗杠/抓花/插花）
     if (nil ~= tbl.totalTai) then
-        local base = difen * tbl.totalTai
-        str = str .. tostring(tbl.totalTai) .. "台  底分×台数=" .. tostring(base) .. "分"
+        local taiFan = 0
+        if nil ~= tbl.fan then
+            taiFan = tbl.fan
+            if nil ~= tbl.gangFan then taiFan = taiFan - tbl.gangFan end
+            if nil ~= tbl.chahua then taiFan = taiFan - tbl.chahua end
+            if nil ~= tbl.zhongmaTai then taiFan = taiFan - tbl.zhongmaTai end
+        end
+        local base = difen + taiFan * zhangfen
+        str = str .. tostring(tbl.totalTai) .. "台" .. tostring(taiFan) .. "番+" .. tostring(base) .. "分"
     end
     if (nil ~= tbl.paixinghua) then
         for k, v in pairs(tbl.paixinghua) do
