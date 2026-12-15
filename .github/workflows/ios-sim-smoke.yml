@@ -23,8 +23,10 @@ concurrency:
 jobs:
   sim:
     name: iOS Simulator smoke
-    # macos-14 = Apple Silicon，arm64 模拟器才能跑 IL2CPP arm64 产物
-    runs-on: macos-14
+    # 本仓库的 runner 组只支持 macos-latest(Intel 镜像，macos-14-arm64 会直接
+    # 报 'configuration not supported')。所以架构在跑起来之后用 uname -m 判定，
+    # 模拟器版本跟着 runner 的架构走。
+    runs-on: macos-latest
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
@@ -77,6 +79,9 @@ jobs:
       - name: Build libtolua.a for iOS Simulator
         run: |
           set -euo pipefail
+          SIM_ARCH="$(uname -m)"
+          echo "SIM_ARCH=$SIM_ARCH" >> "$GITHUB_ENV"
+          echo "runner arch=$SIM_ARCH"
           SDKROOT="$(xcrun --sdk iphonesimulator --show-sdk-path)"
           CC="$(xcrun --sdk iphonesimulator -f clang)"
           AR="$(xcrun -f ar)"
@@ -93,7 +98,7 @@ jobs:
           test -f "$S/lsproto.c"
           test -f "$P/binding/lua/pbc-lua.c"
           sed -i '' 's/lua_tointegerx/xxf_lua_tointegerx/g' "$S/lsproto.c"
-          FLAGS="-arch arm64 -isysroot $SDKROOT -mios-simulator-version-min=12.0"
+          FLAGS="-arch $SIM_ARCH -isysroot $SDKROOT -mios-simulator-version-min=12.0"
           cd "$T/luajit-2.1"
           make -j"$(sysctl -n hw.ncpu)" amalg \
             HOST_CC="clang -m64" \
@@ -148,9 +153,10 @@ jobs:
       - name: Build simulator app with xcodebuild
         run: |
           set -o pipefail
+          echo "SIM_ARCH=$SIM_ARCH"
           cd build/iossim
           xcodebuild -project Unity-iPhone.xcodeproj -target Unity-iPhone \
-            -configuration Release -sdk iphonesimulator -arch arm64 \
+            -configuration Release -sdk iphonesimulator -arch "$SIM_ARCH" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build > "$GITHUB_WORKSPACE/xcodebuild-sim.log" 2>&1 \
             || { echo "=== xcodebuild 尾部 ==="; tail -n 200 "$GITHUB_WORKSPACE/xcodebuild-sim.log"; exit 1; }
