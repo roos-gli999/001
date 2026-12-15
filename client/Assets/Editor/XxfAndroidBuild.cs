@@ -318,6 +318,16 @@ public static class XxfAndroidBuild
             EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
         }
 
+        // scene/game.unity3d 在原工程不是按 assetBundleName 打的（game.unity 的 .meta 里 assetBundleName 为空），
+        // 按 assetBundleName 重打会漏掉这个游戏主场景 AB（上一次 copied=286 缺的就是它）。这里补上标记，
+        // 确保场景也用 iOS 重打，做到 287/287 全部为 iOS 平台，不留 Android 场景这个蓝屏隐患。
+        AssetImporter sceneImporter = AssetImporter.GetAtPath("Assets/_BundleData/Scene/Game/game.unity");
+        if (sceneImporter != null && string.IsNullOrEmpty(sceneImporter.assetBundleName))
+        {
+            sceneImporter.assetBundleName = "scene/game.unity3d";
+            sceneImporter.SaveAndReimport();
+        }
+
         AssetBundleManifest built = BuildPipeline.BuildAssetBundles(outDir, BuildAssetBundleOptions.None, BuildTarget.iOS);
         if (built == null)
         {
@@ -343,6 +353,11 @@ public static class XxfAndroidBuild
         if (copied < 200)
         {
             throw new Exception("BuildIOSAssetBundles 异常: 仅打出 " + copied + " 个 AB，预期 ~287，源资源 assetBundleName 可能丢失");
+        }
+        // 场景 AB 必须真的被重打出来（outDir 里没有说明 scene/game 没参与打包）
+        if (!File.Exists(Path.Combine(outDir, "scene", "game.unity3d")))
+        {
+            throw new Exception("BuildIOSAssetBundles 异常: scene/game.unity3d 未被重打，游戏场景仍是旧 Android 版");
         }
         Debug.Log("XXF_IOS_AB_SUCCESS copied=" + copied + " bundles -> StreamingAssets");
     }
