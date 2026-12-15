@@ -157,11 +157,19 @@ jobs:
           cd build/iossim
           xcodebuild -project Unity-iPhone.xcodeproj -target Unity-iPhone \
             -configuration Release -sdk iphonesimulator -arch "$SIM_ARCH" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES \
             build > "$GITHUB_WORKSPACE/xcodebuild-sim.log" 2>&1 \
             || { echo "=== xcodebuild 尾部 ==="; tail -n 200 "$GITHUB_WORKSPACE/xcodebuild-sim.log"; exit 1; }
           APP="$(find "$GITHUB_WORKSPACE/build/iossim/build" -name "*.app" -type d | head -n 1)"
           echo "APP=$APP"
+          # Apple Silicon 上未签名的 arm64 可执行文件会被 dyld 直接拒绝执行(SIGKILL)，
+          # 模拟器也一样，所以这里必须保证至少是 ad-hoc 签名。
+          if ! codesign -dv "$APP" >/dev/null 2>&1; then
+            echo "app 未签名，补 ad-hoc 签名"
+            /usr/bin/codesign --force --deep --sign - "$APP" || true
+          fi
+          echo "=== codesign ==="
+          codesign -dv "$APP" 2>&1 | head -n 10 || true
           echo "SIM_APP=$APP" >> "$GITHUB_ENV"
           lipo -info "$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")" || true
 
