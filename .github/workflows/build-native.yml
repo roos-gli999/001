@@ -150,6 +150,19 @@ jobs:
           cp libtolua.a "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
           ls -l "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
 
+      - name: Rebuild AssetBundles for iOS (fix device blue screen)
+        run: |
+          echo "用当前引擎 + BuildTarget.iOS 重打全部 AssetBundle（修复真机蓝屏根因：原 AB 是 2019.2.5f1 为 Android 编译）"
+          "$UNITY_BIN" -batchmode -nographics -quit \
+            -projectPath client \
+            -buildTarget iOS \
+            -executeMethod XxfAndroidBuild.BuildIOSAssetBundles \
+            -logFile "$GITHUB_WORKSPACE/unity-ios-ab.log" \
+            || { echo "=== AB 重打日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-ios-ab.log"; exit 1; }
+          grep -q "XXF_IOS_AB_SUCCESS" "$GITHUB_WORKSPACE/unity-ios-ab.log"
+          echo "=== 重打后 StreamingAssets 的 AB 数量 ==="
+          find client/Assets/StreamingAssets -name '*.unity3d' | wc -l
+
       - name: Build iOS Xcode project
         env:
           WECHAT_IOS_APPID: ${{ secrets.WECHAT_IOS_APPID }}
@@ -235,5 +248,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: unity-ios-log
-          path: unity-ios.log
+          path: |
+            unity-ios.log
+            unity-ios-ab.log
           if-no-files-found: ignore

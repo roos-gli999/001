@@ -296,6 +296,57 @@ public static class XxfAndroidBuild
         }
     }
 
+    // iOS 真机蓝屏根因：StreamingAssets 里的 AB 全是 Unity 2019.2.5f1 为 Android 编译的原始文件
+    //（解析文件头 unityRevision 证实），iOS 的 Metal 渲染管线无法使用其中的 OpenGL ES shader 与
+    // Android 纹理压缩数据，游戏内容渲染不出，只剩空壳场景相机蓝底。这里用当前引擎 + BuildTarget.iOS，
+    // 按 _BundleData 各资源 .meta 里保留的 assetBundleName（与现有 AB 名一致，如 ui/activity.unity3d）
+    // 重打全部 AB 并覆盖回 StreamingAssets。主 manifest 的输出目录必须命名为 android：
+    // ResourceManager.Initialize 固定读取 "android" 这个 AssetBundleManifest，Lua 加载路径也不变，
+    // 因此无需改动任何运行时代码。任何一步失败都抛异常让 CI 直接失败，避免出一个"看似成功但 AB 没换"的包。
+    public static void BuildIOSAssetBundles()
+    {
+        string outRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "build", "ios-ab"));
+        string outDir = Path.Combine(outRoot, "android");
+        if (Directory.Exists(outRoot))
+        {
+            Directory.Delete(outRoot, true);
+        }
+        Directory.CreateDirectory(outDir);
+
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+        {
+            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS);
+        }
+
+        AssetBundleManifest built = BuildPipeline.BuildAssetBundles(outDir, BuildAssetBundleOptions.None, BuildTarget.iOS);
+        if (built == null)
+        {
+            throw new Exception("BuildIOSAssetBundles 失败: AssetBundleManifest 为 null");
+        }
+
+        string sa = Path.Combine(Application.dataPath, "StreamingAssets");
+        int copied = 0;
+        foreach (string file in Directory.GetFiles(outDir, "*.unity3d", SearchOption.AllDirectories))
+        {
+            string rel = file.Substring(outDir.Length + 1).Replace('\\', '/');
+            string dest = Path.Combine(sa, rel);
+            Directory.CreateDirectory(Path.GetDirectoryName(dest));
+            File.Copy(file, dest, true);
+            copied++;
+        }
+        // 主 manifest：输出目录名为 android，主 AB 与 .manifest 同名
+        File.Copy(Path.Combine(outDir, "android"), Path.Combine(sa, "android"), true);
+        File.Copy(Path.Combine(outDir, "android.manifest"), Path.Combine(sa, "android.manifest"), true);
+        File.Copy(Path.Combine(outDir, "android"), Path.Combine(sa, "ios"), true);
+        File.Copy(Path.Combine(outDir, "android.manifest"), Path.Combine(sa, "ios.manifest"), true);
+
+        if (copied < 200)
+        {
+            throw new Exception("BuildIOSAssetBundles 异常: 仅打出 " + copied + " 个 AB，预期 ~287，源资源 assetBundleName 可能丢失");
+        }
+        Debug.Log("XXF_IOS_AB_SUCCESS copied=" + copied + " bundles -> StreamingAssets");
+    }
+
     public static void BuildIOS()
     {
         const string scene = "Assets/Scenes/SampleScene.unity";
