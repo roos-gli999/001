@@ -57,6 +57,19 @@ public class LuaFramework_LuaHelperWrap
 		L.RegFunction("PutFileToOss", PutFileToOss);
 		L.RegFunction("GetShareSDKManager", GetShareSDKManager);
 		L.RegFunction("GetGCloudVoiceManager", GetGCloudVoiceManager);
+		// 本工程未接入 GCloudVoice SDK，但原版玩法脚本(麻将/十三水/生死渡/豹子/吓牌)会直接调用语音接口。
+		// 这里注册同名空实现，保证脚本可以按原样运行而不抛 "field or property does not exist"。
+		L.RegFunction("ResetDirectory", ResetVoiceDirectory);
+		L.RegFunction("SetMode", VoiceNoop);
+		L.RegFunction("ApplyMessageKey", VoiceNoop);
+		L.RegFunction("SetMaxMessageLength", VoiceNoop);
+		L.RegFunction("SetAppInfo", VoiceNoop);
+		L.RegFunction("SetServerInfo", VoiceNoop);
+		L.RegFunction("StartRecording", VoiceNoop);
+		L.RegFunction("StopRecording", VoiceStopRecording);
+		L.RegFunction("PlayRecordedFile", VoiceNoop);
+		L.RegFunction("UploadRecordedFile", VoiceNoop);
+		L.RegFunction("DownloadRecordedFile", VoiceNoop);
 		L.RegFunction("OnCallLuaFunc", OnCallLuaFunc);
 		L.RegFunction("OnJsonCallFunc", OnJsonCallFunc);
 		L.EndStaticLibs();
@@ -850,15 +863,37 @@ public class LuaFramework_LuaHelperWrap
 	{
 		try
 		{
-			ToLua.CheckArgsCount(L, 0);
-			object gCloudVoiceManager = LuaHelper.GetGCloudVoiceManager();
-			ToLua.Push(L, gCloudVoiceManager);
+			// 返回 LuaHelper 类表自身：脚本里的 :SetMode / :StartRecording 等会落到上面注册的空实现上，
+			// 既保持原版脚本一字不改，又不会因为拿到 nil 而中断整个面板的初始化。
+			LuaDLL.lua_getglobal(L, "LuaHelper");
 			return 1;
 		}
 		catch (Exception e)
 		{
 			return LuaDLL.toluaL_exception(L, e);
 		}
+	}
+
+	[MonoPInvokeCallback(typeof(LuaCSFunction))]
+	private static int ResetVoiceDirectory(IntPtr L)
+	{
+		// 原版用来清理录音缓存目录；没有语音 SDK 时无需执行，直接吞掉参数。
+		return 0;
+	}
+
+	[MonoPInvokeCallback(typeof(LuaCSFunction))]
+	private static int VoiceNoop(IntPtr L)
+	{
+		// 语音接口空实现：不录音、不上传，也不报错。
+		return 0;
+	}
+
+	[MonoPInvokeCallback(typeof(LuaCSFunction))]
+	private static int VoiceStopRecording(IntPtr L)
+	{
+		// 返回非 0，让原版脚本走"录音失败"分支，而不是拿着空文件继续播放/上传。
+		LuaDLL.lua_pushnumber(L, -1);
+		return 1;
 	}
 
 	[MonoPInvokeCallback(typeof(LuaCSFunction))]

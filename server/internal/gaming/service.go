@@ -180,7 +180,7 @@ func (s *Service) Handle(user model.PublicUser, command string, payload json.Raw
 		return map[string]any{"code": 0}, nil
 	case "1739":
 		return s.currentCallScore(user.ID)
-	case "1707", "3707", "6713", "1214":
+	case "3708", "1214":
 		return s.leave(user.ID)
 	}
 	if isShiSanShuiCommand(command) {
@@ -204,7 +204,7 @@ func Handles(command string) bool {
 	case "1706", "1708", "1715", "1718", "1720", "1726",
 		"1730", "1732", "1733", "1735", "1736", "1737", "1739":
 		return true
-	case "3706", "6712", "1405", "1212", "1214": // 各玩法进房/退出命令，先于各自白名单被 Handle 捕获
+	case "3706", "3708", "6712", "1405", "1212", "1214": // 各玩法进房/退出命令，先于各自白名单被 Handle 捕获
 		return true
 	}
 	// 各玩法自己的对局命令，具体白名单在各自的实现文件里维护。
