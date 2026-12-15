@@ -191,21 +191,33 @@ jobs:
           xcrun simctl install "$DEV" "$SIM_APP"
           ( xcrun simctl launch --console-pty "$DEV" com.baobao.scmj > "$GITHUB_WORKSPACE/sim-console.log" 2>&1 ) &
           APPLAUNCH=$!
-          sleep 75
-          xcrun simctl io "$DEV" screenshot "$GITHUB_WORKSPACE/sim-shot-75s.png" || true
-          sleep 45
-          xcrun simctl io "$DEV" screenshot "$GITHUB_WORKSPACE/sim-shot-120s.png" || true
+          check() {
+            echo "--- 启动后 $1s ---"
+            xcrun simctl spawn "$DEV" ps -ax 2>/dev/null | grep -iE "ProductName|scmj" | grep -v grep || echo "(进程已不在)"
+            xcrun simctl io "$DEV" screenshot "$GITHUB_WORKSPACE/sim-shot-$1s.png" >/dev/null 2>&1 || true
+          }
+          sleep 10; check 10
+          sleep 20; check 30
+          sleep 30; check 60
+          sleep 60; check 120
           xcrun simctl terminate "$DEV" com.baobao.scmj || true
           kill "$APPLAUNCH" 2>/dev/null || true
-          xcrun simctl spawn "$DEV" log show --last 3m --style compact \
-            --predicate 'process CONTAINS "Unity" OR process CONTAINS "XXF" OR eventMessage CONTAINS "解包" OR eventMessage CONTAINS "XXF"' \
-            > "$GITHUB_WORKSPACE/sim-oslog.txt" 2>&1 || true
           mkdir -p "$GITHUB_WORKSPACE/crash"
           cp -r ~/Library/Logs/DiagnosticReports/* "$GITHUB_WORKSPACE/crash/" 2>/dev/null || true
-          echo "=== sim-console 尾部 ==="
-          tail -n 200 "$GITHUB_WORKSPACE/sim-console.log" || true
-          echo "=== 关键日志 grep ==="
-          grep -nE "Exception|Error|error|解包|NullReference|LuaException|DllNotFound|blue" "$GITHUB_WORKSPACE/sim-console.log" | head -n 120 || true
+          echo "=== 崩溃报告文件 ==="
+          ls -la "$GITHUB_WORKSPACE/crash" || true
+          for f in "$GITHUB_WORKSPACE"/crash/*.ips; do
+            [ -f "$f" ] || continue
+            echo "=== $(basename "$f") 前 120 行 ==="
+            head -n 120 "$f" || true
+          done
+          echo "=== 模拟器系统日志(启动期) ==="
+          xcrun simctl spawn "$DEV" log show --last 5m --style compact \
+            --predicate 'process CONTAINS "ProductName" OR process CONTAINS "Unity" OR senderImagePath CONTAINS "ProductName" OR eventMessage CONTAINS "解包" OR eventMessage CONTAINS "XXF"' \
+            2>/dev/null | head -n 400 || true
+          echo "=== sim-console 全量 ==="
+          wc -l "$GITHUB_WORKSPACE/sim-console.log" || true
+          head -n 300 "$GITHUB_WORKSPACE/sim-console.log" || true
 
       - name: Upload diagnostics
         if: always()
@@ -214,10 +226,6 @@ jobs:
           name: ios-sim-diagnostics
           path: |
             sim-console.log
-            sim-oslog.txt
-            sim-shot-75s.png
-            sim-shot-120s.png
-            crash
-            unity-iossim.log
-            xcodebuild-sim.log
+            sim-shot-*.png
+            crash/*.ips
           if-no-files-found: ignore
