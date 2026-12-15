@@ -1,16 +1,14 @@
 name: iOS Simulator Smoke
 
-# 诊断专用：真机上启动后只有蓝屏(Unity 清了屏但没有 UI)，设备里拿不到日志。
-# 这里用同一套 IL2CPP + tolua 代码出 iOS 模拟器包，在 Apple Silicon 模拟器里
-# 跑一遍，把启动期第一个异常原样打出来。不产出交付物。
+# 诊断专用（结论：Unity 2022.3 + Xcode 26 的 iOS 模拟器引擎本身就在
+# SetAllUnityFunctionsForDynamicPlayerLib 处空指针崩溃，跑不起来，无法用它复现真机问题；
+# 真机二进制里没有这段代码。保留脚本仅供以后换 Xcode 版本时再用，默认不随代码推送触发。）
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/ios-sim-smoke.yml"
-      - "client/Assets/Scripts/**"
-      - "client/Assets/Editor/**"
 
 env:
   UNITY_VERSION: 2022.3.62f3

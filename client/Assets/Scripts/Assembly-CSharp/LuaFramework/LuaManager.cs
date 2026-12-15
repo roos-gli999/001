@@ -13,7 +13,9 @@ namespace LuaFramework
 
 		private void Awake()
 		{
+			StartupGuard.Stage("构建 LuaState");
 			SetupLuaState();
+			StartupGuard.Stage("LuaState 就绪");
 		}
 
 		private void SetupLuaState()

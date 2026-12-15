@@ -81,6 +81,7 @@ namespace LuaFramework
 
 		private IEnumerator CheckBakedChangedThenExtract()
 		{
+			StartupGuard.Stage("校验内置资源快照");
 			string snapshot;
 			try
 			{
@@ -128,6 +129,7 @@ namespace LuaFramework
 
 		private IEnumerator OnExtractResource()
 		{
+			StartupGuard.Stage("解包内置资源");
 			string dataPath = Util.DataPath;
 			string resPath = Util.AppContentPath();
 			if (Directory.Exists(dataPath))
@@ -221,6 +223,7 @@ namespace LuaFramework
 
 		private IEnumerator OnUpdateResource()
 		{
+			StartupGuard.Stage("准备 Lua 初始化");
 			OnResourceInited();
 			yield break;
 		}
@@ -693,6 +696,7 @@ namespace LuaFramework
 
 		private void OnInitialize()
 		{
+			StartupGuard.Stage("Lua 初始化");
 			
 			
 			
@@ -711,6 +715,7 @@ namespace LuaFramework
 			Util.CallMethod("Game", "OnInitOK");
 			initialize = true;
 			resourceReady = true;
+			StartupGuard.Finish();
 			Debug.Log("[冷重启] OnInitialize 完成: LoginPanel 已请求加载，resourceReady=true");
 		}
 
