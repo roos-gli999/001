@@ -1,0 +1,217 @@
+name: iOS Simulator Smoke
+
+# 诊断专用：真机上启动后只有蓝屏(Unity 清了屏但没有 UI)，设备里拿不到日志。
+# 这里用同一套 IL2CPP + tolua 代码出 iOS 模拟器包，在 Apple Silicon 模拟器里
+# 跑一遍，把启动期第一个异常原样打出来。不产出交付物。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ios-sim-smoke.yml"
+      - "client/Assets/Scripts/**"
+      - "client/Assets/Editor/**"
+
+env:
+  UNITY_VERSION: 2022.3.62f3
+  UNITY_CHANGESET: 96770f904ca7
+
+concurrency:
+  group: ios-sim-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sim:
+    name: iOS Simulator smoke
+    # macos-14 = Apple Silicon，arm64 模拟器才能跑 IL2CPP arm64 产物
+    runs-on: macos-14
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Unity Editor and iOS module
+        run: |
+          set -e
+          sudo softwareupdate --install-rosetta --agree-to-license || true
+          curl -fsSL -o unity.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorInstaller/Unity-${UNITY_VERSION}.pkg"
+          sudo installer -pkg unity.pkg -target /
+          curl -fsSL -o ios.pkg "https://download.unity3d.com/download_unity/${UNITY_CHANGESET}/MacEditorTargetInstaller/UnitySetup-iOS-Support-for-Editor-${UNITY_VERSION}.pkg"
+          sudo installer -pkg ios.pkg -target /
+          UNITY_APP="$(find /Applications -maxdepth 7 -type d -name 'Unity.app' 2>/dev/null | head -n 1)"
+          if [ -z "$UNITY_APP" ]; then
+            echo "Unity.app 未找到"
+            find /Applications -maxdepth 5 -type d 2>/dev/null | head -n 80
+            exit 1
+          fi
+          echo "UNITY_BIN=$UNITY_APP/Contents/MacOS/Unity" >> "$GITHUB_ENV"
+          sudo mkdir -p "/Applications/Unity/Hub/Editor"
+          sudo ln -sfn /Applications/Unity "/Applications/Unity/Hub/Editor/${UNITY_VERSION}"
+
+      - name: Activate license
+        uses: buildalon/activate-unity-license@v3
+        with:
+          license: personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+          return-license: never
+
+      - name: Patch LuaAppConfig platform to ios
+        run: |
+          sed -i '' 's/^M.Platform = "android"$/M.Platform = "ios"/' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
+          grep -n 'M.Platform' client/Assets/StreamingAssets/lua/Common/LuaAppConfig.lua
+
+      # 真机用的 libWeChatSDK.a 只含 armv7/arm64 设备切片，模拟器链接会直接报
+      # "built for iOS, not iOS Simulator"。诊断跑位不需要微信，用同签名的空实现顶替。
+      - name: Swap WeChat SDK for simulator stub
+        run: |
+          set -e
+          rm -f client/Assets/Plugins/iOS/libWeChatSDK.a client/Assets/Plugins/iOS/libWeChatSDK.a.meta
+          rm -f client/Assets/Plugins/iOS/WeChatBridge.m client/Assets/Plugins/iOS/WeChatBridge.m.meta
+          cat > client/Assets/Plugins/iOS/WeChatSimStub.m <<'EOF'
+          // 仅供 iOS 模拟器冒烟：微信 SDK 无模拟器切片，这里提供空实现保证链接通过。
+          void xxf_wechat_register(const char *appId, const char *universalLink) { (void)appId; (void)universalLink; }
+          void xxf_wechat_login(const char *appId, const char *universalLink) { (void)appId; (void)universalLink; }
+          EOF
+          ls -l client/Assets/Plugins/iOS
+
+      - name: Build libtolua.a for iOS Simulator
+        run: |
+          set -euo pipefail
+          SDKROOT="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          CC="$(xcrun --sdk iphonesimulator -f clang)"
+          AR="$(xcrun -f ar)"
+          LIBTOOL="$(xcrun -f libtool)"
+          echo "SDKROOT=$SDKROOT"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o tolua.tar.gz https://codeload.github.com/topameng/tolua_runtime/tar.gz/refs/heads/master
+          curl -fsSL -o sproto.tar.gz https://codeload.github.com/cloudwu/sproto/tar.gz/cf99f2c72b0f9a7d1aa58a35811a9740d996289a
+          curl -fsSL -o pbc.tar.gz https://codeload.github.com/cloudwu/pbc/tar.gz/refs/heads/master
+          tar xzf tolua.tar.gz && tar xzf sproto.tar.gz && tar xzf pbc.tar.gz
+          T="$RUNNER_TEMP/tolua_runtime-master"
+          S="$(ls -d "$RUNNER_TEMP"/sproto-* | head -n 1)"
+          P="$(ls -d "$RUNNER_TEMP"/pbc-* | head -n 1)"
+          test -f "$S/lsproto.c"
+          test -f "$P/binding/lua/pbc-lua.c"
+          sed -i '' 's/lua_tointegerx/xxf_lua_tointegerx/g' "$S/lsproto.c"
+          FLAGS="-arch arm64 -isysroot $SDKROOT -mios-simulator-version-min=12.0"
+          cd "$T/luajit-2.1"
+          make -j"$(sysctl -n hw.ncpu)" amalg \
+            HOST_CC="clang -m64" \
+            TARGET_SYS=iOS \
+            IOSSDK="$SDKROOT" \
+            CC="$CC" \
+            TARGET_FLAGS="$FLAGS" \
+            TARGET_AR="$AR rcus" \
+            TARGET_STRIP="true"
+          test -f src/libluajit.a
+          cd "$T"
+          SRC_LIST="$T/tolua.c $T/int64.c $T/uint64.c $T/pb.c $T/lpeg.c $T/struct.c"
+          SRC_LIST="$SRC_LIST $T/cjson/strbuf.c $T/cjson/lua_cjson.c $T/cjson/fpconv.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/auxiliar.c $T/luasocket/buffer.c $T/luasocket/except.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/inet.c $T/luasocket/io.c $T/luasocket/luasocket.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/mime.c $T/luasocket/options.c $T/luasocket/select.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/tcp.c $T/luasocket/timeout.c $T/luasocket/udp.c"
+          SRC_LIST="$SRC_LIST $T/luasocket/usocket.c"
+          SRC_LIST="$SRC_LIST $S/lsproto.c $S/sproto.c"
+          SRC_LIST="$SRC_LIST $P/binding/lua/pbc-lua.c $P/src/*.c"
+          OBJS=""
+          for f in $SRC_LIST; do
+            o="$(echo "$f" | sed "s|$RUNNER_TEMP/||; s|/|_|g; s|\.c$|.o|")"
+            $CC $FLAGS -O2 -std=c99 -DLUAMOD_API= \
+              -I "$T/luajit-2.1/src" -I "$T" -I "$T/cjson" -I "$T/luasocket" \
+              -I "$S" -I "$P" -I "$P/src" -I "$P/binding/lua" \
+              -c "$f" -o "$o"
+            OBJS="$OBJS $o"
+          done
+          "$LIBTOOL" -static -o libtolua.a $OBJS "$T/luajit-2.1/src/libluajit.a"
+          nm -g libtolua.a > /tmp/sim-syms.txt || true
+          for sym in luaL_newstate luaopen_cjson luaopen_socket_core luaopen_sproto_core luaopen_protobuf_c; do
+            grep -q "_${sym}" /tmp/sim-syms.txt || { echo "FATAL: 模拟器版 libtolua.a 缺少 $sym"; exit 1; }
+            echo "  OK $sym"
+          done
+          mkdir -p "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS"
+          cp libtolua.a "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a"
+          lipo -info "$GITHUB_WORKSPACE/client/Assets/Plugins/iOS/libtolua.a" || true
+
+      - name: Build Unity iOS Simulator project
+        run: |
+          set -e
+          "$UNITY_BIN" -batchmode -nographics -quit \
+            -projectPath client \
+            -buildTarget iOS \
+            -executeMethod XxfAndroidBuild.BuildIOSSimulator \
+            -logFile "$GITHUB_WORKSPACE/unity-iossim.log" \
+            || { echo "=== Unity 日志尾部 ==="; tail -n 300 "$GITHUB_WORKSPACE/unity-iossim.log"; exit 1; }
+          grep -q "XXF_IOS_SIM_BUILD_SUCCESS" "$GITHUB_WORKSPACE/unity-iossim.log"
+          ls -la build/iossim
+
+      - name: Build simulator app with xcodebuild
+        run: |
+          set -o pipefail
+          cd build/iossim
+          xcodebuild -project Unity-iPhone.xcodeproj -target Unity-iPhone \
+            -configuration Release -sdk iphonesimulator -arch arm64 \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > "$GITHUB_WORKSPACE/xcodebuild-sim.log" 2>&1 \
+            || { echo "=== xcodebuild 尾部 ==="; tail -n 200 "$GITHUB_WORKSPACE/xcodebuild-sim.log"; exit 1; }
+          APP="$(find "$GITHUB_WORKSPACE/build/iossim/build" -name "*.app" -type d | head -n 1)"
+          echo "APP=$APP"
+          echo "SIM_APP=$APP" >> "$GITHUB_ENV"
+          lipo -info "$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist")" || true
+
+      - name: Run in simulator and capture startup log
+        if: env.SIM_APP != ''
+        run: |
+          set -uo pipefail
+          DEV="$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          out=[]
+          for rt,devs in d.items():
+              if 'SimRuntime.iOS' not in rt: continue
+              for x in devs:
+                  if x.get('isAvailable') and x['name'].startswith('iPhone'):
+                      out.append(x['udid'])
+          print(out[0] if out else '')
+          ")"
+          echo "DEV=$DEV"
+          if [ -z "$DEV" ]; then
+            echo "没有可用的 iPhone 模拟器"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b || true
+          xcrun simctl install "$DEV" "$SIM_APP"
+          ( xcrun simctl launch --console-pty "$DEV" com.baobao.scmj > "$GITHUB_WORKSPACE/sim-console.log" 2>&1 ) &
+          APPLAUNCH=$!
+          sleep 75
+          xcrun simctl io "$DEV" screenshot "$GITHUB_WORKSPACE/sim-shot-75s.png" || true
+          sleep 45
+          xcrun simctl io "$DEV" screenshot "$GITHUB_WORKSPACE/sim-shot-120s.png" || true
+          xcrun simctl terminate "$DEV" com.baobao.scmj || true
+          kill "$APPLAUNCH" 2>/dev/null || true
+          xcrun simctl spawn "$DEV" log show --last 3m --style compact \
+            --predicate 'process CONTAINS "Unity" OR process CONTAINS "XXF" OR eventMessage CONTAINS "解包" OR eventMessage CONTAINS "XXF"' \
+            > "$GITHUB_WORKSPACE/sim-oslog.txt" 2>&1 || true
+          mkdir -p "$GITHUB_WORKSPACE/crash"
+          cp -r ~/Library/Logs/DiagnosticReports/* "$GITHUB_WORKSPACE/crash/" 2>/dev/null || true
+          echo "=== sim-console 尾部 ==="
+          tail -n 200 "$GITHUB_WORKSPACE/sim-console.log" || true
+          echo "=== 关键日志 grep ==="
+          grep -nE "Exception|Error|error|解包|NullReference|LuaException|DllNotFound|blue" "$GITHUB_WORKSPACE/sim-console.log" | head -n 120 || true
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-sim-diagnostics
+          path: |
+            sim-console.log
+            sim-oslog.txt
+            sim-shot-75s.png
+            sim-shot-120s.png
+            crash
+            unity-iossim.log
+            xcodebuild-sim.log
+          if-no-files-found: ignore

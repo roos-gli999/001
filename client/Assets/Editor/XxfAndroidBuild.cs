@@ -329,6 +329,42 @@ public static class XxfAndroidBuild
         Debug.Log("XXF_IOS_BUILD_SUCCESS=" + output);
     }
 
+    // 真机蓝屏(Unity 已清屏但没有任何 UI)在设备上拿不到日志。这里用同一套
+    // IL2CPP + tolua 代码出模拟器包，在 CI 的 Apple Silicon 模拟器里直接把
+    // 启动期异常打到控制台。仅供诊断，不产出交付物。
+    public static void BuildIOSSimulator()
+    {
+        const string scene = "Assets/Scenes/SampleScene.unity";
+        string output = Environment.GetEnvironmentVariable("XXF_IOS_SIM_OUTPUT");
+        if (string.IsNullOrEmpty(output))
+        {
+            output = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "build", "iossim"));
+        }
+        Directory.CreateDirectory(output);
+
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.baobao.scmj");
+        PlayerSettings.iOS.targetOSVersionString = "12.0";
+        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.SimulatorSDK;
+        PlayerSettings.iOS.locationUsageDescription = "用于匹配附近玩家与本地网络对局";
+        ApplyAppIcon();
+        ConfigureIosNativePlugins();
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { scene },
+            locationPathName = output,
+            target = BuildTarget.iOS,
+            options = BuildOptions.None
+        };
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new Exception("iOS simulator build failed: " + report.summary.result + ", errors=" + report.summary.totalErrors);
+        }
+        Debug.Log("XXF_IOS_SIM_BUILD_SUCCESS=" + output);
+    }
+
     private static bool editorFlowActive;
     private static bool editorFlowFinished;
     private static bool editorFlowSucceeded;
