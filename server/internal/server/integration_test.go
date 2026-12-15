@@ -38,6 +38,8 @@ const testAdminToken = "test-admin-token"
 
 func newTestEnvironment(t *testing.T) *testEnvironment {
 	t.Helper()
+	// 内网联调用的 local- 模拟微信登录默认关闭(线上也关)，测试里显式打开。
+	t.Setenv("XXF_ALLOW_LOCAL_WECHAT", "1")
 	data, err := store.Open(filepath.Join(t.TempDir(), "state.json"))
 	if err != nil {
 		t.Fatal(err)

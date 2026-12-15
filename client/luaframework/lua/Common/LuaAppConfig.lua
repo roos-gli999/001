@@ -20,6 +20,11 @@ local LOCAL_HOST  = "47.243.106.169" -- 阿里云正式服；编辑器本机调�
 local host = useLocal and LOCAL_HOST or AppConst.Host
 M.LocalMode = useLocal
 
+-- 【仅本机联调用】允许"本地模拟微信登录"(会登录到所有设备共用的 local-demo 测试账号)。
+-- 线上包必须保持 false：开着它时，一旦服务端微信配置没拉到时玩家点微信就会被静默塞进测试号，
+-- 自己俱乐部的牌桌全看不到，且没有任何提示。
+M.AllowLocalDemoLogin = false
+
 M.HallHost = host
 M.HallPort = 9100
 M.HallZone = "xiapai"

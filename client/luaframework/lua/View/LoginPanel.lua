@@ -63,8 +63,10 @@ local saveType
 local wechatLoginning
 local wechatLoginTimer
 -- 服务端（管理后台「微信登录设置」）是否已开启微信登录并配好当前平台的 AppID/Secret。
--- 未配置时保留本地模拟登录，方便开放平台应用还没下来时联调。
+-- 注意：只有显式打开调试开关时才会回落到本地模拟登录，见 luaAppConfig.AllowLocalDemoLogin。
 local wechatServerEnabled = false
+-- 是否已成功拉到服务端微信配置。没拉到时不能当成"未开通"，否则会误走本地模拟登录。
+local wechatConfigLoaded = false
 -- 服务端下发的当前平台微信 AppID（安卓端会动态 registerApp，换 AppID 不用重新打包）
 local wechatServerAppId = ""
 -- 服务端下发的当前平台微信 Universal Link（iOS 专用，授权回跳域名）
@@ -1319,6 +1321,7 @@ function LoginPanel.LoadWechatConfig()
     wechatServerAppId = (app ~= nil and app.appId) or ""
     wechatServerUniversalLink = (app ~= nil and app.universalLink) or ""
     wechatServerEnabled = resp.enabled == true and app ~= nil and app.configured == true
+    wechatConfigLoaded = true
 end
 
 function LoginPanel.LocalWechatLogin()
@@ -1372,10 +1375,26 @@ function LoginPanel.OnClickWechatLogin(go)
         Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "您还没有同意用户协议哦……"})
         return
     end
-    -- 安卓 / iOS 均已接入微信 SDK 桥接；服务端未配置当前平台参数时回落到本地模拟登录
+    -- 安卓 / iOS 均已接入微信 SDK 桥接。
+    -- 【硬伤修复】旧逻辑: LocalMode 且服务端未配置微信时, 直接静默登录 local-demo 测试账号("本地玩家")。
+    --   结果: 配置还没拉到时玩家点微信就被塞进一个共用测试号, 自己俱乐部的牌桌/数据全都"消失",
+    --   而且没有任何提示, 看起来就像登录成功但数据丢了。
+    --   现在只有显式打开 luaAppConfig.AllowLocalDemoLogin(仅本机联调)才允许模拟登录,
+    --   其余情况一律明确提示不可用, 绝不偷偷换账号。
     local canUseNativeWechat = wechatServerEnabled == true
-    if luaAppConfig.LocalMode == true and canUseNativeWechat ~= true then
-        coroutine.start(this.LocalWechatLogin)
+    if canUseNativeWechat ~= true then
+        if luaAppConfig.AllowLocalDemoLogin == true then
+            coroutine.start(this.LocalWechatLogin)
+            return
+        end
+        if wechatConfigLoaded ~= true then
+            coroutine.start(function()
+                this.LoadWechatConfig()
+            end)
+            Event.Brocast(GameEvent.ShowUI, "TipPanel", {content = "正在获取微信登录配置，请稍后重试", time = 3})
+        else
+            Event.Brocast(GameEvent.ShowUI, "TipPanel", {content = "微信登录暂不可用，请使用账号密码登录", time = 3})
+        end
         return
     end
     if wechatLoginning == true then

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"os"
 	"strings"
 
 	"xixiangfeng.local/server/internal/auth"
@@ -247,6 +248,13 @@ func (s *Server) handleWeChatLogin(w http.ResponseWriter, r *http.Request) {
 
 	cfg := s.wechatConfig()
 	app := cfg.AppFor(firstNonEmpty(input.Platform, input.OS))
+	// "local-" 开头的 code 是内网联调用的模拟微信登录，会落到所有人共用的测试账号上。
+	// 线上必须拒绝：否则任何人 POST 一个 local-demo 就能登进测试号；玩家客户端一旦回退到
+	// "本地模拟登录"也会进错账号(自己俱乐部的牌桌全看不到)。只有显式设置环境变量才放行。
+	if strings.HasPrefix(input.Code, "local-") && os.Getenv("XXF_ALLOW_LOCAL_WECHAT") != "1" {
+		writeError(w, http.StatusForbidden, "wechat login not configured")
+		return
+	}
 	if cfg.Enabled && wechat.Configured(app) && !strings.HasPrefix(input.Code, "local-") {
 		profile, err := wechat.Exchange(app, input.Code)
 		if err != nil {

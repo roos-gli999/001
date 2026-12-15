@@ -385,6 +385,7 @@ public static class XxfAndroidBuild
     private const string EditorFlowSessionKey = "XXF_MJ_EDITOR_FLOW_ACTIVE";
     private const string EditorFlowRunKey = "XXF_MJ_EDITOR_FLOW_RUN";
     private const string EditorFlowDirectoryKey = "XXF_MJ_EDITOR_FLOW_DIRECTORY";
+    private const string EditorFlowStageKey = "XXF_MJ_EDITOR_FLOW_STAGE";
 
     [InitializeOnLoadMethod]
     private static void ResumeEditorSmokeAfterDomainReload()
@@ -400,7 +401,7 @@ public static class XxfAndroidBuild
         editorFlowActive = true;
         editorFlowFinished = false;
         editorFlowSucceeded = false;
-        editorFlowStage = 0;
+        editorFlowStage = SessionState.GetInt(EditorFlowStageKey, 0);
         editorFlowRounds = 0;
         editorFlowStartCaptured = false;
         editorFlowMidCaptured = false;
@@ -437,6 +438,7 @@ public static class XxfAndroidBuild
         editorFlowFinished = false;
         editorFlowSucceeded = false;
         editorFlowStage = 0;
+        SessionState.SetInt(EditorFlowStageKey, 0);
         editorFlowRounds = 0;
         editorFlowStartCaptured = false;
         editorFlowMidCaptured = false;
@@ -448,6 +450,165 @@ public static class XxfAndroidBuild
         EditorApplication.update += EditorSmokeUpdate;
         Debug.Log("XXF_MJ_FLOW_BEGIN=" + editorFlowRunId);
         EditorApplication.isPlaying = true;
+    }
+
+    // ===== 已有牌桌回归(用户实际走的那条链路) =====
+    // RunEditorSmoke 每轮都新建俱乐部，"进已有俱乐部的牌桌列表"从来没被测过，所以"看不到已有牌桌"
+    // 这类问题它永远发现不了。这里补的是: 用已存在的账号登录 -> 进已存在的俱乐部 -> 断言牌桌列表非空。
+    // 玩法: 第一次跑会注册账号并记到 verification/smoke-account.txt；之后每次都用这个账号登录。
+    public static void RunEditorSmokeExistingClub()
+    {
+        if (editorFlowActive)
+        {
+            return;
+        }
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+        editorFlowDirectory = Environment.GetEnvironmentVariable("XXF_EDITOR_VERIFY_DIR");
+        if (string.IsNullOrEmpty(editorFlowDirectory))
+        {
+            editorFlowDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "verification"));
+        }
+        Directory.CreateDirectory(editorFlowDirectory);
+        editorFlowRunId = DateTime.Now.ToString("yyyyMMdd-HHmmss");
+        SessionState.SetBool(EditorFlowSessionKey, true);
+        SessionState.SetString(EditorFlowRunKey, editorFlowRunId);
+        SessionState.SetString(EditorFlowDirectoryKey, editorFlowDirectory);
+        editorFlowActionCaptures.Clear();
+        editorFlowActive = true;
+        editorFlowFinished = false;
+        editorFlowSucceeded = false;
+        editorFlowStage = 100;
+        SessionState.SetInt(EditorFlowStageKey, 100);
+        editorFlowRounds = 0;
+        editorFlowStartCaptured = false;
+        editorFlowMidCaptured = false;
+        editorFlowTrustRequested = false;
+        editorFlowSettlementCaptured = false;
+        editorFlowSettlementClicked = false;
+        editorFlowStarted = EditorApplication.timeSinceStartup;
+        editorFlowNext = editorFlowStarted + 5;
+        EditorApplication.update += EditorSmokeUpdate;
+        Debug.Log("XXF_MJ_EXISTING_BEGIN=" + editorFlowRunId);
+        EditorApplication.isPlaying = true;
+    }
+
+    private static double editorFlowClubEnteredAt;
+    private static string editorFlowAccountFile;
+    private static bool editorFlowRegisteredNew;
+
+    private static string[] LoadSmokeAccount()
+    {
+        editorFlowAccountFile = Path.Combine(editorFlowDirectory, "smoke-account.txt");
+        if (!File.Exists(editorFlowAccountFile))
+        {
+            return null;
+        }
+        string[] parts = File.ReadAllText(editorFlowAccountFile).Trim().Split('|');
+        return parts.Length >= 2 && parts[0].Length > 0 ? parts : null;
+    }
+
+    private static void SaveSmokeAccount(string account, string password)
+    {
+        File.WriteAllText(editorFlowAccountFile, account + "|" + password);
+    }
+
+    /// <summary>
+    /// 统计俱乐部牌桌列表真正显示出来的格子数(排除模板 Item)。
+    /// </summary>
+    private static int CountActiveRoomItems()
+    {
+        GameObject panel = GameObject.Find("ClubRoomPanel");
+        if (panel == null)
+        {
+            return 0;
+        }
+        Transform content = panel.transform.Find("Canvas/ClubRoomScrollView/Viewport/Content");
+        if (content == null)
+        {
+            return 0;
+        }
+        int count = 0;
+        foreach (Transform child in content)
+        {
+            if (child.name == "Item" || !child.gameObject.activeSelf)
+            {
+                continue;
+            }
+            count++;
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// 俱乐部列表里第一个可进入的俱乐部(有 Info_Btn 的正式条目,而不是"加入俱乐部"占位条)。
+    /// </summary>
+    private static Transform FindFirstClubItem()
+    {
+        GameObject panel = GameObject.Find("ClubViewPanel");
+        if (panel == null)
+        {
+            return null;
+        }
+        Transform content = panel.transform.Find("ClubViewScrollView/Viewport/Content");
+        if (content == null)
+        {
+            return null;
+        }
+        foreach (Transform child in content)
+        {
+            if (child.name == "Item" || !child.gameObject.activeSelf)
+            {
+                continue;
+            }
+            Transform info = child.Find("Info_Btn");
+            if (info != null && info.gameObject.activeSelf)
+            {
+                return child;
+            }
+        }
+        return null;
+    }
+
+    private static string ReadChildText(Transform root, string path)
+    {
+        Transform node = root.Find(path);
+        Text text = node != null ? node.GetComponent<Text>() : null;
+        return text != null ? text.text : "";
+    }
+
+    /// <summary>
+    /// 登录已有账号；没有记录过账号时才注册一个新账号并记下来。
+    /// </summary>
+    private static void ExistingClubLogin(double now)
+    {
+        string[] saved = LoadSmokeAccount();
+        if (saved != null)
+        {
+            SetEditorInput("LoginPanel/Login/InputField_Account", saved[0]);
+            SetEditorInput("LoginPanel/Login/InputField_Password", saved[1]);
+            SetEditorToggle("LoginPanel/Login/Toggle_Agree", true);
+            Debug.Log("XXF_MJ_EXISTING_AUTH=login|" + saved[0]);
+            if (!ClickEditorControl("LoginPanel/Login/Button_Login"))
+            {
+                throw new Exception("Login button not clickable");
+            }
+        }
+        else
+        {
+            string account = "zp" + DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            string password = "Zp123456";
+            SetEditorInput("LoginPanel/Login/InputField_Account", account);
+            SetEditorInput("LoginPanel/Login/InputField_Password", password);
+            SetEditorToggle("LoginPanel/Login/Toggle_Agree", true);
+            SaveSmokeAccount(account, password);
+            editorFlowRegisteredNew = true;
+            Debug.Log("XXF_MJ_EXISTING_AUTH=register|" + account);
+            if (!ClickEditorControl("LoginPanel/Login/Button_Regist"))
+            {
+                throw new Exception("Regist button not clickable");
+            }
+        }
+        SetEditorFlowStage(101, now, 4);
     }
 
     private static void EditorSmokeUpdate()
@@ -637,6 +798,101 @@ public static class XxfAndroidBuild
             case 9:
                 UpdateMahjongGame(now);
                 return;
+            // ===== 已有牌桌回归: 登录已有账号 -> 进已有俱乐部 -> 断言牌桌列表非空 =====
+            case 100:
+                if (FindEditorControl("MainPanel/MainHall/Button_Club") != null)
+                {
+                    Debug.Log("XXF_MJ_EXISTING_AUTH=reused-session");
+                    SetEditorFlowStage(101, now, 1);
+                }
+                else if (FindEditorControl("LoginPanel/Login/Button_Login") != null)
+                {
+                    ExistingClubLogin(now);
+                }
+                return;
+            case 101:
+                if (FindEditorControl("MainPanel/MainHall/Button_Club") != null)
+                {
+                    CaptureEditorFlow("e01-main");
+                    if (ClickEditorControl("MainPanel/MainHall/Button_Club"))
+                    {
+                        SetEditorFlowStage(102, now, 3);
+                    }
+                }
+                return;
+            case 102:
+                {
+                    Transform item = FindFirstClubItem();
+                    if (item == null)
+                    {
+                        if (now - editorFlowStarted > 15)
+                        {
+                            if (editorFlowRegisteredNew)
+                            {
+                                // 新注册账号本来就没有俱乐部: 先建一个, 第二轮跑才有"已有俱乐部"可进
+                                SetEditorFlowStage(105, now, 1);
+                            }
+                            else
+                            {
+                                CaptureEditorFlow("e02-club-list-empty");
+                                FinishEditorFlow(false, "俱乐部列表为空: 这个账号没有任何已有俱乐部");
+                            }
+                        }
+                        return;
+                    }
+                    string clubId = ReadChildText(item, "ID_Img/ID_Txt");
+                    string clubName = ReadChildText(item, "Name_Img/Name_Txt");
+                    Debug.Log("XXF_MJ_EXISTING_CLUB=" + clubName + "|" + clubId);
+                    CaptureEditorFlow("e02-club-list");
+                    Transform info = item.Find("Info_Btn");
+                    if (info != null && ClickEditorControl(info.gameObject))
+                    {
+                        SetEditorFlowStage(103, now, 3);
+                    }
+                    return;
+                }
+            case 103:
+                if (GameObject.Find("ClubRoomPanel") != null)
+                {
+                    editorFlowClubEnteredAt = now;
+                    SetEditorFlowStage(104, now, 2);
+                }
+                return;
+            case 105:
+                if (FindEditorControl("ClubViewPanel/Create_Btn") != null && ClickEditorControl("ClubViewPanel/Create_Btn"))
+                {
+                    SetEditorFlowStage(106, now, 2);
+                }
+                return;
+            case 106:
+                if (FindEditorControl("ClubCreatePanel/Create_Btn") != null)
+                {
+                    SetEditorInput("ClubCreatePanel/Name_Input", "已有牌桌验收" + editorFlowRunId);
+                    CaptureEditorFlow("e02b-club-create");
+                    ClickEditorControl("ClubCreatePanel/Create_Btn");
+                    SetEditorFlowStage(103, now, 5);
+                }
+                return;
+            case 104:
+                {
+                    int rooms = CountActiveRoomItems();
+                    if (rooms > 0)
+                    {
+                        Debug.Log("XXF_MJ_EXISTING_ROOMS=" + rooms);
+                        DumpEditorPanelText("ClubRoomPanel", "existing-club");
+                        CaptureEditorFlow("e03-club-room");
+                        FinishEditorFlow(true, "已有俱乐部的牌桌列表正常, 可见牌桌=" + rooms);
+                        return;
+                    }
+                    if (now - editorFlowClubEnteredAt > 25)
+                    {
+                        Debug.Log("XXF_MJ_EXISTING_ROOMS=0");
+                        DumpEditorPanelText("ClubRoomPanel", "existing-club-empty");
+                        CaptureEditorFlow("e03-club-room-empty");
+                        FinishEditorFlow(false, "已有俱乐部进得去, 但牌桌列表为空(可见牌桌=0)");
+                    }
+                    return;
+                }
             case 12:
                 if (GameObject.Find("JunLiMahjongGameEndPanel") != null)
                 {
@@ -984,6 +1240,7 @@ public static class XxfAndroidBuild
     private static void SetEditorFlowStage(int stage, double now, double delay)
     {
         editorFlowStage = stage;
+        SessionState.SetInt(EditorFlowStageKey, stage);
         editorFlowNext = now + delay;
         Debug.Log("XXF_MJ_STAGE=" + stage + "|rounds=" + editorFlowRounds);
     }
