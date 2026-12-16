@@ -117,31 +117,31 @@ public static class XxfIOSPostProcess
         {
             urlTypes = root.CreateArray("CFBundleURLTypes");
         }
-        // 避免重复添加
-        bool exists = false;
+        // 支持逗号/分号/空格分隔的多个 AppID。iOS 的 URL scheme 是安装时由系统读取的，
+        // 运行时无法注册，所以把候选 AppID 全部声明进去，管理后台就能在这些微信应用之间
+        // 来回切换而不用重新出包（运行时实际用哪个仍以服务端 /api/wechat/config 下发为准）。
+        string[] appIds = appId.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+        PlistElementDict wxType = null;
         foreach (PlistElement el in urlTypes.values)
         {
-            if (el is PlistElementDict d && d.values.ContainsKey("CFBundleURLSchemes"))
+            if (el is PlistElementDict d && d.values.ContainsKey("CFBundleURLName")
+                && d["CFBundleURLName"] is PlistElementString n && n.value == "weixin")
             {
-                var arr = d["CFBundleURLSchemes"] as PlistElementArray;
-                if (arr != null)
-                {
-                    foreach (var s in arr.values)
-                    {
-                        if (s is PlistElementString str && str.value == appId)
-                        {
-                            exists = true;
-                        }
-                    }
-                }
+                wxType = d;
+                break;
             }
         }
-        if (!exists)
+        if (wxType == null)
         {
-            PlistElementDict wxType = urlTypes.AddDict();
+            wxType = urlTypes.AddDict();
             wxType.SetString("CFBundleURLName", "weixin");
-            PlistElementArray schemes = wxType.CreateArray("CFBundleURLSchemes");
-            schemes.AddString(appId);
+            wxType.CreateArray("CFBundleURLSchemes");
+        }
+        PlistElementArray schemes = (PlistElementArray)wxType["CFBundleURLSchemes"];
+        foreach (string id in appIds)
+        {
+            AddUniqueString(schemes, id.Trim());
         }
 
         // LSApplicationQueriesSchemes: 追加 weixin / weixinULAPI
