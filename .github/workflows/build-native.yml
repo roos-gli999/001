@@ -165,8 +165,10 @@ jobs:
 
       - name: Build iOS Xcode project
         env:
-          WECHAT_IOS_APPID: ${{ secrets.WECHAT_IOS_APPID }}
-          WECHAT_IOS_UNIVERSAL_LINK: ${{ secrets.WECHAT_IOS_UNIVERSAL_LINK }}
+          # AppID 会写进 Info.plist 的 URL scheme，必须与微信开放平台一致，否则授权回调回不到 App。
+          # AppID 非机密（IPA 内明文可见），直接写死避免 secret 值过期导致 scheme 与开放平台不匹配。
+          WECHAT_IOS_APPID: wx0754417a926b9380
+          WECHAT_IOS_UNIVERSAL_LINK: https://www.vnmstoremall.com/baobao/
         run: |
           echo "使用 Unity: $UNITY_BIN"
           "$UNITY_BIN" -batchmode -nographics -quit \
