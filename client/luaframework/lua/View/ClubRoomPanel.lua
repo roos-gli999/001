@@ -12,6 +12,28 @@ local uiUtils = require "Util.UiUtils"
 local json = require "cjson"
 local luaAppConfig = require "Common.LuaAppConfig"
 
+-- 俱乐部牌桌卡是否使用 custom/tableX.png(写实12座桌图)。原包用的是预制体自带的桌图+按人数显示座位,
+-- 写实桌图会带固定12把椅子,与实际座位数(吓牌/麻将/十三水4人、跑得快3人、豹子12人)对不上,故默认关闭。
+local CLUB_USE_CUSTOM_TABLE_ART = false
+
+-- 原包牌桌图:custom/desk_样式_人数.png,来自原包 amgs 资源包的桌图预制体
+-- (D:\baobao_game\unity\Assets\RefPrefabs\amgs\desk1.prefab,节点名格式 玩法_样式_人数,
+--  图名见 D:\baobao_game\unity\Assets\RefData\amgs.json 的 desk1 树)。原包每种玩法每种人数只有一张桌图。
+-- 玩法↔样式按原包同名图 MD5 逐字节比对确认(不是猜的):
+--   麻将   desk_5_N == mj_N    跑得快 desk_6_N == pdk_N(跑得快只有2/3人图,原包 desk_6_4 缺失)
+--   十三水 desk_2_N == zp_N(纸牌)  吓牌 desk_1_N(原包 2~4 人第1套,无语义命名)
+-- 豹子 12 人:原包桌图最多 10 人(dn_6/8/10),没有 12 人图 → 沿用预制体自带桌图。
+local CLUB_DESK_STYLE = { xiapai = 1, shisanshui = 2, paodekuai = 6, mahjong = 5 }
+
+local function clubApplyDeskArt(img, gameCode, maxP)
+    if not img then return end
+    local style = CLUB_DESK_STYLE[gameCode]
+    local n = tonumber(maxP) or 0
+    if not style or n < 2 or n > 4 then return end -- 原包只出到4人桌,其余沿用预制体桌图
+    uiUtils.SetCustomImage(img, string.format("desk_%d_%d.png", style, n))
+    img.transform.sizeDelta = Vector2(318, 248) -- 原包桌图原始尺寸
+end
+
 local cmd_1097 = require "Network.cmd.1097"
 local cmd_1105 = require "Network.cmd.1105"
 -- local cmd_1107 = require "Network.cmd.1107"
@@ -1348,11 +1370,28 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
     if nil ~= data then
         if data.gameCode == "xiapai" then
+            -- 座位数按原包=该玩法实际人数:吓牌四人桌,十座模板里只取四个对称位(贴合318x248桌图),其余座位隐藏
+            local xpSlots = { 2, 5, 6, 9 }
+            local xpMax = tonumber(data.maxPlayer) or 4
+            if xpMax >= 10 then
+                xpSlots = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }
+            elseif xpMax == 3 then
+                xpSlots = { 1, 5, 6 }
+            elseif xpMax == 2 then
+                xpSlots = { 1, 6 }
+            end
+            local xpKeep = {}
+            for _, v in ipairs(xpSlots) do xpKeep[v] = true end
             for i = 1, 10 do
-                local tab = {}
-                tab.PlayerTf = LuaHelper.FindComponent(go.transform, string.format("XiaPai/Players/Player%d", i), "RectTransform")
-                tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("XiaPai/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
-                table.insert(Players, tab)
+                local playerTf = LuaHelper.FindComponent(go.transform, string.format("XiaPai/Players/Player%d", i), "RectTransform")
+                if xpKeep[i] then
+                    local tab = {}
+                    tab.PlayerTf = playerTf
+                    tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("XiaPai/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
+                    table.insert(Players, tab)
+                else
+                    LuaHelper.SetActive(playerTf, false)
+                end
             end
             local Num_Txt = LuaHelper.FindComponent(go.transform, "XiaPai/Num_Txt", "Text")
             local Player_Txt = LuaHelper.FindComponent(go.transform, "XiaPai/Player_Txt", "Text")
@@ -1366,14 +1405,9 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             LuaHelper.SetActive(ShiSanShui, false)
             LuaHelper.SetActive(Mahjong, false)
 
-            -- 吓牌:牌桌图 + 标题图(custom/ 下自定义图)。显示大小=节点 sizeDelta(宽,高),太小就调大下面数字。
+            -- 吓牌:牌桌图按原包 desk_样式_人数 显示,标题图用 custom/title_xiapai.png
             local xpDesk = LuaHelper.FindComponent(go.transform, "XiaPai/Image_BG", "Image")
-            if xpDesk then
-                uiUtils.SetCustomImage(xpDesk, "table1.png")
-                xpDesk.transform.sizeDelta = Vector2(378, 252) -- 吓牌牌桌图大小
-                CLUB_XPDESK_Y0 = CLUB_XPDESK_Y0 or xpDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
-                xpDesk.transform.anchoredPosition = Vector2(xpDesk.transform.anchoredPosition.x, CLUB_XPDESK_Y0 - 14) -- 牌桌背景下移量:改14(越大越往下)
-            end
+            clubApplyDeskArt(xpDesk, "xiapai", data.maxPlayer)
             local xpName = LuaHelper.FindComponent(go.transform, "XiaPai/Name_Img", "Image")
             if xpName then uiUtils.SetCustomImage(xpName, "title_xiapai.png"); xpName.preserveAspect = true; xpName.transform.sizeDelta = Vector2(160, 38) end -- 吓牌标题图大小(约4.25:1)
 
@@ -1438,14 +1472,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             LuaHelper.SetActive(ShiSanShui, false)
             LuaHelper.SetActive(Mahjong, false)
 
-            -- 豹子牌桌图换成 custom/table3.png(对照吓牌 table1/十三水 table2)
-            local bzDesk = LuaHelper.FindComponent(go.transform, "BaoZi/BaoZi_Obj/Image_BG2", "Image")
-            if bzDesk then
-                uiUtils.SetCustomImage(bzDesk, "table3.png")
-                bzDesk.transform.sizeDelta = Vector2(378, 252) -- 豹子牌桌图大小(与吓牌一致)
-                CLUB_BZDESK_Y0 = CLUB_BZDESK_Y0 or bzDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
-                bzDesk.transform.anchoredPosition = Vector2(bzDesk.transform.anchoredPosition.x, CLUB_BZDESK_Y0 - 14) -- 下移量与吓牌一致
-            end
+            -- 豹子 12 人:原包桌图最多 10 人(dn_6/8/10),没有 12 人图,不换图,沿用预制体自带桌图
         elseif data.gameCode == 'mahjong' then
             for i = 1, 4 do
                 local tab = {}
@@ -1460,6 +1487,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             for i = 2, 4 do
                 local temp = LuaHelper.FindComponent(go.transform, string.format("Mahjong/BG/Image%d_BG", i), "Image")
                 MahjongBGs[i] = temp
+                clubApplyDeskArt(temp, "mahjong", i) -- 麻将桌图按2/3/4人分别用原包 desk_2_N
             end
             ------------------------------------------------------------------------------------------------
             LuaHelper.SetActive(ChuanZhen, false)
@@ -1522,11 +1550,28 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             end
         elseif data.gameCode == 'shisanshui' then
             -- 十三水暂用【同花顺(ShunZi)】牌桌UI布局,以区别于吓牌牌桌(否则所有牌桌看起来一样)
+            -- 座位数按原包=该玩法实际人数:十三水四人桌,十座模板只取四个对称位(贴合318x248桌图),其余座位隐藏
+            local sssSlots = { 2, 5, 6, 9 }
+            local sssMax = tonumber(data.maxPlayer) or 4
+            if sssMax >= 10 then
+                sssSlots = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }
+            elseif sssMax == 3 then
+                sssSlots = { 1, 5, 6 }
+            elseif sssMax == 2 then
+                sssSlots = { 1, 6 }
+            end
+            local sssKeep = {}
+            for _, v in ipairs(sssSlots) do sssKeep[v] = true end
             for i = 1, 10 do
-                local tab = {}
-                tab.PlayerTf = LuaHelper.FindComponent(go.transform, string.format("ShunZi/Players/Player%d", i), "RectTransform")
-                tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("ShunZi/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
-                table.insert(Players, tab)
+                local playerTf = LuaHelper.FindComponent(go.transform, string.format("ShunZi/Players/Player%d", i), "RectTransform")
+                if sssKeep[i] then
+                    local tab = {}
+                    tab.PlayerTf = playerTf
+                    tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("ShunZi/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
+                    table.insert(Players, tab)
+                else
+                    LuaHelper.SetActive(playerTf, false)
+                end
             end
             local Num_Txt = LuaHelper.FindComponent(go.transform, "ShunZi/Num_Txt", "Text")
             local Player_Txt = LuaHelper.FindComponent(go.transform, "ShunZi/Player_Txt", "Text")
@@ -1542,12 +1587,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
             -- 十三水(暂借同花顺布局):牌桌图 + 标题图。显示大小=节点 sizeDelta(宽,高),太小就调大下面数字。
             local sssDesk = LuaHelper.FindComponent(go.transform, "ShunZi/Image_ShunZiBG", "Image")
-            if sssDesk then
-                uiUtils.SetCustomImage(sssDesk, "table2.png")
-                sssDesk.transform.sizeDelta = Vector2(378, 252) -- 十三水牌桌图大小
-                CLUB_SSSDESK_Y0 = CLUB_SSSDESK_Y0 or sssDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
-                sssDesk.transform.anchoredPosition = Vector2(sssDesk.transform.anchoredPosition.x, CLUB_SSSDESK_Y0 - 21) -- 牌桌背景下移量:改14(越大越往下)
-            end
+            clubApplyDeskArt(sssDesk, "shisanshui", data.maxPlayer)
             local sssName = LuaHelper.FindComponent(go.transform, "ShunZi/Name_Img", "Image")
             if sssName then uiUtils.SetCustomImage(sssName, "title_shisanshui.png"); sssName.preserveAspect = true; sssName.transform.sizeDelta = Vector2(130, 35) end -- 十三水标题图大小(约5:1)
 
@@ -1574,15 +1614,23 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             end
         elseif data.gameCode == 'paodekuai' then
             for i = 1, 4 do
-                local tab = {}
-                tab.PlayerTf = LuaHelper.FindComponent(go.transform, string.format("ShengSiDu/Players/Player%d", i), "RectTransform")
-                tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("ShengSiDu/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
+                local playerTf = LuaHelper.FindComponent(go.transform, string.format("ShengSiDu/Players/Player%d", i), "RectTransform")
+                -- 座位数按原包=该玩法实际人数(跑得快3人):不用的座位要显式隐藏,否则露出空头像
+                local keep = false
                 if i == 1 then
-                    table.insert(Players, tab)
+                    keep = true
                 elseif data.maxPlayer == 2 and i == 3 then
-                    table.insert(Players, tab)
+                    keep = true
                 elseif data.maxPlayer == 3 and i ~= 3 then
+                    keep = true
+                end
+                if keep then
+                    local tab = {}
+                    tab.PlayerTf = playerTf
+                    tab.Head_RImg = LuaHelper.FindComponent(go.transform, string.format("ShengSiDu/Players/Player%d/HeadBg_Img/Image_Mask/RawImage_Head", i), "RawImage")
                     table.insert(Players, tab)
+                else
+                    LuaHelper.SetActive(playerTf, false)
                 end
             end
             if data.ruleInfo then
@@ -1598,7 +1646,9 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
                 if txtBaNum then
                     txtBaNum.resizeTextForBestFit = false
                 end
-                txtPlayerNum.text = (data.currentPlayers or 0) .. "/2" -- 跑得快最多2人,固定显示 /2
+                -- 人数上限按房间配置(maxPlayer)显示;跑得快标准为3人,不能写死/2
+                local ssdMax = data.maxPlayer or (data.ruleInfo and data.ruleInfo.playerNum) or 3
+                txtPlayerNum.text = (data.currentPlayers or 0) .. "/" .. tostring(ssdMax)
                 -- 底分显示:选分档(5/10/20等)→显示"底分:5/10/20";选自定义→显示"底分:3分"(英文冒号,与十三水一致)
                 -- 注意:自定义时服务端下发 defineScore="" (空串在lua里是真值),必须额外判空。
                 local scoreTxt = "底分:"
@@ -1642,14 +1692,8 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
             LuaHelper.SetActive(ShiSanShui, false)
             LuaHelper.SetActive(Mahjong, false)
 
-            -- 跑得快牌桌图换成 custom/table4.png(对照吓牌 table1/十三水 table2/豹子 table3)
             local ssdDesk = LuaHelper.FindComponent(go.transform, "ShengSiDu/Bg_Img", "Image")
-            if ssdDesk then
-                uiUtils.SetCustomImage(ssdDesk, "table4.png")
-                ssdDesk.transform.sizeDelta = Vector2(378, 252) -- 与其它三款一致
-                CLUB_SSDDESK_Y0 = CLUB_SSDDESK_Y0 or ssdDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
-                ssdDesk.transform.anchoredPosition = Vector2(ssdDesk.transform.anchoredPosition.x, CLUB_SSDDESK_Y0 - 14)
-            end
+            clubApplyDeskArt(ssdDesk, "paodekuai", data.maxPlayer)
             -- 跑得快标题"跑得快"实际是 Bg_Img 下的 Text 子节点(生死斗预制结构,节点名就叫 Text),
             -- 之前写死 ShengSiDu/Name_Img 找不到→标题一直没动。直接定位它上移。SSD_TITLE_UP 越大越往上。
             local SSD_TITLE_UP = 20
