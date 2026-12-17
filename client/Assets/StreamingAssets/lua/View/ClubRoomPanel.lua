@@ -12,6 +12,10 @@ local uiUtils = require "Util.UiUtils"
 local json = require "cjson"
 local luaAppConfig = require "Common.LuaAppConfig"
 
+-- 俱乐部牌桌卡是否使用 custom/tableX.png(写实12座桌图)。原包用的是预制体自带的桌图+按人数显示座位,
+-- 写实桌图会带固定12把椅子,与实际座位数(吓牌/麻将/十三水4人、跑得快3人、豹子12人)对不上,故默认关闭。
+local CLUB_USE_CUSTOM_TABLE_ART = false
+
 local cmd_1097 = require "Network.cmd.1097"
 local cmd_1105 = require "Network.cmd.1105"
 -- local cmd_1107 = require "Network.cmd.1107"
@@ -1368,7 +1372,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
             -- 吓牌:牌桌图 + 标题图(custom/ 下自定义图)。显示大小=节点 sizeDelta(宽,高),太小就调大下面数字。
             local xpDesk = LuaHelper.FindComponent(go.transform, "XiaPai/Image_BG", "Image")
-            if xpDesk then
+            if CLUB_USE_CUSTOM_TABLE_ART and xpDesk then
                 uiUtils.SetCustomImage(xpDesk, "table1.png")
                 xpDesk.transform.sizeDelta = Vector2(378, 252) -- 吓牌牌桌图大小
                 CLUB_XPDESK_Y0 = CLUB_XPDESK_Y0 or xpDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
@@ -1440,7 +1444,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
             -- 豹子牌桌图换成 custom/table3.png(对照吓牌 table1/十三水 table2)
             local bzDesk = LuaHelper.FindComponent(go.transform, "BaoZi/BaoZi_Obj/Image_BG2", "Image")
-            if bzDesk then
+            if CLUB_USE_CUSTOM_TABLE_ART and bzDesk then
                 uiUtils.SetCustomImage(bzDesk, "table3.png")
                 bzDesk.transform.sizeDelta = Vector2(378, 252) -- 豹子牌桌图大小(与吓牌一致)
                 CLUB_BZDESK_Y0 = CLUB_BZDESK_Y0 or bzDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
@@ -1542,7 +1546,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
             -- 十三水(暂借同花顺布局):牌桌图 + 标题图。显示大小=节点 sizeDelta(宽,高),太小就调大下面数字。
             local sssDesk = LuaHelper.FindComponent(go.transform, "ShunZi/Image_ShunZiBG", "Image")
-            if sssDesk then
+            if CLUB_USE_CUSTOM_TABLE_ART and sssDesk then
                 uiUtils.SetCustomImage(sssDesk, "table2.png")
                 sssDesk.transform.sizeDelta = Vector2(378, 252) -- 十三水牌桌图大小
                 CLUB_SSSDESK_Y0 = CLUB_SSSDESK_Y0 or sssDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
@@ -1598,7 +1602,9 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
                 if txtBaNum then
                     txtBaNum.resizeTextForBestFit = false
                 end
-                txtPlayerNum.text = (data.currentPlayers or 0) .. "/2" -- 跑得快最多2人,固定显示 /2
+                -- 人数上限按房间配置(maxPlayer)显示;跑得快标准为3人,不能写死/2
+                local ssdMax = data.maxPlayer or (data.ruleInfo and data.ruleInfo.playerNum) or 3
+                txtPlayerNum.text = (data.currentPlayers or 0) .. "/" .. tostring(ssdMax)
                 -- 底分显示:选分档(5/10/20等)→显示"底分:5/10/20";选自定义→显示"底分:3分"(英文冒号,与十三水一致)
                 -- 注意:自定义时服务端下发 defineScore="" (空串在lua里是真值),必须额外判空。
                 local scoreTxt = "底分:"
@@ -1644,7 +1650,7 @@ function ClubRoomPanel.SetScrollViewItem(go, data, index)
 
             -- 跑得快牌桌图换成 custom/table4.png(对照吓牌 table1/十三水 table2/豹子 table3)
             local ssdDesk = LuaHelper.FindComponent(go.transform, "ShengSiDu/Bg_Img", "Image")
-            if ssdDesk then
+            if CLUB_USE_CUSTOM_TABLE_ART and ssdDesk then
                 uiUtils.SetCustomImage(ssdDesk, "table4.png")
                 ssdDesk.transform.sizeDelta = Vector2(378, 252) -- 与其它三款一致
                 CLUB_SSDDESK_Y0 = CLUB_SSDDESK_Y0 or ssdDesk.transform.anchoredPosition.y -- 记原始Y(只记一次,防累积下移)
