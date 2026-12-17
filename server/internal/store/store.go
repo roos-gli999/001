@@ -25,6 +25,7 @@ type State struct {
 	Notice     model.NoticeConfig        `json:"notice"`
 	Rules      rules.Config              `json:"rules"`
 	WeChat     model.WeChatConfig        `json:"wechat"`
+	Admin      model.AdminAccount        `json:"admin"`
 }
 
 type Store struct {

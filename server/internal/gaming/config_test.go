@@ -23,7 +23,7 @@ func TestApplyRulesUpdatesGameplay(t *testing.T) {
 	cfg.Games[rules.CodePaodekuai] = &pdk
 
 	mahjong := *cfg.Games[rules.CodeMahjong]
-	mahjong.Mj = &rules.Mj{MaxTai: 6, Fans: map[string]int{"qing_yise": 5}}
+	mahjong.Mj = &rules.Mj{MaxTai: 6, Fans: map[string]int{"qing_yise_wuzi_wuhua": 5}}
 	cfg.Games[rules.CodeMahjong] = &mahjong
 
 	sss := *cfg.Games[rules.CodeShisanshui]
@@ -43,7 +43,7 @@ func TestApplyRulesUpdatesGameplay(t *testing.T) {
 	if pdkBombMult != 3 || pdkSpringMult != 4 {
 		t.Fatalf("pdk mults = %d/%d", pdkBombMult, pdkSpringMult)
 	}
-	if mjMaxTai != 6 || mjFanTable["qing_yise"] != 5 || mjFanTable["ping_hu"] != 1 {
+	if mjMaxTai != 6 || mjFanTable["qing_yise_wuzi_wuhua"] != 5 || mjFanTable["ping_hu"] != 1 {
 		t.Fatalf("mahjong fan table = %v cap=%d", mjFanTable, mjMaxTai)
 	}
 	if sssRules.gun != 3 || sssRules.spYL != 30 || sssRules.head3 != 4 {
@@ -51,5 +51,31 @@ func TestApplyRulesUpdatesGameplay(t *testing.T) {
 	}
 	if rule := ruleFor(rules.CodePaodekuai); rule.difen != 10 || rule.maxPlayer != 3 {
 		t.Fatalf("pdk table rule = %+v", rule)
+	}
+}
+
+// TestMahjongFanDefaultsMatchRules 保证管理后台展示的番项与麻将实现里实际使用的番项逐项一致，
+// 避免后台改了「清一色」而计分用的是另一个键名。
+func TestMahjongFanDefaultsMatchRules(t *testing.T) {
+	mj := rules.Defaults().GameOf(rules.CodeMahjong).Mj
+	if mj == nil {
+		t.Fatal("rules 缺少麻将配置")
+	}
+	if mj.MaxTai != mjMaxTai {
+		t.Fatalf("封顶台数不一致: rules=%d impl=%d", mj.MaxTai, mjMaxTai)
+	}
+	for key, value := range mjFanTable {
+		got, ok := mj.Fans[key]
+		if !ok {
+			t.Fatalf("rules 缺少番项 %s", key)
+		}
+		if got != value {
+			t.Fatalf("番项 %s 不一致: rules=%d impl=%d", key, got, value)
+		}
+	}
+	for key := range mj.Fans {
+		if _, ok := mjFanTable[key]; !ok {
+			t.Fatalf("rules 多出实现未使用的番项 %s", key)
+		}
 	}
 }

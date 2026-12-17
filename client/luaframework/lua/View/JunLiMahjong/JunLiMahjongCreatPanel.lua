@@ -712,28 +712,35 @@ function JunLiMahjongCreatPanel.Http_coroutine(argTable,callFun)
     --local url = string.format("http://%s:7705/mahjong.room.GetGameInfo_createRoomSetting.shtml",AppConst.Host)
     local www = WWW(url)--,from)
     coroutine.www(www)
+    -- Go 后端没有 7705 的老建桌配置接口：请求失败时用本地默认配置继续渲染，
+    -- 否则面板拿不到数据会空白、所有按钮点不动。
+    local msg = nil
     if nil ~= www.error and "" ~= www.error then
         UnityEditorLog(www.error)
         UnityEditorLog("url error :"..url)
     else
-        local msg = json.decode(www.text)
-        UnityEditorLog(string.format("----msg---->:%s",getTableString(msg)))
-        if IsPanelActive("WaitingPanel") then
-            Event.Brocast(GameEvent.CloseUI, "WaitingPanel")
-        end
-        gameData.roomData = msg
-        this.SetData()
-        this.onValueChangedMaGenGang()
+        local pok, decoded = pcall(function() return json.decode(www.text) end)
+        if pok then msg = decoded end
+    end
+    if nil == msg then
+        UnityEditorLog("[Mahjong] 老建桌配置接口不可用，使用本地默认配置")
+        msg = {}
+    end
+    if IsPanelActive("WaitingPanel") then
+        Event.Brocast(GameEvent.CloseUI, "WaitingPanel")
+    end
+    gameData.roomData = msg
+    this.SetData()
+    this.onValueChangedMaGenGang()
 
-        toggleOwner.isOn = true
+    toggleOwner.isOn = true
 
-        if argTable ~= nil and argTable.clubId ~= nil then
-            textOwnerPay.text = "群主付费"
-            clubId = argTable.clubId
-        end
-        if argTable ~= nil and argTable.callFun ~= nil then
-            callFun(msg)
-        end
+    if argTable ~= nil and argTable.clubId ~= nil then
+        textOwnerPay.text = "群主付费"
+        clubId = argTable.clubId
+    end
+    if argTable ~= nil and argTable.callFun ~= nil then
+        callFun(msg)
     end
 end
 

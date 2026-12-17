@@ -50,18 +50,16 @@ func TestClubTableManagement(t *testing.T) {
 	clubID := int64(created.ClubID)
 
 	rooms := readClubRooms(t, ownerConn, clubID, "rooms-1")
-	if len(rooms) != 75 {
-		t.Fatalf("expected 75 default tables, got %d", len(rooms))
+	if len(rooms) != 0 {
+		t.Fatalf("expected no default tables, got %d", len(rooms))
 	}
-	var target clubRoomJSON
-	for _, room := range rooms {
-		if room.GameCode == "xiapai" {
-			target = room
-			break
-		}
-	}
+
+	// 0) 群主新增一张吓牌桌，作为后续改参数/切玩法的对象（牌桌已改为一律手动新增）
+	first := roundTrip(t, ownerConn, "1192", map[string]any{"clubId": clubID, "gameCode": "xiapai"}, "add-first")
+	assertCommandSuccess(t, first, "1192", "add-first")
+	target := clubRoomJSON{RoomID: first.RoomID, RoomSoleID: first.RoomSoleID, GameCode: first.GameCode}
 	if target.RoomSoleID == "" {
-		t.Fatalf("no xiapai table found: %+v", rooms)
+		t.Fatalf("no xiapai table after add: %+v", first)
 	}
 
 	// 1) 群主改牌桌参数与抽水比例
@@ -104,8 +102,8 @@ func TestClubTableManagement(t *testing.T) {
 		t.Fatalf("unexpected add response: %+v", added)
 	}
 	rooms = readClubRooms(t, ownerConn, clubID, "rooms-3")
-	if len(rooms) != 76 {
-		t.Fatalf("expected 76 tables after add, got %d", len(rooms))
+	if len(rooms) != 2 {
+		t.Fatalf("expected 2 tables after add, got %d", len(rooms))
 	}
 	if _, ok := findRoom(rooms, added.RoomSoleID); !ok {
 		t.Fatalf("added table missing from list: %s", added.RoomSoleID)
@@ -122,8 +120,8 @@ func TestClubTableManagement(t *testing.T) {
 	deleted := roundTrip(t, ownerConn, "1193", map[string]any{"clubId": clubID, "roomSoleId": added.RoomSoleID}, "delete-1")
 	assertCommandSuccess(t, deleted, "1193", "delete-1")
 	rooms = readClubRooms(t, ownerConn, clubID, "rooms-4")
-	if len(rooms) != 75 {
-		t.Fatalf("expected 75 tables after delete, got %d", len(rooms))
+	if len(rooms) != 1 {
+		t.Fatalf("expected 1 table after delete, got %d", len(rooms))
 	}
 	if _, ok := findRoom(rooms, added.RoomSoleID); ok {
 		t.Fatalf("deleted table still listed: %s", added.RoomSoleID)

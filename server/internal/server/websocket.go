@@ -242,6 +242,11 @@ func (s *Server) dispatchAuthenticated(account model.PublicUser, command string,
 		input.RoomSoleID, _ = raw["roomSoleId"].(string)
 		input.GameCode, _ = raw["gameCode"].(string)
 		return s.clubs.SaveTable(userID, input)
+	case "1190":
+		// 进入大厅时客户端会查"重连房间信息"(ip/zone/port/roomId/gameId)。
+		// 本服务端的牌局由俱乐部房间票据驱动，没有跨节点重连场景，返回空信息即可；
+		// 缺这个分支客户端每次进大厅都会弹 "unsupported command"。
+		return map[string]any{}, nil
 	case "1192":
 		// 群主添加牌桌。带 roomSoleId 时表示恢复该桌，否则在该玩法下追加新桌。
 		var input struct {

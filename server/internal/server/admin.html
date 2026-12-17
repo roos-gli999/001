@@ -52,17 +52,40 @@
   .modal .field label { color:var(--muted); font-size:12px; }
   .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
   .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:10px; color:var(--muted); }
+  .login-mask { position:fixed; inset:0; background:rgba(8,12,20,.9); display:flex; align-items:center; justify-content:center; z-index:300; }
+  .login-mask.hide { display:none; }
+  .login-card { width:min(340px,92vw); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+  .login-card h2 { margin:0 0 4px; font-size:17px; }
+  .login-card .field { display:flex; flex-direction:column; gap:4px; }
+  .login-card .field label { font-size:12px; color:var(--muted); }
+  .login-card input { padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#121722; color:var(--text); }
+  .login-card button { padding:9px; border-radius:8px; border:0; background:var(--accent); color:#08111c; font-weight:600; cursor:pointer; }
+  .login-msg { min-height:16px; font-size:12px; }
+  .login-msg.err { color:#ff6b6b; }
+  header .auth { display:flex; gap:8px; align-items:center; }
+  header .auth.hide { display:none; }
 </style>
 </head>
 <body>
 <header>
   <h1>喜相逢管理后台</h1>
-  <div class="auth">
-    <input id="token" type="password" placeholder="管理密钥" autocomplete="current-password">
-    <button id="connect">连接</button>
-    <span id="status">填入管理密钥后点击「连接」。</span>
+  <div class="auth hide" id="authBox">
+    <span id="whoami">-</span>
+    <button id="btnPassword">修改密码</button>
+    <button id="btnLogout">退出</button>
+    <span id="status"></span>
   </div>
 </header>
+
+<div class="login-mask" id="loginMask">
+  <form class="login-card" id="loginForm">
+    <h2>管理后台登录</h2>
+    <div class="field"><label>用户名</label><input id="loginUser" value="admin" autocomplete="username"></div>
+    <div class="field"><label>密码</label><input id="loginPwd" type="password" autocomplete="current-password"></div>
+    <button type="submit">登录</button>
+    <div class="login-msg" id="loginMsg"></div>
+  </form>
+</div>
 
 <div class="layout">
   <nav id="nav">
@@ -186,7 +209,6 @@ const API = {
   notice: "/api/admin/notice"
 };
 const statusEl = document.getElementById("status");
-const tokenEl = document.getElementById("token");
 const PLATFORMS = [["android", "安卓（Android）"], ["ios", "iOS"], ["web", "H5 / Web"]];
 const GAMES = ["xiapai", "baozi", "paodekuai", "mahjong", "shisanshui"];
 const LABELS = {
@@ -201,8 +223,15 @@ const LABELS = {
   supremeDragon: "至尊青龙", dragon: "一条龙", royal: "十二皇族", threeStraightFlush: "三同花顺", threeBombs: "三套炸弹",
   allBig: "全大", allSmall: "全小", sameColor: "凑一色", fourTriples: "四套三条", fivePairsTriple: "五对三条",
   sixPairs: "六对半", threeFlush: "三同花", threeStraight: "三顺子",
-  duidui_hu: "对对胡", ping_hu: "平胡", dong_ke: "东风刻", zfb_ke: "箭刻",
-  qing_yise: "清一色", hun_yise: "混一色", wu_cai: "无财神", gang_kai: "杠上开花"
+  hua_tai: "每朵花（台）", peng_peng: "碰碰胡", ping_hu: "平胡", bai_liu: "百六",
+  qing_yise_youzi_youhua: "清一色·有字有花", qing_yise_youzi_wuhua: "清一色·有字无花",
+  qing_yise_youhua_wuzi: "清一色·有花无字", qing_yise_wuzi_wuhua: "清一色·无字无花",
+  men_qing: "门清", da_san_yuan: "大三元", da_si_xi: "大四喜",
+  honor_zhong: "红中刻", honor_fa: "发财刻", honor_bai: "白板刻",
+  honor_dong: "东风刻", honor_nan: "南风刻", honor_xi: "西风刻", honor_bei: "北风刻",
+  gang_kai: "杠上开花", hai_di: "海底捞月", qiang_gang: "抢杠胡", zi_mo: "自摸",
+  lian_zhuang: "连庄（每连一台）", tian_hu: "天胡", di_hu: "地胡",
+  zhuang_multiplier: "庄家倍数", ming_gang_score: "明杠（分）", an_gang_score: "暗杠（分）"
 };
 let rulesModel = null, wechatModel = null, noticeModel = null, currentClubId = 0;
 
@@ -220,10 +249,14 @@ function fmtTime(v) {
 async function request(method, url, body) {
   const res = await fetch(url, {
     method,
-    headers: { "Content-Type": "application/json", "X-Admin-Token": tokenEl.value.trim() },
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body)
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && url.indexOf("/api/admin/login") < 0 && url.indexOf("/api/admin/") === 0) {
+    showLogin();
+  }
   if (!res.ok || (data.code !== 0 && data.code !== undefined)) {
     throw new Error(data.error || data.msg || ("请求失败 " + res.status));
   }
@@ -238,13 +271,66 @@ function switchTab(name) {
   document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === name));
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + name));
 }
-document.getElementById("connect").onclick = async () => {
+// ---------- 登录 ----------
+const loginMask = document.getElementById("loginMask");
+const authBox = document.getElementById("authBox");
+const loginMsg = document.getElementById("loginMsg");
+const whoamiEl = document.getElementById("whoami");
+
+function showLogin() {
+  loginMask.classList.remove("hide");
+  authBox.classList.add("hide");
+}
+async function enterConsole(username) {
+  loginMask.classList.add("hide");
+  authBox.classList.remove("hide");
+  whoamiEl.textContent = "账号：" + username;
+  say("配置加载中…");
+  await Promise.all([loadClubs(), loadRules(), loadWechat(), loadNotice()]);
+  say("已登录，配置已加载。", "ok");
+}
+document.getElementById("loginForm").onsubmit = async ev => {
+  ev.preventDefault();
+  loginMsg.textContent = "登录中…";
+  loginMsg.className = "login-msg";
   try {
-    say("连接中…");
-    localStorage.setItem("xxf-admin-token", tokenEl.value.trim());
-    await Promise.all([loadClubs(), loadRules(), loadWechat(), loadNotice()]);
-    say("已连接，配置已加载。", "ok");
-  } catch (e) { say("连接失败：" + e.message, "err"); }
+    const username = document.getElementById("loginUser").value.trim();
+    await request("POST", "/api/admin/login", {
+      username: username,
+      password: document.getElementById("loginPwd").value
+    });
+    document.getElementById("loginPwd").value = "";
+    loginMsg.textContent = "";
+    await enterConsole(username);
+  } catch (e) {
+    loginMsg.textContent = e.message;
+    loginMsg.className = "login-msg err";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  try { await request("POST", "/api/admin/logout", {}); } catch (e) { /* 忽略 */ }
+  showLogin();
+};
+document.getElementById("btnPassword").onclick = () => {
+  openModal(
+    '<h3>修改密码</h3>' +
+    '<div class="field"><label>原密码</label><input id="pwdOld" type="password"></div>' +
+    '<div class="field"><label>新密码（至少 6 位）</label><input id="pwdNew" type="password"></div>' +
+    '<div class="actions"><button id="pwdCancel">取消</button><button id="pwdSave">保存</button></div>',
+    () => {
+      document.getElementById("pwdCancel").onclick = closeModal;
+      document.getElementById("pwdSave").onclick = async () => {
+        try {
+          await request("POST", "/api/admin/password", {
+            oldPassword: document.getElementById("pwdOld").value,
+            newPassword: document.getElementById("pwdNew").value
+          });
+          closeModal();
+          say("密码已修改。", "ok");
+        } catch (e) { alert(e.message); }
+      };
+    }
+  );
 };
 
 // ---------- 通用弹窗 ----------
@@ -420,6 +506,7 @@ function renderTables(tables) {
 }
 function openTableEditor(table) {
   const t = table || { roomSoleId: "", roomId: "", gameCode: "xiapai", enabled: true, maxPlayer: 4, rate: 0 };
+  const r = t.rule || t.Rule || {};
   openModal(
     '<h3>牌桌配置</h3>' +
     modalField("teSole", "牌桌标识（俱乐部ID-玩法-桌号）", t.roomSoleId, "text", currentClubId + "-xiapai-1") +
@@ -427,12 +514,23 @@ function openTableEditor(table) {
     modalField("teRoom", "房号（可空）", t.roomId || "") +
     modalField("teMax", "最大人数", t.maxPlayer, "number") +
     modalField("teRate", "抽水比例（0~1，如 0.07）", t.rate, "number") +
+    modalField("teDifen", "底分（吓牌/麻将/跑得快用 difen，豹子/十三水用 baseScore，留空则用玩法默认）", r.difen != null ? r.difen : (r.baseScore != null ? r.baseScore : ""), "number") +
+    modalField("teBaNum", "把数/局数封顶（留空则用玩法默认）", r.baNum != null ? r.baNum : "", "number") +
     '<div class="field"><label><input type="checkbox" id="teEnabled" ' + (t.enabled ? "checked" : "") + '> 启用</label></div>' +
     '<div class="actions"><button class="ghost" id="teCancel">取消</button><button id="teOk">保存</button></div>',
     () => {
       document.getElementById("teCancel").onclick = closeModal;
       document.getElementById("teOk").onclick = async () => {
         try {
+          const rule = Object.assign({}, r);
+          const difenStr = document.getElementById("teDifen").value.trim();
+          if (difenStr !== "") {
+            const d = Number(difenStr);
+            rule.difen = d;
+            rule.baseScore = d;
+          }
+          const baNumStr = document.getElementById("teBaNum").value.trim();
+          if (baNumStr !== "") { rule.baNum = Number(baNumStr); }
           await request("POST", API.clubTable, {
             clubId: currentClubId,
             roomSoleId: document.getElementById("teSole").value.trim(),
@@ -440,6 +538,7 @@ function openTableEditor(table) {
             roomId: document.getElementById("teRoom").value.trim(),
             maxPlayer: Number(document.getElementById("teMax").value || 0),
             rate: Number(document.getElementById("teRate").value || 0),
+            rule: rule,
             enabled: document.getElementById("teEnabled").checked
           });
           closeModal();
@@ -740,8 +839,14 @@ document.getElementById("noticeSave").onclick = async () => {
 };
 
 // ---------- 初始化 ----------
-tokenEl.value = localStorage.getItem("xxf-admin-token") || "";
-if (tokenEl.value) document.getElementById("connect").click();
+(async () => {
+  try {
+    const data = await request("GET", "/api/admin/session");
+    await enterConsole(data.username || "admin");
+  } catch (e) {
+    showLogin();
+  }
+})();
 </script>
 </body>
 </html>

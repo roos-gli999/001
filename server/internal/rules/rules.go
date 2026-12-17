@@ -87,8 +87,15 @@ func Defaults() Config {
 			Code: CodeMahjong, Name: "麻将", MaxPlayer: 4, StartNum: 4, CardNum: 13,
 			Difen: 1, BaNum: 8, MinBet: 1, MaxBet: 5,
 			Mj: &Mj{MaxTai: 10, Fans: map[string]int{
-				"duidui_hu": 1, "ping_hu": 1, "dong_ke": 2, "zfb_ke": 1,
-				"qing_yise": 3, "hun_yise": 1, "wu_cai": 1, "gang_kai": 1,
+				"hua_tai": 1, "peng_peng": 2, "ping_hu": 1, "bai_liu": 6,
+				"qing_yise_youzi_youhua": 6, "qing_yise_youzi_wuhua": 12,
+				"qing_yise_youhua_wuzi": 13, "qing_yise_wuzi_wuhua": 24,
+				"men_qing": 1, "da_san_yuan": 8, "da_si_xi": 16,
+				"honor_zhong": 2, "honor_fa": 2, "honor_bai": 2,
+				"honor_dong": 1, "honor_nan": 1, "honor_xi": 1, "honor_bei": 1,
+				"gang_kai": 2, "hai_di": 2, "qiang_gang": 2, "zi_mo": 1,
+				"lian_zhuang": 1, "tian_hu": 8, "di_hu": 8,
+				"zhuang_multiplier": 2, "ming_gang_score": 1, "an_gang_score": 2,
 			}},
 		},
 		CodeShisanshui: {
@@ -175,6 +182,7 @@ func keepGame(game, def *Game) {
 				game.Mj.Fans[key] = 0
 			}
 		}
+		pruneKeys(game.Mj.Fans, def.Mj.Fans)
 	case CodeShisanshui:
 		if game.Sss == nil {
 			game.Sss = def.Sss
@@ -191,6 +199,7 @@ func keepGame(game, def *Game) {
 				game.Sss.Waters[key] = 0
 			}
 		}
+		pruneKeys(game.Sss.Waters, def.Sss.Waters)
 		if game.Sss.Specials == nil {
 			game.Sss.Specials = map[string]int{}
 		}
@@ -201,6 +210,17 @@ func keepGame(game, def *Game) {
 			if game.Sss.Specials[key] < 0 {
 				game.Sss.Specials[key] = 0
 			}
+		}
+		pruneKeys(game.Sss.Specials, def.Sss.Specials)
+	}
+}
+
+// pruneKeys 删掉默认表里不存在的键（历史遗留的旧番项/水数），
+// 保证后台展示的每一项都是实现真正会读取的参数。
+func pruneKeys(target, defaults map[string]int) {
+	for key := range target {
+		if _, ok := defaults[key]; !ok {
+			delete(target, key)
 		}
 	}
 }

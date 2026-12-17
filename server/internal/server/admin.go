@@ -94,6 +94,10 @@ func trimApp(app model.WeChatApp) model.WeChatApp {
 }
 
 func (s *Server) adminAuthorized(r *http.Request) bool {
+	// 已登录的会话优先；同时保留 X-Admin-Token，便于脚本/运维直接调用。
+	if _, ok := s.adminSessionUser(r); ok {
+		return true
+	}
 	if s.adminToken == "" {
 		return false
 	}

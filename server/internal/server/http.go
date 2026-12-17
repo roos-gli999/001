@@ -72,7 +72,7 @@ func New(
 			clubs.AddRake(clubID, amount)
 		}
 	})
-	return &Server{
+	s := &Server{
 		auth:       tokens,
 		users:      users,
 		notices:    notices,
@@ -84,6 +84,8 @@ func New(
 		hub:        hub,
 		rooms:      rooms,
 	}
+	s.ensureAdminAccount()
+	return s
 }
 
 func (s *Server) Handler() http.Handler {
@@ -96,6 +98,10 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("/api/notice", allowMethod(http.MethodGet, s.handleNotice))
 	mux.HandleFunc("/healthz", allowMethod(http.MethodGet, s.handleHealth))
 	mux.HandleFunc("/admin", s.handleAdminPage)
+	mux.HandleFunc("/api/admin/login", allowMethod(http.MethodPost, s.handleAdminLogin))
+	mux.HandleFunc("/api/admin/logout", allowMethod(http.MethodPost, s.handleAdminLogout))
+	mux.HandleFunc("/api/admin/session", allowMethod(http.MethodGet, s.handleAdminSession))
+	mux.HandleFunc("/api/admin/password", allowMethod(http.MethodPost, s.handleAdminPassword))
 	mux.HandleFunc("/api/admin/rules", s.handleAdminRules)
 	mux.HandleFunc("/api/admin/wechat", s.handleAdminWeChat)
 	mux.HandleFunc("/api/admin/clubs", s.handleAdminClubs)

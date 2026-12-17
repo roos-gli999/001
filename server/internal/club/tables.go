@@ -303,7 +303,15 @@ func (s *Service) TableOfRoom(clubID int64, roomID string) (model.ClubTable, boo
 			return
 		}
 		for _, candidate := range club.Tables {
-			if candidate.Enabled && candidate.RoomID == roomID {
+			if !candidate.Enabled {
+				continue
+			}
+			// 房号可能是在列表接口里按「玩法前缀 + 标准房号」补出来的，这里用同一规则比较。
+			id := candidate.RoomID
+			if id == "" {
+				id = gameRoomPrefix[candidate.GameCode] + s.roomIDForSoleID(club, candidate.RoomSoleID)
+			}
+			if id == roomID {
 				table = candidate
 				found = true
 				return
@@ -319,6 +327,15 @@ func (s *Service) TableOfRoom(clubID int64, roomID string) (model.ClubTable, boo
 		}
 	})
 	return table, found
+}
+
+// gameRoomPrefix 与 game 服务下发的 room_id_prefix 保持一致：客户端用房号前缀识别玩法。
+var gameRoomPrefix = map[string]string{
+	"xiapai":     "1",
+	"baozi":      "28",
+	"mahjong":    "29",
+	"shisanshui": "31",
+	"paodekuai":  "32",
 }
 
 // roomIDForSoleID 计算一张牌桌的房号：标准桌按玩法分组算，追加桌沿用已有 RoomID。

@@ -489,6 +489,7 @@ function ClubViewPanel.Callback1158(msg)
 				tab.gameCode = msg.gameCode
 				tab.clubId = msg.clubId
 				tab.callFun = callFun
+				tab.canManage = true--已确认 clubPost==2 群主,允许在此新增牌桌
 				Event.Brocast(GameEvent.ShowUI,"ClubWhichGamePanel",tab);
 			end
 		end

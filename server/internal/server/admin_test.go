@@ -3,6 +3,7 @@ package server
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -77,7 +78,7 @@ func TestAdminRulesAPI(t *testing.T) {
 	baozi.Baozi = &rules.Baozi{LeopardMult: 5, NineMult: 4, NormalMult: 1, BuyRate: 2, BankerCanBuy: true}
 	next.Games[rules.CodeBaozi] = &baozi
 	mahjong := *next.Games[rules.CodeMahjong]
-	mahjong.Mj = &rules.Mj{MaxTai: 8, Fans: map[string]int{"ping_hu": 2, "qing_yise": 4}}
+	mahjong.Mj = &rules.Mj{MaxTai: 8, Fans: map[string]int{"ping_hu": 2, "qing_yise_wuzi_wuhua": 4}}
 	next.Games[rules.CodeMahjong] = &mahjong
 
 	body, err := json.Marshal(next)
@@ -108,11 +109,11 @@ func TestAdminRulesAPI(t *testing.T) {
 		t.Fatalf("baozi difen after save = %d", got)
 	}
 	// 只提交了麻将两个番项，其余番项应被默认值补齐
-	if got := reloaded.Games[rules.CodeMahjong].Mj.Fans["qing_yise"]; got != 4 {
-		t.Fatalf("mahjong qing_yise = %d", got)
+	if got := reloaded.Games[rules.CodeMahjong].Mj.Fans["qing_yise_wuzi_wuhua"]; got != 4 {
+		t.Fatalf("mahjong qing_yise_wuzi_wuhua = %d", got)
 	}
-	if got := reloaded.Games[rules.CodeMahjong].Mj.Fans["duidui_hu"]; got != 1 {
-		t.Fatalf("mahjong duidui_hu should fall back to default, got %d", got)
+	if got := reloaded.Games[rules.CodeMahjong].Mj.Fans["peng_peng"]; got != 2 {
+		t.Fatalf("mahjong peng_peng should fall back to default, got %d", got)
 	}
 	environment.data.View(func(state *store.State) {
 		if state.Rules.Games[rules.CodeBaozi].Baozi.LeopardMult != 5 {
@@ -171,4 +172,71 @@ func mustJSON(t *testing.T, value any) []byte {
 		t.Fatal(err)
 	}
 	return encoded
+}
+
+// TestAdminLogin 验证账号密码登录、会话 Cookie 访问后台接口、错误密码拒绝与修改密码后重新登录。
+func TestAdminLogin(t *testing.T) {
+	environment := newTestEnvironment(t)
+	client := environment.server.Client()
+
+	login := func(password string) (*http.Response, *http.Cookie) {
+		payload := mustJSON(t, map[string]string{"username": "admin", "password": password})
+		response, err := client.Post(environment.baseURL+"/api/admin/login", "application/json", bytes.NewReader(payload))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer response.Body.Close()
+		io.Copy(io.Discard, response.Body)
+		cookies := response.Cookies()
+		if len(cookies) == 0 {
+			return response, nil
+		}
+		return response, cookies[0]
+	}
+
+	if response, cookie := login("wrong-password"); response.StatusCode != http.StatusUnauthorized || cookie != nil {
+		t.Fatalf("错误密码应 401 且不下发会话: status=%d cookie=%v", response.StatusCode, cookie)
+	}
+
+	response, cookie := login("xxf123456")
+	if response.StatusCode != http.StatusOK || cookie == nil {
+		t.Fatalf("正确密码登录失败: status=%d", response.StatusCode)
+	}
+
+	request, err := http.NewRequest(http.MethodGet, environment.baseURL+"/api/admin/rules", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.AddCookie(cookie)
+	authed, err := client.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer authed.Body.Close()
+	if authed.StatusCode != http.StatusOK {
+		t.Fatalf("携带会话读取配置失败: status=%d", authed.StatusCode)
+	}
+
+	change := mustJSON(t, map[string]string{"oldPassword": "xxf123456", "newPassword": "xxf987654"})
+	request, err = http.NewRequest(http.MethodPost, environment.baseURL+"/api/admin/password", bytes.NewReader(change))
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.AddCookie(cookie)
+	changed, err := client.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	changed.Body.Close()
+	if changed.StatusCode != http.StatusOK {
+		t.Fatalf("修改密码失败: status=%d", changed.StatusCode)
+	}
+
+	if response, _ := login("xxf123456"); response.StatusCode != http.StatusUnauthorized {
+		t.Fatalf("旧密码应失效: status=%d", response.StatusCode)
+	}
+	if response, _ := login("xxf987654"); response.StatusCode != http.StatusOK {
+		t.Fatalf("新密码应可登录: status=%d", response.StatusCode)
+	}
 }

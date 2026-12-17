@@ -39,6 +39,7 @@ local clubId;
 local gameCode;
 local roomSoleId;
 local mergeFlag;-- = msg.mergeFlag
+local canManage;-- 群主从俱乐部详情页进来(无 roomSoleId)时,也允许添加新牌桌
 
 ClubWhichGamePanel = {};
 local this = ClubWhichGamePanel;
@@ -158,16 +159,20 @@ function ClubWhichGamePanel.ShowViewByArgs(argTable)
 		if nil ~= argTable.mergeFlag then
 			mergeFlag = argTable.mergeFlag
 		end
+		if nil ~= argTable.canManage then
+			canManage = argTable.canManage
+		end
 	end
 	this.ApplyDesiredLayout()
-	-- 群主牌桌管理: 只有"牌桌设置"入口(带 roomSoleId)才显示添加/删除牌桌按钮。
+	-- 群主牌桌管理:"牌桌设置"入口(带 roomSoleId)可增可删;俱乐部详情页群主入口(无 roomSoleId)只能新增。
 	this.EnsureTableManageButtons()
-	local canManageTable = (nil ~= roomSoleId)
+	local canAddTable = (nil ~= roomSoleId) or (true == canManage)
+	local canDelTable = (nil ~= roomSoleId)
 	if nil ~= AddTable_Btn then
-		LuaHelper.SetActive(AddTable_Btn, canManageTable)
+		LuaHelper.SetActive(AddTable_Btn, canAddTable)
 	end
 	if nil ~= DelTable_Btn then
-		LuaHelper.SetActive(DelTable_Btn, canManageTable)
+		LuaHelper.SetActive(DelTable_Btn, canDelTable)
 	end
 end
 

@@ -115,12 +115,18 @@ func (s *Service) List(userID int64) []model.ClubListItem {
 					playerNum++
 				}
 			}
+			roomSize := 0
+			for _, table := range club.Tables {
+				if table.Enabled {
+					roomSize++
+				}
+			}
 			items = append(items, model.ClubListItem{
 				ID:        club.ID,
 				ClubName:  club.Name,
 				ClubIcon:  club.Icon,
 				PlayerNum: playerNum,
-				RoomSize:  len(clubRoomGames) * clubRoomsPerGame,
+				RoomSize:  roomSize,
 				OwnerID:   club.OwnerID,
 				OwnerName: owner.NickName,
 				OwnerHead: owner.Head,
@@ -327,49 +333,33 @@ func (s *Service) Rooms(userID, clubID int64) (string, error) {
 	for _, game := range gameList {
 		byCode[game.code] = game
 	}
+	var club model.Club
 	var tables map[string]model.ClubTable
 	s.store.View(func(state *store.State) {
-		if club, ok := state.Clubs[idKey(clubID)]; ok {
-			tables = club.Tables
+		if target, ok := state.Clubs[idKey(clubID)]; ok {
+			club = target
+			tables = target.Tables
 		}
 	})
-	rooms := make([]map[string]any, 0, len(gameList)*clubRoomsPerGame)
-	for gameIndex, game := range gameList {
-		for index := 1; index <= clubRoomsPerGame; index++ {
-			soleID := standardSoleID(clubID, game.code, index)
-			code, maxPlayer, rule := game.code, game.maxPlayer, game.rule
-			rate := 0.0
-			if table, ok := tables[soleID]; ok {
-				if !table.Enabled {
-					continue
-				}
-				if target, ok := byCode[table.GameCode]; ok {
-					code, maxPlayer = target.code, target.maxPlayer
-					rule = target.rule
-				}
-				rule = tableRuleWithDefaults(rule, table.Rule)
-				rate = table.Rate
-			} else {
-				rule = tableRuleWithDefaults(rule, nil)
-			}
-			rooms = append(rooms, clubRoomEntry(clubID, standardRoomID(clubID, gameIndex, index), soleID, code, maxPlayer, rule, rate))
-		}
-	}
-	// 追加牌桌（"添加牌桌"）不在默认 15 桌分组里，按 roomId 追加到列表末尾。
-	extra := tablesOf(model.Club{Tables: tables})
-	for _, table := range extra {
-		if !table.Enabled || table.RoomID == "" {
-			continue
-		}
-		if _, _, ok := slotOfRoomID(clubID, table.RoomID); ok {
+	// 牌桌全部由俱乐部创建人手动新增，不再预置默认桌：只返回 club.Tables 里真实存在且启用的桌。
+	rooms := make([]map[string]any, 0, len(tables))
+	for _, table := range tablesOf(model.Club{Tables: tables}) {
+		if !table.Enabled {
 			continue
 		}
 		game, ok := byCode[table.GameCode]
 		if !ok {
 			continue
 		}
+		roomID := table.RoomID
+		if roomID == "" {
+			// 后台新增牌桌时可能没填房号，这里按牌桌标识补一个，避免牌桌列表把它过滤掉。
+			// 客户端靠房号前缀识别玩法（1008 下发的 room_id_prefix），所以必须带玩法前缀，
+			// 否则麻将桌会被客户端当成吓牌，进房后加载成吓牌场景。
+			roomID = gameRoomPrefix[table.GameCode] + s.roomIDForSoleID(club, table.RoomSoleID)
+		}
 		rule := tableRuleWithDefaults(game.rule, table.Rule)
-		rooms = append(rooms, clubRoomEntry(clubID, table.RoomID, table.RoomSoleID, game.code, game.maxPlayer, rule, table.Rate))
+		rooms = append(rooms, clubRoomEntry(clubID, roomID, table.RoomSoleID, game.code, game.maxPlayer, rule, table.Rate))
 	}
 	contents, err := json.Marshal(rooms)
 	return string(contents), err

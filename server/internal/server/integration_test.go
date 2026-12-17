@@ -180,7 +180,7 @@ func TestWebSocketLobbyAndClubFlow(t *testing.T) {
 	}
 	listed := roundTrip(t, connection, "1103", nil, "list-1")
 	assertCommandSuccess(t, listed, "1103", "list-1")
-	if len(listed.Items) != 1 || listed.Items[0].ID != int64(created.ClubID) || listed.Items[0].ClubName != "本地俱乐部" || listed.Items[0].OwnerName != "alice" || listed.Items[0].PlayerNum != 1 || listed.Items[0].RoomSize != 75 {
+	if len(listed.Items) != 1 || listed.Items[0].ID != int64(created.ClubID) || listed.Items[0].ClubName != "本地俱乐部" || listed.Items[0].OwnerName != "alice" || listed.Items[0].PlayerNum != 1 || listed.Items[0].RoomSize != 0 {
 		t.Fatalf("unexpected club list: %+v", listed.Items)
 	}
 	info := roundTrip(t, connection, "1158", map[string]any{"clubId": created.ClubID}, "info-1")
@@ -223,47 +223,8 @@ func TestWebSocketLobbyAndClubFlow(t *testing.T) {
 		MaxPlayer      int    `json:"maxPlayer"`
 		RuleInfo       string `json:"ruleInfo"`
 	}
-	if err := json.Unmarshal([]byte(rooms.ClubRooms), &roomItems); err != nil || len(roomItems) != 75 {
+	if err := json.Unmarshal([]byte(rooms.ClubRooms), &roomItems); err != nil || len(roomItems) != 0 {
 		t.Fatalf("unexpected club rooms: %s, err=%v", rooms.ClubRooms, err)
-	}
-	roomIDs := make(map[string]bool, len(roomItems))
-	perGame := make(map[string]int, 5)
-	for _, room := range roomItems {
-		var rule map[string]any
-		if room.RoomID == "" || roomIDs[room.RoomID] || room.CurrentPlayers != 0 || json.Unmarshal([]byte(room.RuleInfo), &rule) != nil || len(rule) == 0 {
-			t.Fatalf("unexpected club room: %+v", room)
-		}
-		switch room.GameCode {
-		case "xiapai":
-			if room.MaxPlayer != 4 || rule["baNum"] != float64(8) || rule["difen"] != float64(1) {
-				t.Fatalf("unexpected xiapai room: %+v rule=%v", room, rule)
-			}
-		case "baozi":
-			if room.MaxPlayer != 12 || rule["maxRound"] != float64(8) || rule["baseScore"] != float64(1) {
-				t.Fatalf("unexpected baozi room: %+v rule=%v", room, rule)
-			}
-		case "paodekuai":
-			if room.MaxPlayer != 3 || rule["baNum"] != float64(8) || rule["difen"] != float64(5) || rule["cardNum"] != float64(16) {
-				t.Fatalf("unexpected paodekuai room: %+v rule=%v", room, rule)
-			}
-		case "mahjong":
-			if room.MaxPlayer != 4 || rule["baNum"] != float64(8) || rule["zhangfen"] != float64(1) {
-				t.Fatalf("unexpected mahjong room: %+v rule=%v", room, rule)
-			}
-		case "shisanshui":
-			if room.MaxPlayer != 4 || rule["baNum"] != float64(8) || rule["baseScore"] != float64(1) {
-				t.Fatalf("unexpected shisanshui room: %+v rule=%v", room, rule)
-			}
-		default:
-			t.Fatalf("unexpected game code: %+v", room)
-		}
-		roomIDs[room.RoomID] = true
-		perGame[room.GameCode]++
-	}
-	for _, game := range []string{"xiapai", "baozi", "paodekuai", "mahjong", "shisanshui"} {
-		if perGame[game] != 15 {
-			t.Fatalf("game %s expected 15 rooms, got %d (all=%v)", game, perGame[game], perGame)
-		}
 	}
 	records := roundTrip(t, connection, "1301", map[string]any{"pageNo": 0, "gameCode": "xiapai"}, "records-1")
 	assertCommandSuccess(t, records, "1301", "records-1")
@@ -483,6 +444,10 @@ func TestRoomTicketFlow(t *testing.T) {
 	created := roundTrip(t, connection, "1101", map[string]any{"clubName": "进桌俱乐部"}, "create-1")
 	assertCommandSuccess(t, created, "1101", "create-1")
 	clubID := int64(created.ClubID)
+
+	// 牌桌改为群主手动新增，先加一张再取进桌令牌
+	added := roundTrip(t, connection, "1192", map[string]any{"clubId": clubID, "gameCode": "xiapai"}, "add-1")
+	assertCommandSuccess(t, added, "1192", "add-1")
 
 	listed := roundTrip(t, connection, "1200", map[string]any{"clubId": clubID}, "rooms-1")
 	assertCommandSuccess(t, listed, "1200", "rooms-1")

@@ -3507,6 +3507,34 @@ function ClubRoomPanel.Callback1200(msg)
     -- 缓存全部牌桌,按当前游戏tab过滤后再喂虚拟滚动(回收复用),保持筛选状态
     allClubRooms = tbl or {}
     this.ApplyGameFilter()
+    -- 牌桌改为全部由群主新增后，俱乐部初始化时没有任何牌桌。
+    -- 群主首次进入且列表为空时，自动弹出选玩法面板，否则没有任何入口能建第一张牌桌。
+    if (2 == position) and (nil ~= clubId) and (#allClubRooms == 0) and (not ClubRoomPanel._autoTablePanelShown) then
+        ClubRoomPanel._autoTablePanelShown = true
+        local autoCallFun = function(gameCode)
+            if nil == gameCode then return end
+            local tab = {}
+            tab.gameCode = gameCode
+            tab.clubId = clubId
+            if 'xiapai' == gameCode then
+                Event.Brocast(GameEvent.ShowUI,"XiaPaiCreatePanel",tab)
+            elseif 'baozi' == gameCode then
+                Event.Brocast(GameEvent.ShowUI,"BaoZiCreatePanel",tab)
+            elseif 'mahjong' == gameCode then
+                Event.Brocast(GameEvent.ShowUI,"JunLiMahjongCreatPanel",tab)
+            elseif 'shisanshui' == gameCode then
+                Event.Brocast(GameEvent.ShowUI,"ShiSanShuiCreatePanel",tab)
+            elseif 'paodekuai' == gameCode then
+                Event.Brocast(GameEvent.ShowUI,"ShengSiDuCreatePanel",tab)
+            end
+        end
+        Event.Brocast(GameEvent.ShowUI, "ClubWhichGamePanel", {
+            clubId = clubId,
+            gameCode = "xiapai",
+            callFun = autoCallFun,
+            canManage = true,
+        })
+    end
 end
 
 function ClubRoomPanel.Callback1301(msg)

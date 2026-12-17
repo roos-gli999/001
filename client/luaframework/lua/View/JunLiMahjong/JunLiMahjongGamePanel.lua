@@ -348,12 +348,20 @@ function JunLiMahjongGamePanel.InitPanel()
     listener.onClick = this.OnClickDissolve
 
     variable.imageUnDissolve = LuaHelper.FindComponent(transform, "Image_MenuBG/Image_UnDissolve", "Image")
+    -- 置灰遮罩只做视觉，不吞点击：遮罩与 Image_Dissolve/Image_Return 同级且渲染在上层，
+    -- raycastTarget=true 时会把点击全部吃掉，表现为"解散/离开点不动"。
+    if nil ~= variable.imageUnDissolve then
+        variable.imageUnDissolve.raycastTarget = false
+    end
     
     variable.imageReturn = LuaHelper.FindComponent(transform, "Image_MenuBG/Image_Return", "Image")
     listener = UIEventListener.Get(variable.imageReturn.gameObject)
     listener.onClick = this.OnClickReturn
     
     variable.imageUnReturn = LuaHelper.FindComponent(transform, "Image_MenuBG/Image_UnReturn", "Image")
+    if nil ~= variable.imageUnReturn then
+        variable.imageUnReturn.raycastTarget = false
+    end
 
     variable.imageVoice = LuaHelper.FindComponent(transform, "Image_Voice", "Image")
     listener = UIEventListener.Get(variable.imageVoice.gameObject)
@@ -863,16 +871,13 @@ function JunLiMahjongGamePanel.UpdateDissolveReturnBtn()
     if seatedCount < playerNum then
         allReady = false
     end
+    this.allReadyState = allReady
 
-    if allReady then
-        -- 满员且全部准备：解散亮起，离开置灰
-        LuaHelper.SetActive(variable.imageUnDissolve, false)
-        LuaHelper.SetActive(variable.imageUnReturn, true)
-    else
-        -- 未满员或未全部准备：离开亮起，解散置灰
-        LuaHelper.SetActive(variable.imageUnDissolve, true)
-        LuaHelper.SetActive(variable.imageUnReturn, false)
-    end
+    -- 只让"解散"按条件置灰；"离开"永远可用。
+    -- 机器人在座时服务端一直替它准备，allReady 恒为 true，旧逻辑会把"离开"永久置灰，
+    -- 玩家中途想退桌只能杀进程，再进同一房间就和服务端状态对不上。
+    LuaHelper.SetActive(variable.imageUnDissolve, not allReady)
+    LuaHelper.SetActive(variable.imageUnReturn, false)
 end
 --
 --function JunLiMahjongGamePanel.AAA(msg)
@@ -1862,6 +1867,11 @@ function JunLiMahjongGamePanel.OnClickDissolve(go)
     local round = tonumber(currentRound) or 0
     if round > 0 then
         Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "对局中不能解散"})
+        return
+    end
+    -- 未满员/有人没准备时"解散"是置灰的，点击只提示，不发 1241。
+    if not this.allReadyState then
+        Event.Brocast(GameEvent.ShowUI,"TipPanel",{content = "人未满或未全部准备，不能解散"})
         return
     end
     cmd_1241.request()
@@ -3783,7 +3793,7 @@ function JunLiMahjongGamePanel.Callback_1251(msg)
     tingFun = nil
     gameData.laizi = nil
     LuaHelper.SetActive(variable.imageUnDissolve, false) 
-    LuaHelper.SetActive(variable.imageUnReturn,true)
+    LuaHelper.SetActive(variable.imageUnReturn,false)
     LuaHelper.SetActive(variable.btnShare,false)
     currentRound = msg.currentBaNo
     variable.textRound.text = string.format("局数：%s/%s",tostring(msg.currentBaNo),tostring(gameData.ruleInfo.baNum))
@@ -3817,7 +3827,7 @@ function JunLiMahjongGamePanel.Callback_1251(msg)
     --------------------------------------------------------------------------------
     if 1 == isDissolve then
         LuaHelper.SetActive(variable.imageUnDissolve, true) 
-        LuaHelper.SetActive(variable.imageUnReturn,true)
+        LuaHelper.SetActive(variable.imageUnReturn,false)
     end
 end
 
@@ -5159,7 +5169,7 @@ function JunLiMahjongGamePanel.SetReConnect(msg)
 
     if msg.roomStatus > 1 then 
         LuaHelper.SetActive(variable.imageUnDissolve, false) 
-        LuaHelper.SetActive(variable.imageUnReturn,true)
+        LuaHelper.SetActive(variable.imageUnReturn,false)
     end
 
     LuaHelper.SetActive(variable.imageLaiZi,false)
@@ -5177,7 +5187,7 @@ function JunLiMahjongGamePanel.SetReConnect(msg)
     if msg.roomStatus == 2 then 
         -- msg.CardInfo.others  msg.CardInfo.chupaiUserId    msg.CardInfo.cardPoolSize
         LuaHelper.SetActive(variable.imageUnDissolve, false) 
-        LuaHelper.SetActive(variable.imageUnReturn,true)
+        LuaHelper.SetActive(variable.imageUnReturn,false)
         gameData.IsStartGame = true
         
         if msg.CardInfo.cardPoolSize ~= nil and msg.CardInfo.cardPoolSize ~= 0 then 
@@ -5246,7 +5256,7 @@ function JunLiMahjongGamePanel.SetReConnect(msg)
     --------------------------------------------------------------------------------
     if msg.RoomInfo and msg.RoomInfo.currentBaNo > 0 and 1 == isDissolve then
         LuaHelper.SetActive(variable.imageUnDissolve, true) 
-        LuaHelper.SetActive(variable.imageUnReturn,true)
+        LuaHelper.SetActive(variable.imageUnReturn,false)
     end
 end
 

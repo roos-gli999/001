@@ -708,6 +708,9 @@ func TestMahjongClubRakePersistenceFlow(t *testing.T) {
 	created := roundTrip(t, connection, "1101", map[string]any{"clubName": "麻将抽水验收"}, "rake-create")
 	assertCommandSuccess(t, created, "1101", "rake-create")
 	clubID := int64(created.ClubID)
+	// 牌桌改为群主手动新增，先建一张麻将桌再做抽水验收
+	added := roundTrip(t, connection, "1192", map[string]any{"clubId": clubID, "gameCode": "mahjong"}, "rake-add")
+	assertCommandSuccess(t, added, "1192", "rake-add")
 	rooms := readClubRooms(t, connection, clubID, "rake-rooms")
 	var table clubRoomJSON
 	for _, room := range rooms {

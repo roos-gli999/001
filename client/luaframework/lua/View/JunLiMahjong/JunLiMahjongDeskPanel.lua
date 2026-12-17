@@ -922,7 +922,8 @@ function JunLiMahjongDeskPanel.MoveHand(seat,tbl,bo)
 end
 
 function JunLiMahjongDeskPanel.FindACardFromHand(seat,id)
-    for k,v in pairs(handCardsTbl[seat]) do
+    -- pairs 遍历顺序不稳定，同名牌会随机命中，改成按数组顺序取第一张
+    for k,v in ipairs(handCardsTbl[seat]) do
         if nil ~= v.id and v.id == id then 
             return k
         end
@@ -962,16 +963,28 @@ function JunLiMahjongDeskPanel.SelectCard(id,cardIndex)
         local index = #handCardsTbl[1]
         if id ~= 0 then
             index = this.FindACardFromHand(1,id)
+            -- 麻将同名牌有多张：FindACardFromHand 只会命中第一张，和服务端下发的
+            -- cardIndex 对不上就会反复重排（表现为「牌的位置不正确」刷屏、手牌抖动）。
+            -- 只要服务端下标位置的牌确实是这张，就直接采信 cardIndex。
+            if nil ~= cardIndex and index ~= cardIndex
+                and nil ~= handCardsTbl[1][cardIndex]
+                and handCardsTbl[1][cardIndex].id == id then
+                index = cardIndex
+            end
         end
-        local pos = handCardsTbl[1][index].obj.transform.localPosition + Vector3.New(0,0.3,0)
-        handCardsTbl[1][index].obj.transform.localPosition = pos
+        if nil ~= index and nil ~= handCardsTbl[1][index] then
+            local pos = handCardsTbl[1][index].obj.transform.localPosition + Vector3.New(0,0.3,0)
+            handCardsTbl[1][index].obj.transform.localPosition = pos
+        end
 
         if nil ~= cardIndex then
             if (cardIndex == index) then
                 UnityEditorLog("牌的位置正确")
-            else
-                UnityEditorLog("牌的位置不正确，调整~ cardIndex:"..tostring(cardIndex).." index:"..tostring(index))
+            elseif not this._selectCardRetried then
+                -- 兜底：只重排一次，避免两侧下标语义不一致时无限递归刷屏
+                this._selectCardRetried = true
                 local fun = function()
+                    this._selectCardRetried = false
                     this.SelectCard(id,cardIndex)
                 end
                 this.SynchronizationCard(cardData.Players[1].handCard, 1, fun)

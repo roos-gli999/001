@@ -253,9 +253,11 @@ function Game.OnApplicationPause(pause)
 
 		if backgroundEnterTime > 0 and sleepDuration >= BACKGROUND_LONG_SLEEP_SECONDS then
 			backgroundEnterTime = 0
-			-- 长时间后台：连接早已死，直接走 C# 层完整冷启动(健康忠告→热更检测→重建Lua→静默免登)。
-			-- 不再走 Lua 侧的重连/关面板/清理逻辑(那些依赖 Lua 运行时健康，连接已死时不可靠)。
-			Game.TriggerColdRestart()
+			-- 长时间后台切回：不再做整包冷重启（玩家看到的就是"App 自己退出重启"，牌桌也会丢）。
+			-- 统一走原地重连：连接还活着就直接回原桌，真断了由重连流程接管，失败才回登录页。
+			cancelCircuitBreaker()
+			backgroundReallyOffline = false
+			doResumeReconnect()
 			return
 		end
 		
