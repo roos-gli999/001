@@ -79,6 +79,16 @@ namespace LuaFramework
 			}
 		}
 
+		// 去掉 BOM 与首尾空白, 用于 files.txt 快照比较(两条读取路径对 BOM 处理不一致)
+		private static string NormalizeManifest(string text)
+		{
+			if (string.IsNullOrEmpty(text))
+			{
+				return string.Empty;
+			}
+			return text.TrimStart('\uFEFF').Trim();
+		}
+
 		private IEnumerator CheckBakedChangedThenExtract()
 		{
 			StartupGuard.Stage("校验内置资源快照");
@@ -116,7 +126,9 @@ namespace LuaFramework
 					baked = null;
 				}
 			}
-			if (!string.IsNullOrEmpty(baked) && (string.IsNullOrEmpty(snapshot) || snapshot.Trim() != baked.Trim()))
+			// 注意: files.txt 是带 UTF-8 BOM 的, File.ReadAllText 会剥掉 BOM, 而 UnityWebRequest.downloadHandler.text 会保留,
+			// 直接 Trim 比较永远不相等 -> 每次启动都全量解包(约60s)。这里统一归一化后再比。
+			if (!string.IsNullOrEmpty(baked) && (string.IsNullOrEmpty(snapshot) || NormalizeManifest(snapshot) != NormalizeManifest(baked)))
 			{
 				Debug.Log("[解包] 内置资源与上次解包快照不同(或快照缺失)，重新解包刷新缓存(修复 install -r 旧 lua 陷阱)");
 				StartCoroutine(OnExtractResource());
