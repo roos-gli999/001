@@ -477,6 +477,16 @@ func (s *Server) dispatchClub(account model.PublicUser, command string, payload 
 			return nil, true, err
 		}
 		return map[string]any{}, true, nil
+	case "1177": // 隐藏分数开关
+		var input struct {
+			ClubID         int64 `json:"clubId"`
+			CloseScoreInfo int   `json:"closeScoreInfo"`
+		}
+		if err := decode(&input); err != nil {
+			return nil, true, errInvalidRequest
+		}
+		result, err := s.clubs.SetCloseScoreInfo(userID, input.ClubID, input.CloseScoreInfo)
+		return result, true, err
 	case "1180": // 邀请成员
 		var input struct {
 			ClubID       int64  `json:"clubId"`
@@ -499,6 +509,25 @@ func (s *Server) dispatchClub(account model.PublicUser, command string, payload 
 			return nil, true, errInvalidRequest
 		}
 		result, err := s.clubs.ClubQuery(userID, input.ClubID, input.ToUserID)
+		return result, true, err
+	case "1300": // 客服列表
+		var input struct {
+			ClubID int64 `json:"clubId"`
+		}
+		if err := decode(&input); err != nil {
+			return nil, true, errInvalidRequest
+		}
+		result, err := s.clubs.CustomerService(userID, input.ClubID)
+		return result, true, err
+	case "1302": // 单局回放/战绩详情
+		var input struct {
+			UniqueCode string `json:"uniqueCode"`
+			GameCode   string `json:"gameCode"`
+		}
+		if err := decode(&input); err != nil {
+			return nil, true, errInvalidRequest
+		}
+		result, err := s.clubs.RecordVideoDetail(userID, input.UniqueCode, input.GameCode)
 		return result, true, err
 	}
 	return nil, false, nil

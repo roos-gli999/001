@@ -258,6 +258,7 @@ func (s *Service) SetAdmin(userID int64, isAdmin int, clubManID int64) error {
 // KickMember 处理 1112：cluManId 是操作者，kickUserId 被踢。
 func (s *Service) KickMember(userID, clubID, clubManID, kickUserID int64) error {
 	return s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
 		club, ok := state.Clubs[idKey(clubID)]
 		if !ok {
 			return ErrClubNotFound
@@ -288,6 +289,7 @@ func (s *Service) KickMember(userID, clubID, clubManID, kickUserID int64) error 
 // Dissolve 处理 1111：只有群主能解散。
 func (s *Service) Dissolve(userID, clubID int64) error {
 	return s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
 		club, ok := state.Clubs[idKey(clubID)]
 		if !ok {
 			return ErrClubNotFound
@@ -303,6 +305,7 @@ func (s *Service) Dissolve(userID, clubID int64) error {
 // Quit 处理 1113：群主退出等于解散；其他成员直接移除。
 func (s *Service) Quit(userID, clubID int64) error {
 	return s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
 		club, ok := state.Clubs[idKey(clubID)]
 		if !ok {
 			return ErrClubNotFound
@@ -327,6 +330,7 @@ func (s *Service) TransferOwner(userID, clubID, transferID, clubManID int64) err
 		target = clubManID
 	}
 	return s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
 		club, ok := state.Clubs[idKey(clubID)]
 		if !ok {
 			return ErrClubNotFound
@@ -351,12 +355,41 @@ func (s *Service) TransferOwner(userID, clubID, transferID, clubManID int64) err
 	})
 }
 
+// resolveClubID 兼容客户端部分协议（如 1116 改公告）不带 clubId 的情况：
+// 优先取 "自己当群主" 的俱乐部，其次取自己所在并担任管理员的俱乐部。
+func (s *Service) resolveClubID(state *store.State, userID, clubID int64) int64 {
+	if clubID > 0 {
+		return clubID
+	}
+	fallback := int64(0)
+	for _, club := range state.Clubs {
+		if club.OwnerID == userID {
+			return club.ID
+		}
+		if fallback == 0 {
+			if member, ok := club.Members[idKey(userID)]; ok && member.Status == 1 && member.Position >= 1 {
+				fallback = club.ID
+			}
+		}
+	}
+	if fallback > 0 {
+		return fallback
+	}
+	for _, club := range state.Clubs {
+		if member, ok := club.Members[idKey(userID)]; ok && member.Status == 1 {
+			return club.ID
+		}
+	}
+	return 0
+}
+
 // SetNotice 处理 1116：修改公告。
 func (s *Service) SetNotice(userID, clubID int64, notice string) error {
 	if utf8.RuneCountInString(notice) > 500 || strings.IndexFunc(notice, unicode.IsControl) != -1 {
 		return ErrInvalidInput
 	}
 	return s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
 		club, ok := state.Clubs[idKey(clubID)]
 		if !ok {
 			return ErrClubNotFound
@@ -956,12 +989,16 @@ func (s *Service) RakeRecords(userID, clubID int64, pageNo int) (map[string]any,
 			return
 		}
 		items := make([]map[string]any, 0, len(club.RakeOps))
+		var totalWater int64
 		for index := len(club.RakeOps) - 1; index >= 0; index-- {
 			op := club.RakeOps[index]
 			account := state.Users[idKey(op.UserID)]
+			totalWater += op.Amount
 			items = append(items, map[string]any{
 				"roomId": op.RoomID, "nickName": account.NickName, "beanId": op.UserID,
 				"modifyTime": timeText(op.CreatedAt), "modifyInfo": op.Amount,
+				"modifyNickName": "SYSTEM", "modifyUserId": 0,
+				"beforeModify": 0, "afterModify": op.Amount,
 				"totalWater": op.Amount, "amount": op.Amount,
 			})
 		}
@@ -980,6 +1017,7 @@ func (s *Service) RakeRecords(userID, clubID int64, pageNo int) (map[string]any,
 		}
 		result = map[string]any{
 			"clubId": clubID, "RESULT": toJSON(items[start:end]),
+			"totalWater": totalWater,
 			"pageSize": pageSize, "pageNo": pageNo, "totalPage": totalPage,
 		}
 	})
@@ -1496,6 +1534,94 @@ func stateClubs(s *Service) []model.Club {
 		}
 	})
 	return clubs
+}
+
+// Permission 处理 1178：读取俱乐部权限（目前只有"隐藏分数"）。
+func (s *Service) Permission(userID, clubID int64) (map[string]any, error) {
+	club, ok := s.clubOf(clubID)
+	if !ok {
+		return nil, ErrClubNotFound
+	}
+	if _, ok := memberOf(club, userID); !ok {
+		return nil, ErrNotMember
+	}
+	return map[string]any{"closeScoreInfo": club.CloseScoreInfo}, nil
+}
+
+// SetCloseScoreInfo 处理 1177：俱乐部"隐藏分数"开关。
+func (s *Service) SetCloseScoreInfo(userID, clubID int64, closeScoreInfo int) (map[string]any, error) {
+	var result int
+	err := s.store.Update(func(state *store.State) error {
+		clubID = s.resolveClubID(state, userID, clubID)
+		club, ok := state.Clubs[idKey(clubID)]
+		if !ok {
+			return ErrClubNotFound
+		}
+		current, ok := memberOf(club, userID)
+		if !ok {
+			return ErrNotMember
+		}
+		value := club.CloseScoreInfo
+		if closeScoreInfo >= 0 && (club.OwnerID == userID || current.Position >= 1) {
+			club.CloseScoreInfo = closeScoreInfo
+			value = closeScoreInfo
+			state.Clubs[idKey(clubID)] = club
+		}
+		result = value
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	// 客户端 1178 读 closeScoreInfo，1177 只回 code，这里两个都带上。
+	return map[string]any{"closeScoreInfo": result}, nil
+}
+
+// RecordVideoDetail 处理 1302：按 uniqueCode 查单局回放明细。
+func (s *Service) RecordVideoDetail(userID int64, uniqueCode, gameCode string) (map[string]any, error) {
+	items := make([]map[string]any, 0)
+	s.store.View(func(state *store.State) {
+		for _, record := range state.Records[idKey(userID)] {
+			if uniqueCode != "" && record.UniqueCode != uniqueCode {
+				continue
+			}
+			if gameCode != "" && record.GameCode != gameCode {
+				continue
+			}
+			items = append(items, map[string]any{
+				"id":           len(items) + 1,
+				"currentBaNo":  record.BaNum,
+				"videoContent": "",
+			})
+		}
+	})
+	return map[string]any{"RESULT": toJSON(items)}, nil
+}
+
+// CustomerService 处理 1300：客服列表（俱乐部里没有配置客服时返回空数组，客户端不会报错）。
+func (s *Service) CustomerService(userID, clubID int64) (map[string]any, error) {
+	items := make([]map[string]any, 0)
+	if clubID > 0 {
+		if club, ok := s.clubOf(clubID); ok {
+			if member, ok := memberOf(club, userID); ok && club.OwnerID > 0 && member.Status == 1 {
+				if ownerAccount, ok := s.accountOf(club.OwnerID); ok && ownerAccount.WeChatID != "" {
+					items = append(items, map[string]any{
+						"serviceNumber": ownerAccount.WeChatID, "servicerType": 1,
+					})
+				}
+			}
+		}
+	}
+	return map[string]any{"customerServiceList": items}, nil
+}
+
+func (s *Service) accountOf(userID int64) (model.User, bool) {
+	var account model.User
+	ok := false
+	s.store.View(func(state *store.State) {
+		account, ok = state.Users[idKey(userID)]
+	})
+	return account, ok
 }
 
 // DiamondRanking 处理 1127：钻石排行（按成员钻石降序）。

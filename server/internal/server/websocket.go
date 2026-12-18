@@ -281,10 +281,7 @@ func (s *Server) dispatchAuthenticated(account model.PublicUser, command string,
 		if err := json.Unmarshal(payload, &input); err != nil {
 			return nil, errInvalidRequest
 		}
-		if _, err := s.clubs.Info(userID, input.ClubID); err != nil {
-			return nil, err
-		}
-		return map[string]any{"closeScoreInfo": 0}, nil
+		return s.clubs.Permission(userID, input.ClubID)
 	case "1200":
 		var input struct {
 			ClubID int64 `json:"clubId"`

@@ -178,6 +178,21 @@ func TestClubManagementFlow(t *testing.T) {
 	}
 	roundTripMap(t, ownerConn, "1127", nil, "diamond-rank-1")
 
+	// 1177/1178 隐藏分数开关、1300 客服列表、1302 单局回放明细
+	roundTripMap(t, ownerConn, "1177", map[string]any{"clubId": clubID, "closeScoreInfo": 1}, "close-score-1")
+	permission := roundTripMap(t, ownerConn, "1178", map[string]any{"clubId": clubID}, "permission-1")
+	if number(t, permission["closeScoreInfo"]) != 1 {
+		t.Fatalf("unexpected closeScoreInfo: %#v", permission)
+	}
+	service := roundTripMap(t, ownerConn, "1300", map[string]any{"clubId": clubID}, "service-1")
+	if _, ok := service["customerServiceList"].([]any); !ok {
+		t.Fatalf("customerServiceList must be an array: %#v", service["customerServiceList"])
+	}
+	replay := roundTripMap(t, ownerConn, "1302", map[string]any{"uniqueCode": "no-such-code", "gameCode": "xiapai"}, "replay-1")
+	if _, ok := replay["RESULT"].(string); !ok {
+		t.Fatalf("1302 RESULT must be a json string: %#v", replay["RESULT"])
+	}
+
 	// 合并：1170 申请 → 1171 审批 → 1173 信息 → 1174 关联成员 → 1175 返点 → 1176 代收 → 1172 确认 → 1181 查询
 	second := roundTripMap(t, ownerConn, "1101", map[string]any{"clubName": "副俱乐部"}, "create-2")
 	subClubID := number(t, second["clubId"])

@@ -172,6 +172,8 @@ type Club struct {
 	MergeID      int64                `json:"mergeId,omitempty"`
 	MergeRate    float64              `json:"mergeRate,omitempty"`
 	MergeAccount int                  `json:"mergeAccount,omitempty"`
+	// CloseScoreInfo 是 1177 的"隐藏分数"开关（1=隐藏普通成员看到的分数）。
+	CloseScoreInfo int `json:"closeScoreInfo,omitempty"`
 }
 
 // ClubTable 是俱乐部里一张牌桌的参数配置（对应客户端 1152 切换玩法 / 1155x 修改参数）。
