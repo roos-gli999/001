@@ -101,6 +101,17 @@ func (s *Service) Apply(userID, clubID int64) error {
 	})
 }
 
+// hasEnabledTable 判断俱乐部是否已经有启用中的牌桌。
+// 客户端约定：defaultGameCode=false 表示"还没选默认玩法"，会弹选择玩法面板（群主在那里添加牌桌）。
+func hasEnabledTable(club model.Club) bool {
+	for _, table := range club.Tables {
+		if table.Enabled {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Service) List(userID int64) []model.ClubListItem {
 	items := make([]model.ClubListItem, 0)
 	s.store.View(func(state *store.State) {
@@ -157,8 +168,10 @@ func (s *Service) Info(userID, clubID int64) (Info, error) {
 			return
 		}
 		result = Info{
-			OwnerID:         club.OwnerID,
-			DefaultGameCode: true,
+			OwnerID: club.OwnerID,
+			// defaultGameCode=true 时客户端直接进牌桌列表；false 才会弹“选择玩法”面板（群主可在里面添加牌桌）。
+			// 空俱乐部必须回 false，否则群主进俱乐部后没有任何添加牌桌的入口。
+			DefaultGameCode: hasEnabledTable(club),
 			ClubPost:        member.Position,
 			ClubID:          club.ID,
 			GameCode:        "xiapai",
@@ -215,7 +228,8 @@ func (s *Service) Details(userID, clubID int64, pageNo int) (map[string]any, err
 			"ownerName": owner.NickName, "ownerNickName": owner.NickName,
 			"clubInfo": club.Notice, "ownerId": club.OwnerID,
 			"pageSize": pageSize, "pageNo": pageNo, "totalPage": (len(members) - 1) / pageSize,
-			"mergeFlag": 0, "clubPost": current.Position, "items": items, "defaultGameCode": true,
+			"mergeFlag": 0, "clubPost": current.Position, "items": items,
+			"defaultGameCode": hasEnabledTable(club),
 		}
 	})
 	return result, resultErr

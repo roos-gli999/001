@@ -187,7 +187,8 @@ func TestWebSocketLobbyAndClubFlow(t *testing.T) {
 	}
 	info := roundTrip(t, connection, "1158", map[string]any{"clubId": created.ClubID}, "info-1")
 	assertCommandSuccess(t, info, "1158", "info-1")
-	if !info.DefaultGameCode || info.ClubPost != 2 || info.GameCode != "xiapai" {
+	// 空俱乐部 defaultGameCode=false：客户端会弹“选择玩法”面板，群主从这里添加第一张牌桌。
+	if info.DefaultGameCode || info.ClubPost != 2 || info.GameCode != "xiapai" {
 		t.Fatalf("unexpected club info: %+v", info)
 	}
 	details := roundTrip(t, connection, "1105", map[string]any{"clubId": created.ClubID, "pageNo": 0}, "details-1")
