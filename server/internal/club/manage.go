@@ -1189,12 +1189,20 @@ func tableRuleJSON(table model.ClubTable) string {
 }
 
 // SaveRoomRule 处理 1125 / 1132：保存单张牌桌参数（与 1155x 等价）。
+// 1132 只带 roomType、不带抽水比例，这种情况下要沿用牌桌原有比例，不能把 rate 写回 0。
 func (s *Service) SaveRoomRule(userID, clubID int64, roomSoleID string, patch map[string]any) (map[string]any, error) {
 	rate := 0.0
 	if value, ok := patch["rate"].(float64); ok {
 		rate = value
 	} else if value, ok := patch["bankerWaterRate"].(float64); ok {
 		rate = value
+	}
+	if rate == 0 {
+		if club, ok := s.clubOf(clubID); ok {
+			if table, ok := club.Tables[roomSoleID]; ok {
+				rate = table.Rate
+			}
+		}
 	}
 	gameCode := ""
 	if value, ok := patch["gameCode"].(string); ok {
