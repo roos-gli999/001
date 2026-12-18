@@ -564,6 +564,14 @@ func commandError(err error) (int, string) {
 		return 400, err.Error()
 	case errors.Is(err, club.ErrAlreadyMember), errors.Is(err, club.ErrApplicationPending), errors.Is(err, user.ErrUsernameExists):
 		return 409, err.Error()
+	case errors.Is(err, club.ErrNoPermission):
+		return 403, "没有权限"
+	case errors.Is(err, club.ErrTargetNotFound):
+		return 404, "目标玩家不在俱乐部"
+	case errors.Is(err, club.ErrNotEnoughGold):
+		return 400, "分数不足"
+	case errors.Is(err, club.ErrSelfScore):
+		return 400, err.Error()
 	case errors.Is(err, errUnknownCommand):
 		return 404, err.Error()
 	default:

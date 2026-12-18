@@ -39,6 +39,7 @@ var (
 	ErrNoPermission   = errors.New("no permission")
 	ErrTargetNotFound = errors.New("target user not in club")
 	ErrNotEnoughGold  = errors.New("not enough score")
+	ErrSelfScore      = errors.New("不能给自己上下分")
 )
 
 // memberOf 取一个状态正常的成员。
@@ -457,7 +458,7 @@ func (s *Service) AdjustScore(userID, clubID, targetUserID int64, goodsType int,
 			return ErrNoPermission
 		}
 		if userID == targetUserID {
-			return errors.New("不能给自己上下分")
+			return ErrSelfScore
 		}
 		targetAccount, ok := state.Users[idKey(targetUserID)]
 		if !ok {
@@ -470,13 +471,13 @@ func (s *Service) AdjustScore(userID, clubID, targetUserID int64, goodsType int,
 		before := scoreField(&targetAccount, goodsType)
 		if up {
 			if scoreField(&operator, goodsType) < amount {
-				return errors.New("您的分数不足")
+				return ErrNotEnoughGold
 			}
 			setScoreField(&operator, goodsType, scoreField(&operator, goodsType)-amount)
 			setScoreField(&targetAccount, goodsType, before+amount)
 		} else {
 			if before < amount {
-				return errors.New("对方分数不足")
+				return ErrNotEnoughGold
 			}
 			setScoreField(&operator, goodsType, scoreField(&operator, goodsType)+amount)
 			setScoreField(&targetAccount, goodsType, before-amount)
@@ -549,7 +550,7 @@ func (s *Service) AdjustSelfScore(userID, clubID int64, goodsType int, goodsNum 
 		before := scoreField(&account, goodsType)
 		after := before + goodsNum
 		if after < 0 {
-			return errors.New("分数不足")
+			return ErrNotEnoughGold
 		}
 		setScoreField(&account, goodsType, after)
 		state.Users[idKey(userID)] = account
