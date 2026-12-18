@@ -70,6 +70,14 @@ func New(
 	rooms.SetRakeSink(func(clubID int64, amount int) {
 		if clubs != nil {
 			clubs.AddRake(clubID, amount)
+			// 同时记一条抽水流水，1159 抽水记录直接从流水里取。
+			clubs.ReportRake(clubID, 0, "", int64(amount))
+		}
+	})
+	// 战绩落库：每局结束时把各座位输赢写进俱乐部战绩与个人战绩（1123/1124/1154/1301）。
+	rooms.SetRecordSink(func(clubID int64, rec model.Record) {
+		if clubs != nil {
+			clubs.RecordRound(clubID, rec)
 		}
 	})
 	s := &Server{

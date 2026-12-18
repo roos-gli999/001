@@ -69,6 +69,8 @@ type Room struct {
 	seq      int
 	// RakeRate 是这张牌桌的抽水比例（0~1，来自俱乐部牌桌配置），结算时从赢家收益里按比例抽成。
 	RakeRate float64
+	// lastRecordScore 记录每个座位上一次落"战绩"时的累计分，用于算单局输赢。
+	lastRecordScore map[int64]int
 }
 
 type Service struct {
@@ -78,6 +80,7 @@ type Service struct {
 	rng       *rand.Rand
 	tableSpec func(clubID int64, roomID string) (TableSpec, bool)
 	rakeSink  func(clubID int64, amount int)
+	recordSink func(clubID int64, rec model.Record)
 }
 
 func NewService(pusher Pusher) *Service {
@@ -515,6 +518,8 @@ func (s *Service) scheduleRound(r *Room, delay time.Duration) {
 		if r.Phase == "playing" {
 			return
 		}
+		// 上一局已结束：先把每个座位的输赢落成俱乐部战绩，再开下一局。
+		s.recordRound(r)
 		// 每局开始前刷新一次牌桌规格，管理后台改完底分/局数后下一局即生效。
 		r.Rule = ruleFor(r.GameCode)
 		s.applyTableSpec(r)

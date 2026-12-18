@@ -133,6 +133,9 @@ func normalize(state *State) {
 		if club.Tables == nil {
 			club.Tables = make(map[string]model.ClubTable)
 		}
+		if club.Applies == nil {
+			club.Applies = make(map[string]model.ClubApply)
+		}
 		state.Clubs[id] = club
 	}
 	rules.Normalize(&state.Rules)

@@ -61,6 +61,7 @@ func (s *Service) Create(userID int64, name string) (int64, error) {
 				idKey(userID): {UserID: userID, Position: 2, Status: 1, CreatedAt: s.now().UTC()},
 			},
 			Tables:    make(map[string]model.ClubTable),
+			Applies:   make(map[string]model.ClubApply),
 			CreatedAt: s.now().UTC(),
 		}
 		return nil

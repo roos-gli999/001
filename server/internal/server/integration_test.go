@@ -229,7 +229,11 @@ func TestWebSocketLobbyAndClubFlow(t *testing.T) {
 	records := roundTrip(t, connection, "1301", map[string]any{"pageNo": 0, "gameCode": "xiapai"}, "records-1")
 	assertCommandSuccess(t, records, "1301", "records-1")
 	var recordItems []model.Record
-	if err := json.Unmarshal(records.Results, &recordItems); err != nil || recordItems == nil || len(recordItems) != 0 || records.PageSize != 20 {
+	var recordPayload string
+	if err := json.Unmarshal(records.Results, &recordPayload); err != nil {
+		t.Fatalf("record RESULT is not a JSON string: raw=%s err=%v", records.Results, err)
+	}
+	if err := json.Unmarshal([]byte(recordPayload), &recordItems); err != nil || recordItems == nil || len(recordItems) != 0 || records.PageSize != 20 {
 		t.Fatalf("unexpected record page: %+v, err=%v", records, err)
 	}
 

@@ -879,46 +879,59 @@ end
 
 function JunLiMahjongDeskPanel.MoveHand(seat,tbl,bo)
     local endPos = nil
-
-    for i = 1, #handCardsTbl[seat] do
-        for k, v in ipairs(tbl) do
-            if handCardsTbl[seat][i].id == v.id then
-                if bo == true and i == #handCardsTbl[seat] then
-                    endPos = v.pos
-                else
-                    --if i == #handCardsTbl[seat] then
-                    --    local fun4 = function()
-                    --        this.MoveCardToSpecialLocation(seat)
-                    --    end
-                    --    this.StartAnimation(handCardsTbl[seat][i].obj.transform, v.pos, 0.2, fun4)
-                    --else
-                        this.StartAnimation(handCardsTbl[seat][i].obj.transform, v.pos, 0.2)
-                    --end
-                    --this.StartAnimation(handCardsTbl[seat][i].obj.transform, v.pos, 0.2)
-                end
+    local endCard = nil
+    local cards = handCardsTbl[seat]
+    local total = (nil ~= cards) and #cards or 0
+    -- 【手牌不显示根因修复】原来按 id 匹配槽位: 同名牌有多张时(如三个51/两对),
+    -- 每张都会匹配到 tbl 里第一张同 id 的槽位 -> 多张牌叠在同一槽位, 其他槽位空着,
+    -- 表现为手牌少几张(17张只看到12张)且中间有空洞。改为"每个槽位取一张未用过的牌",
+    -- 保证 N 张牌正好占满前 N 个槽位, 既不空槽也不叠牌。
+    local used = {}
+    for k = 1, #tbl do
+        local v = tbl[k]
+        local pick = nil
+        for i = 1, total do
+            if (not used[i]) and (nil ~= cards[i].id) and (cards[i].id == v.id) then
+                pick = i
                 break
+            end
+        end
+        if nil == pick then
+            -- 牌面多集不一致(服务端刚下发的牌还没同步到对象 id)时的兜底: 取任意一张还没排的牌
+            for i = 1, total do
+                if not used[i] then
+                    pick = i
+                    break
+                end
+            end
+        end
+        if nil ~= pick then
+            used[pick] = true
+            cards[pick].id = v.id
+            mjUtils.SetMahjongValue(cards[pick].obj.gameObject, v.id)
+            if bo == true and k == #tbl then
+                endPos = v.pos
+                endCard = cards[pick]
+            else
+                this.StartAnimation(cards[pick].obj.transform, v.pos, 0.2)
             end
         end
     end
     if bo == false then
-        --this.MoveCardToSpecialLocation(seat)
         return 
+    end
+    if (nil == endPos) or (total < 1) or (nil == endCard) then
+        return
     end
     UnityEditorLog(endPos)
     coroutine.wait(0.1/gameData.videoSpeed)  --huifang
-    local index = #handCardsTbl[seat]
     local fun3 = function()
-        -- coroutine.wait(0.1)  --huifang
-        --local fun4 = function()
-        --    this.MoveCardToSpecialLocation(seat)
-        --end
-        this.StartAnimation(handCardsTbl[seat][index].obj.transform, endPos, 0.1)
+        this.StartAnimation(endCard.obj.transform, endPos, 0.1)
     end
     local fun2 = function()
-        -- coroutine.wait(0.1)  --huifang
-        this.StartAnimation(handCardsTbl[seat][index].obj.transform, endPos + Vector3.New(0, 1.2, 0), 0.1, fun3)
+        this.StartAnimation(endCard.obj.transform, endPos + Vector3.New(0, 1.2, 0), 0.1, fun3)
     end
-    this.StartAnimation(handCardsTbl[seat][index].obj.transform, mjUtils.GetObtainPos() + Vector3.New(0, 1.2, 0), 0.1, fun2)
+    this.StartAnimation(endCard.obj.transform, mjUtils.GetObtainPos() + Vector3.New(0, 1.2, 0), 0.1, fun2)
 end
 
 function JunLiMahjongDeskPanel.FindACardFromHand(seat,id)
@@ -1059,7 +1072,9 @@ function JunLiMahjongDeskPanel.ResetAllHandCardsPos(handCards) --重新排序全
 
             if 1 == i then
                 local tbl = this.CalculationHandPos(i)
-                if (16 == #tbl) then
+                -- 原来写死 16(旧13张麻将时代的手牌数)，漳浦16/17张时条件不成立 -> 自己手牌永远不重排，
+                -- 花牌/摸牌后槽位错乱。改成"手牌对象数与牌面数一致就重排"。
+                if (#tbl > 0) and (#tbl == #handCardsTbl[i]) then
                     this.SaveOrDestroyCoroutine(coroutine.start(this.MoveHand, i, tbl, false))
                 end
             else

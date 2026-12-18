@@ -200,17 +200,6 @@ func (s *Server) dispatchAuthenticated(account model.PublicUser, command string,
 			return nil, errInvalidRequest
 		}
 		return s.clubs.Details(userID, input.ClubID, input.PageNo)
-	case "1153":
-		var input struct {
-			ClubID int64 `json:"clubId"`
-		}
-		if err := json.Unmarshal(payload, &input); err != nil {
-			return nil, errInvalidRequest
-		}
-		if _, err := s.clubs.Info(userID, input.ClubID); err != nil {
-			return nil, err
-		}
-		return map[string]any{"size": 0, "RESULT": "[]"}, nil
 	case "1152":
 		// 群主切换牌桌玩法类别（吓牌/豹子/跑得快/麻将/十三水）。
 		var input struct {
@@ -349,6 +338,10 @@ func (s *Server) dispatchAuthenticated(account model.PublicUser, command string,
 		}
 		return s.records.List(userID, input.PageNo, input.PageSize, input.GameCode), nil
 	default:
+		// 俱乐部管理面板的协议（1104/1106/1108/1110~1181）都在 club_commands.go 里分发。
+		if result, handled, clubErr := s.dispatchClub(account, command, payload); handled {
+			return result, clubErr
+		}
 		if gaming.Handles(command) {
 			return s.rooms.Handle(account, command, payload)
 		}

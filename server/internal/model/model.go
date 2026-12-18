@@ -96,22 +96,82 @@ type ClubMember struct {
 	Position  int       `json:"position"`
 	Status    int       `json:"status"`
 	CreatedAt time.Time `json:"createdAt"`
+	// WaterRate 是代理返点比例（0 表示不是代理），对应客户端 1108 的 waterRate 字段。
+	WaterRate float64 `json:"waterRate,omitempty"`
+	// InviteCode 是代理邀请码，-1 表示不是代理。
+	InviteCode int64 `json:"inviteCode,omitempty"`
+}
+
+// ClubApply 是俱乐部申请单：Type=0 入群申请，Type=1 合并/解散申请（客户端 1170）。
+type ClubApply struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"userId"`
+	Type      int       `json:"type"`
+	Status    int       `json:"status"`
+	Remark    string    `json:"remark,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// ClubScoreOp 是俱乐部里的上分/下分流水，1140 上分记录、1157 分数统计都读它。
+type ClubScoreOp struct {
+	ID         int64     `json:"id"`
+	OperatorID int64     `json:"operatorId"`
+	TargetID   int64     `json:"targetId"`
+	GoodsType  int       `json:"goodsType"`
+	Amount     int64     `json:"amount"`
+	Up         bool      `json:"up"`
+	// Before / After 是被操作者操作前后的分数，客户端 1153 分数通知要显示这两个值。
+	Before    int64     `json:"before"`
+	After     int64     `json:"after"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// ClubRakeOp 是牌桌抽水流水（1159 抽水记录）。
+type ClubRakeOp struct {
+	ID        int64     `json:"id"`
+	RoomID    string    `json:"roomId"`
+	UserID    int64     `json:"userId"`
+	Amount    int64     `json:"amount"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// ClubExtractOp 是代理提取流水（1141 提取、1142 提取记录）。
+type ClubExtractOp struct {
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"userId"`
+	Amount    int64     `json:"amount"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 type Club struct {
-	ID        int64                 `json:"id"`
-	Name      string                `json:"clubName"`
-	Icon      string                `json:"clubIcon"`
-	Notice    string                `json:"clubInfo"`
-	OwnerID   int64                 `json:"ownerId"`
-	Members   map[string]ClubMember `json:"members"`
+	ID      int64  `json:"id"`
+	Name    string `json:"clubName"`
+	Icon    string `json:"clubIcon"`
+	Notice  string `json:"clubInfo"`
+	OwnerID int64  `json:"ownerId"`
+	Members map[string]ClubMember `json:"members"`
 	// Tables 是俱乐部创建人配置过的牌桌，按 roomSoleId 索引；没配置过的牌桌走默认玩法参数。
-	Tables    map[string]ClubTable `json:"tables,omitempty"`
+	Tables map[string]ClubTable `json:"tables,omitempty"`
 	// RakeTotal 是该俱乐部累计抽水（结算时按 rakePercent 从赢家收益里抽成）。
 	RakeTotal int64 `json:"rakeTotal"`
 	// ExtraSeq 是"添加牌桌"追加牌桌的自增序号。
 	ExtraSeq  int       `json:"extraSeq"`
 	CreatedAt time.Time `json:"createdAt"`
+
+	// 以下是俱乐部管理面板（申请/上分/代理/合并/抽水/战绩）用到的数据。
+	Applies      map[string]ClubApply `json:"applies,omitempty"`
+	ScoreOps     []ClubScoreOp        `json:"scoreOps,omitempty"`
+	RakeOps      []ClubRakeOp         `json:"rakeOps,omitempty"`
+	Extracts     []ClubExtractOp      `json:"extracts,omitempty"`
+	Records      []Record             `json:"records,omitempty"`
+	NextApplyID  int64                `json:"nextApplyId,omitempty"`
+	NextOpID     int64                `json:"nextOpId,omitempty"`
+	IsOwnerPay   int                  `json:"isOwnerPay,omitempty"`
+	IsDaiScore   int                  `json:"isDaiScore,omitempty"`
+	DaiScore     int64                `json:"daiScore,omitempty"`
+	MergeID      int64                `json:"mergeId,omitempty"`
+	MergeRate    float64              `json:"mergeRate,omitempty"`
+	MergeAccount int                  `json:"mergeAccount,omitempty"`
 }
 
 // ClubTable 是俱乐部里一张牌桌的参数配置（对应客户端 1152 切换玩法 / 1155x 修改参数）。
