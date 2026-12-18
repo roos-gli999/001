@@ -64,6 +64,8 @@ func newTestEnvironment(t *testing.T) *testEnvironment {
 	)
 	httpServer := httptest.NewServer(application.Handler())
 	t.Cleanup(httpServer.Close)
+	// 回归测试用：正式服进桌不补机器人、人不满不开局；测试里显式打开，保证单连接也能跑完整局。
+	application.rooms.SetAutoFillBots(true)
 	return &testEnvironment{baseURL: httpServer.URL, data: data, server: httpServer}
 }
 

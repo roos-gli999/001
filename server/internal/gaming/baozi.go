@@ -218,12 +218,11 @@ func (s *Service) bzArm(r *Room, g *bzGame, delay time.Duration, step func(*Room
 	})
 }
 
-// startBaoZiRound 开一局：补机器人、洗牌、发两张暗牌，然后进抢庄(首局)或沿用庄家。
+// startBaoZiRound 开一局：洗牌、发两张暗牌，然后进抢庄(首局)或沿用庄家。
 func (s *Service) startBaoZiRound(r *Room) {
 	if r.Phase == "playing" {
 		return
 	}
-	r.fillBots(s.rng)
 	if len(r.Players) < 2 {
 		return
 	}

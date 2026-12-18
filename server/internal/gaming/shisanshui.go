@@ -941,12 +941,11 @@ func (s *Service) sssPushAll(game *sssGame, command string, data map[string]any)
 	}
 }
 
-// startShiSanShuiRound 开一局：补机器人、洗牌、发牌、推送开局与手牌。
+// startShiSanShuiRound 开一局：洗牌、发牌、推送开局与手牌。
 func (s *Service) startShiSanShuiRound(r *Room) {
 	if r.Phase == "playing" {
 		return
 	}
-	r.fillBots(s.rng)
 	if len(r.Players) < 2 {
 		return
 	}

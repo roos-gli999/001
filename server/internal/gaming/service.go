@@ -81,6 +81,15 @@ type Service struct {
 	tableSpec func(clubID int64, roomID string) (TableSpec, bool)
 	rakeSink  func(clubID int64, amount int)
 	recordSink func(clubID int64, rec model.Record)
+	// autoBots 只给回归测试打开：正式服进桌不补机器人、人不满不开局。
+	autoBots bool
+}
+
+// SetAutoFillBots 打开/关闭"进桌补机器人自动开局"。正式服保持关闭，测试环境显式打开。
+func (s *Service) SetAutoFillBots(enabled bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.autoBots = enabled
 }
 
 func NewService(pusher Pusher) *Service {
@@ -245,6 +254,10 @@ func (s *Service) join(user model.PublicUser, roomID string, clubID int64, gameC
 	s.applyTableSpec(r)
 	existing := r.playerByUserID(user.ID)
 	if existing == nil {
+		// 正式上线规则：牌桌按人数开局，人没坐满就不再塞机器人占位。
+		if len(r.Players) >= r.Rule.maxPlayer && r.Rule.maxPlayer > 0 {
+			return nil, badRequest("房间已满")
+		}
 		if r.Phase == "playing" {
 			// 对局进行中有人新入座：本局作废重开，避免新玩家看不到牌。
 			s.abortGame(r)
@@ -258,10 +271,14 @@ func (s *Service) join(user model.PublicUser, roomID string, clubID int64, gameC
 		})
 	}
 	if r.Phase != "playing" {
-		// 机器人补位必须在进房回包之前完成：客户端 1706 的 playerInfo 决定了它建几个座位，
-		// 补晚了 1711 里的机器人 userId 在客户端找不到座位（GetClientPlayer 返回 nil），面板直接卡住。
-		r.fillBots(s.rng)
-		s.scheduleRound(r, 800*time.Millisecond)
+		if s.autoBots {
+			// 回归测试用：测试环境允许补机器人开局（正式服默认关闭）。
+			r.fillBots(s.rng)
+			s.scheduleRound(r, 800*time.Millisecond)
+		} else if r.humanCount() >= r.startNum() {
+			// 正式上线规则：真人坐满开局人数才开局；人不够就停在等待阶段，等后面的人进来再触发。
+			s.scheduleRound(r, 800*time.Millisecond)
+		}
 	}
 	return r.enterPayload(), nil
 }
@@ -380,6 +397,19 @@ func (r *Room) humanCount() int {
 		}
 	}
 	return count
+}
+
+// startNum 是本桌开局需要的真人座位数（来自玩法配置 startNum）。
+// 正式上线不补机器人，人不够就一直停在等待阶段。
+func (r *Room) startNum() int {
+	start := r.Rule.startNum
+	if start <= 0 {
+		start = r.Rule.maxPlayer
+	}
+	if start <= 0 {
+		start = 2
+	}
+	return start
 }
 
 func (r *Room) nextSit() int {
@@ -516,6 +546,11 @@ func (s *Service) scheduleRound(r *Room, delay time.Duration) {
 			return
 		}
 		if r.Phase == "playing" {
+			return
+		}
+		// 正式上线规则：真人不足开局人数就只等待，不再补机器人开局。
+		if !s.autoBots && r.humanCount() < r.startNum() {
+			r.Phase = "waiting"
 			return
 		}
 		// 上一局已结束：先把每个座位的输赢落成俱乐部战绩，再开下一局。

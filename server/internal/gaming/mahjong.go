@@ -582,12 +582,11 @@ func (s *Service) mjFanCaishen(game *mjGame) {
 	game.Wall = append(game.Wall, card)
 }
 
-// startMahjongRound 对应 exports.start/deal：补机器人、洗牌、发牌、翻财神，并推送开局与手牌。
+// startMahjongRound 对应 exports.start/deal：洗牌、发牌、翻财神，并推送开局与手牌。
 func (s *Service) startMahjongRound(r *Room) {
 	if r.Phase == "playing" {
 		return
 	}
-	r.fillBots(s.rng)
 	for len(r.Players) < mjPlayerNum {
 		r.Players = append(r.Players, r.mjAddBot())
 	}

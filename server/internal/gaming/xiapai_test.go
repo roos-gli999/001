@@ -61,6 +61,11 @@ func TestJoinStartsXiapaiRound(t *testing.T) {
 	if err != nil {
 		t.Fatalf("join failed: %v", err)
 	}
+	// 正式上线不补机器人：第二个真人进桌才会开局。
+	second := model.PublicUser{ID: 1002, NickName: "二号玩家"}
+	if _, err := service.Handle(second, "1706", []byte(`{"roomId":"100101","clubId":100001}`)); err != nil {
+		t.Fatalf("second join failed: %v", err)
+	}
 	payload, ok := result.(map[string]any)
 	if !ok {
 		t.Fatalf("join result type %T", result)
@@ -91,9 +96,10 @@ func TestJoinStartsXiapaiRound(t *testing.T) {
 		t.Fatal("round did not start")
 	}
 	game := room.game
-	if len(game.Seats) != 4 {
+	// 正式上线规则：不补机器人，1 个真人只会停在等待阶段，所以这里按牌桌人数坐满真人。
+	if len(game.Seats) != 2 {
 		service.mu.Unlock()
-		t.Fatalf("seats = %d, want 4 (1 真人 + 3 机器人)", len(game.Seats))
+		t.Fatalf("seats = %d, want 2 (2 真人，不补机器人)", len(game.Seats))
 	}
 	for _, seat := range game.Seats {
 		if len(seat.Holds) != 3 {
@@ -123,6 +129,11 @@ func TestXiapaiRoundSettlesAndBalances(t *testing.T) {
 
 	if _, err := service.Handle(user, "1706", []byte(`{"roomId":"100102","clubId":100001}`)); err != nil {
 		t.Fatalf("join failed: %v", err)
+	}
+	// 正式上线不补机器人：再进一个真人凑够 2 人开局。
+	secondUser := model.PublicUser{ID: 2003, NickName: "二号玩家"}
+	if _, err := service.Handle(secondUser, "1706", []byte(`{"roomId":"100102","clubId":100001}`)); err != nil {
+		t.Fatalf("second join failed: %v", err)
 	}
 
 	deadline := time.Now().Add(3 * time.Second)
@@ -209,6 +220,11 @@ func TestCallRejectsOutOfTurn(t *testing.T) {
 
 	if _, err := service.Handle(user, "1706", []byte(`{"roomId":"100103"}`)); err != nil {
 		t.Fatalf("join failed: %v", err)
+	}
+	// 正式上线不补机器人：再进一个真人凑够 2 人开局。
+	secondUser := model.PublicUser{ID: 3004, NickName: "二号玩家"}
+	if _, err := service.Handle(secondUser, "1706", []byte(`{"roomId":"100103"}`)); err != nil {
+		t.Fatalf("second join failed: %v", err)
 	}
 	deadline := time.Now().Add(3 * time.Second)
 	for time.Now().Before(deadline) {

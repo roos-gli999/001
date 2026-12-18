@@ -129,7 +129,6 @@ func (s *Service) startXiapaiRound(r *Room) {
 	if r.Phase == "playing" {
 		return
 	}
-	r.fillBots(s.rng)
 	if len(r.Players) < 2 {
 		return
 	}

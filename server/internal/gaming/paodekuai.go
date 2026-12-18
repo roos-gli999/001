@@ -505,13 +505,12 @@ func (s *Service) finishPaoDeKuai(r *Room) {
 	}
 }
 
-// startPaoDeKuaiRound 对应 exports.start/startDeal：补机器人、洗牌、每人 16 张、推送开局与手牌。
+// startPaoDeKuaiRound 对应 exports.start/startDeal：洗牌、每人 16 张、推送开局与手牌。
 func (s *Service) startPaoDeKuaiRound(r *Room) {
 	if r.Phase == "playing" {
 		return
 	}
-	r.fillBots(s.rng)
-	// 跑得快固定 3 人；service.go 里 paodekuai 的 startNum 只有 2，这里再补齐一个机器人。
+	// 跑得快固定 3 人；服务端只在真人不足 3 人时兜底补位（正常开局人数已由 startNum 拦下）。
 	for len(r.Players) < pdkPlayerNum {
 		r.Players = append(r.Players, r.pdkAddBot())
 	}
