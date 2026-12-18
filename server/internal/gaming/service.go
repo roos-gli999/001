@@ -509,11 +509,14 @@ func (r *Room) ruleInfoJSON() string {
 	return string(encoded)
 }
 
+// roomStatus 是客户端认定的房间状态：0=未开始/等待，1=准备，2=游戏中，3=结算，4=结束。
+// 客户端把 1~3 当成“牌局进行中”，此时点退出会直接被本地拦下来提示“不允许退出”，
+// 所以未开局必须回 0，否则等桌阶段退不出房间。
 func (r *Room) roomStatus() int {
 	if r.Phase == "playing" {
 		return 2
 	}
-	return 1
+	return 0
 }
 
 func (r *Room) joinPayload() map[string]any {

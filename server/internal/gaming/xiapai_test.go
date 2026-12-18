@@ -73,8 +73,9 @@ func TestJoinStartsXiapaiRound(t *testing.T) {
 	if payload["roomId"] != "100101" {
 		t.Fatalf("roomId = %v, want 100101", payload["roomId"])
 	}
-	if payload["roomStatus"] != 1 {
-		t.Fatalf("roomStatus = %v, want 1 (等待开局)", payload["roomStatus"])
+	// 未开局回 0：客户端把 1~3 当“牌局进行中”，回 1 会导致等待阶段退不出房间。
+	if payload["roomStatus"] != 0 {
+		t.Fatalf("roomStatus = %v, want 0 (等待开局)", payload["roomStatus"])
 	}
 
 	deadline := time.Now().Add(3 * time.Second)
