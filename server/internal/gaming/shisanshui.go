@@ -1441,6 +1441,11 @@ func (s *Service) sssRecommend(userID int64) (any, error) {
 			"cardIdStr1": formatCards(plan.head),
 			"cardIdStr2": formatCards(plan.mid),
 			"cardIdStr3": formatCards(plan.tail),
+			// 客户端“推荐牌型”面板按 cardType1/2/3 显示头/中/尾道牌型名，
+			// 缺这三个字段时三行都会退化成 "?"，所以必须一起下发。
+			"cardType1": sssTypeCodeOf(plan.head),
+			"cardType2": sssTypeCodeOf(plan.mid),
+			"cardType3": sssTypeCodeOf(plan.tail),
 		})
 	}
 	return map[string]any{"code": 0, "arrangeList": list}, nil

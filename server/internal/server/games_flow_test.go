@@ -196,6 +196,12 @@ func TestShiSanShuiWebSocketFlow(t *testing.T) {
 			if len(head) != 3 || len(mid) != 5 || len(tail) != 5 {
 				t.Fatalf("bad plan sizes %d/%d/%d: %+v, history=%v", len(head), len(mid), len(tail), plan, session.history)
 			}
+			// 推荐牌型面板要用 cardType1/2/3 显示三道牌型名，缺了会显示成三个问号。
+			for _, key := range []string{"cardType1", "cardType2", "cardType3"} {
+				if flowInt(plan, key) <= 0 {
+					t.Fatalf("3733 plan 缺少 %s: %+v, history=%v", key, plan, session.history)
+				}
+			}
 			if !submitted {
 				session.send(3719, map[string]any{
 					"cardIdStr1":  head,
